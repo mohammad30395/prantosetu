@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F03 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F04 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -19,8 +19,10 @@ The Round 1 submission requires publicly accessible links for the repository and
 
 F03 uses a static export with only presentation interactions. The homepage labels its scene and asset records as illustrative. Its displayed values are the approved fictional inventory (33 existing water points, 24 functional, 9 broken, 72.7% asset functionality) and intervention plan (8 repairs and 6 new installations). The fictional WP-003 passport records a broken asset in Village C with an inspection required and unverified water quality. Other approved scenario figures are documented in the [project overview](project-overview.md).
 
+For F04, the project owner reported that the event organizer confirmed that presentation-only, client-side Three.js animation is permitted during the Round 1 static frontend prototype phase. This records the owner's account of the clarification. A verbatim organizer message was not supplied. The scene uses preset geometry, timing, and marker states and preserves the F03 fictional figures. The animation controls only affect the visual playback. The project is served as a static export.
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The Aid360 AI project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
 
-The [README](../README.md) records actual assistance from ChatGPT and Codex and the use of third-party tools and assets. The homepage displays **AI-generated SVG illustration** beside the fictional asset data. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.
+The [README](../README.md) records assistance from ChatGPT and Codex and the use of Three.js and other tools. The homepage displays **AI-assisted 3D illustration** beside the fictional data and labels the original SVG fallback when displayed. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.

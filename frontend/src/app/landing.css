@@ -252,8 +252,7 @@
   background: var(--tone-surface);
 }
 
-.hero-scene > img,
-.water-point-overlay {
+.hero-scene > img {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -262,10 +261,6 @@
 
 .hero-scene > img {
   object-fit: cover;
-}
-
-.water-point-overlay {
-  pointer-events: none;
 }
 
 .hero-cards {
@@ -392,6 +387,10 @@
 }
 
 .hero-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
   justify-self: start;
   max-inline-size: 100%;
   padding: 0.48rem 0.65rem;
@@ -602,7 +601,8 @@
   }
 
   .hero-information-card {
-    inline-size: min(100%, 14.4rem);
+    --space-card: clamp(0.7rem, 1.15vw, 1rem);
+    inline-size: min(100%, 13.5rem);
     border-color: #709b88;
     background: rgb(2 35 36 / 91%);
     backdrop-filter: blur(6px);
@@ -645,4 +645,56 @@
   .hero-card--functionality {
     margin-inline-start: clamp(1rem, 4.5vw, 5.5rem);
   }
+}
+
+.hero-scene canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-scene[data-scene-state="live"] canvas {
+  opacity: 1;
+}
+
+
+.hero-marker-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block-start: 0.28rem;
+}
+
+.hero-marker-legend .status-badge {
+  padding: 0.12rem 0.32rem;
+  gap: 0.23rem;
+  font-size: 0.69rem;
+  white-space: nowrap;
+}
+
+.hero-marker-legend .badge-dot {
+  inline-size: 0.32rem;
+  block-size: 0.32rem;
+}
+
+.hero-scene-toggle {
+  min-inline-size: 7.6rem;
+  min-block-size: 2rem;
+  padding-inline: 0.35rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: 0.4rem;
+  color: var(--tone-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-scene-toggle:disabled {
+  visibility: hidden;
+}
+
+.hero-scene-toggle:hover {
+  background: var(--tone-surface);
 }

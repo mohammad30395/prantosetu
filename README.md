@@ -10,7 +10,7 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 ## Round 1 status
 
-F03 is the Round 1 static homepage core. It presents the approved headline, navigation, an original rural water-point illustration with four fictional information cards, proposed benefits, and the challenge section. The prototype links lead to the sample inventory, asset passport, and preset intervention plan on the same page. See the [project overview](docs/project-overview.md) and [frontend plan](docs/frontend-plan.md).
+F04 adds the Connected Rural Water Ecosystem, a presentation-only Three.js hero for the Round 1 static prototype. The homepage retains the approved headline, navigation, challenge section, and four fictional information cards. The scene has a matching static poster and a keyboard-accessible pause control. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
 
 ## Stack and repository
 
@@ -22,8 +22,9 @@ The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS
 | `frontend/src/app/` | Root layout, homepage, and global styles |
 | `frontend/src/components/` | Branding, layout, and reusable UI components |
 | `frontend/src/components/landing/` | Homepage navigation, hero, illustration layers, cards, benefits, and challenge |
+| `frontend/src/components/three/` | Original scene geometry, lighting, animation and renderer lifecycle |
 | `frontend/public/branding/` | Proposed SVG logo variants and favicon |
-| `frontend/public/illustrations/` | Local SVG environment for the static prototype |
+| `frontend/public/illustrations/` | Rendered scene poster and original F03 SVG fallback |
 | `frontend/public/fonts/` | Local font assets and their license notices |
 | `docs/` | Project, frontend, design, compliance, and architecture documentation |
 | `.github/workflows/frontend-ci.yml` | Frontend lint, type checking, and static build |
@@ -58,9 +59,9 @@ The preliminary mockup window is November 25 through December 5, 2026. Functiona
 
 ## AI and third-party tool disclosure
 
-- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, the proposed SVG brand artwork, and local verification. Codex authored the original rural landscape, which is labeled **AI-generated SVG illustration** on the page. Aid360 AI's Round 1 preview calls no AI service.
+- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, original geometry for the 3D scene, the SVG assets, and local verification. The 3D scene and its browser-captured poster are disclosed as an **AI-assisted 3D illustration**. The F03 SVG is labeled **AI-generated SVG illustration** when used. Aid360 AI's Round 1 preview calls no AI service.
 - The supplied AI-generated homepage concept served as an external visual reference. The preview uses the approved fictional figures from the project brief. Asset functionality describes the condition of the sample inventory. Water quality is labeled unverified in the example passport.
-- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths during asset authoring. The two local fonts came from Fontsource under the SIL Open Font License 1.1. F03 uses the existing frontend dependencies. See the [design system](docs/design-system.md) for attribution.
+- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. F04 adds the MIT-licensed Three.js `0.187.0` runtime and matching `@types/three` development definitions. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths. The two local fonts came from Fontsource under the SIL Open Font License 1.1. See the [design system](docs/design-system.md) for attribution.
 
 ## License
 
