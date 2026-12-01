@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-hero: #022324;
+  --color-teal: #063B39;
+  --color-accent: #4BE9AC;
+  --color-background: #F7F7EF;
+  --color-text-dark: #092B30;
+  --color-text-light: #FFFFFF;
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+  }
+
+  .hero-surface :focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+.site-container {
+  width: min(100% - clamp(2.5rem, 10vw, 9rem), 76rem);
+  margin-inline: auto;
+}
+
+/* A static water-ripple motif, independent of the hero content. */
+.hero-surface::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-hero) 18%, transparent 84%),
+    repeating-radial-gradient(
+      ellipse at 100% 68%,
+      transparent 0 2.4rem,
+      color-mix(in srgb, var(--color-accent) 14%, transparent) 2.45rem 2.5rem,
+      transparent 2.55rem 3.45rem
+    ),
+    radial-gradient(ellipse at 100% 68%, var(--color-teal), transparent 66%);
+  content: "";
+  pointer-events: none;
+}
+
+.wordmark-symbol {
+  display: inline-block;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  border: 2px solid var(--color-accent);
+  border-radius: 20% 56% 56% 56%;
+  background: radial-gradient(circle, var(--color-accent) 0 2px, transparent 2.5px);
+  transform: rotate(45deg);
+}
+
+.hero-title {
+  font-size: clamp(2.65rem, 6.4vw, 5.4rem);
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+  .hero-surface::before {
+    opacity: 0.5;
+  }
+}

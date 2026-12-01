@@ -1,0 +1,24 @@
+# Rulebook compliance
+
+This document records the F01 scope under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+
+| Date | Requirement |
+| --- | --- |
+| November 25, 2026 | Earliest eligible GitHub repository creation date and start of the preliminary mockup window |
+| December 4, 2026 | Team registration deadline |
+| December 5, 2026 | Preliminary submission deadline and end of the mockup window |
+| December 11, 2026, 12:00 p.m. | Official product build begins |
+| December 20, 2026, 11:59 p.m. | Core product build ends |
+| December 21, 2026, 2:00 p.m. | Demo Day code freeze |
+
+## Preliminary scope
+
+Round 1 permits static frontend mockups, presentation-only interactions, and documentation for the submission. Before the product-build window opens, the project brief excludes functional backend or asset-management logic, database implementations and schemas, API routes and integrations, server actions, authentication, AI/ML, allocation and budget optimization, live GIS, and persistent application data. It also excludes dormant implementations, prewritten functional code for later use, and reuse of existing project code. Future architecture remains conceptual. Demo values must be clearly labeled fictional.
+
+The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. GitHub metadata checked for F01 shows creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. Public repository access and a public prototype are pending. The project brief requires organizer confirmation for temporary private development. That confirmation is unverified.
+
+## Licensing and disclosure
+
+The competition requires public code under an open-source license. The Aid360 AI project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
+
+Record actual assistance from ChatGPT and Codex and any use of third-party tools and assets in the [README](../README.md). Label AI-generated design artwork **AI-generated design concept.** Keep it separate from field photographs and verification evidence. Project documentation describes all example figures as fictional and distinguishes planned features from the static preview.

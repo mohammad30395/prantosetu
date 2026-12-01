@@ -1,0 +1,12 @@
+# Dependencies and framework output
+node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Local configuration and tooling
+.env*
+!.env.example
+.DS_Store
+npm-debug.log*
