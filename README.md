@@ -10,7 +10,7 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 ## Round 1 status
 
-F02 is a static branding and design system preview. It adds a proposed SVG logo family and presents a single fictional water-point snapshot through reusable components. Future product capabilities and the approved fictional scenario are documented for later milestones. See the [project overview](docs/project-overview.md) and [frontend plan](docs/frontend-plan.md).
+F03 is the Round 1 static homepage core. It presents the approved headline, navigation, an original rural water-point illustration with four fictional information cards, proposed benefits, and the challenge section. The prototype links lead to the sample inventory, asset passport, and preset intervention plan on the same page. See the [project overview](docs/project-overview.md) and [frontend plan](docs/frontend-plan.md).
 
 ## Stack and repository
 
@@ -21,7 +21,9 @@ The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS
 | `frontend/` | Next.js project and npm lockfile |
 | `frontend/src/app/` | Root layout, homepage, and global styles |
 | `frontend/src/components/` | Branding, layout, and reusable UI components |
+| `frontend/src/components/landing/` | Homepage navigation, hero, illustration layers, cards, benefits, and challenge |
 | `frontend/public/branding/` | Proposed SVG logo variants and favicon |
+| `frontend/public/illustrations/` | Local SVG environment for the static prototype |
 | `frontend/public/fonts/` | Local font assets and their license notices |
 | `docs/` | Project, frontend, design, compliance, and architecture documentation |
 | `.github/workflows/frontend-ci.yml` | Frontend lint, type checking, and static build |
@@ -56,9 +58,9 @@ The preliminary mockup window is November 25 through December 5, 2026. Functiona
 
 ## AI and third-party tool disclosure
 
-- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, the proposed AI-assisted SVG brand artwork, and local verification. Aid360 AI's Round 1 preview calls no AI service.
-- The supplied AI-generated homepage concept is an external visual reference. The local preview uses original SVG and CSS styling with fictional water-point figures from the project brief.
-- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths during asset authoring. The two local fonts came from Fontsource under the SIL Open Font License 1.1. F02 adds no frontend package dependencies. See the [design system](docs/design-system.md) for attribution.
+- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, the proposed SVG brand artwork, and local verification. Codex authored the original rural landscape, which is labeled **AI-generated SVG illustration** on the page. Aid360 AI's Round 1 preview calls no AI service.
+- The supplied AI-generated homepage concept served as an external visual reference. The preview uses the approved fictional figures from the project brief. Asset functionality describes the condition of the sample inventory. Water quality is labeled unverified in the example passport.
+- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths during asset authoring. The two local fonts came from Fontsource under the SIL Open Font License 1.1. F03 uses the existing frontend dependencies. See the [design system](docs/design-system.md) for attribution.
 
 ## License
 

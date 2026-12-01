@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./design-system.css";
+@import "./landing.css";
 
 @font-face {
   font-family: "Inter";
@@ -39,11 +40,6 @@
   --color-tone-accent: var(--tone-accent);
 }
 
-.hero {
-  background-image: radial-gradient(ellipse at 85% 45%, var(--color-teal), transparent 53%);
-}
-
-.site-header,
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -51,87 +47,5 @@
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding-block: 1.25rem;
-}
-
-.site-header {
-  border-block-end: 1px solid var(--tone-border);
-}
-
-.site-footer {
   border-block-start: 1px solid var(--tone-border);
-}
-
-.hero-layout,
-.snapshot-layout {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-}
-
-.hero-copy {
-  display: grid;
-  justify-items: start;
-  gap: 1.5rem;
-  min-inline-size: 0;
-}
-
-.hero-art {
-  display: none;
-}
-
-.snapshot:focus-visible {
-  outline-offset: -0.375rem;
-}
-
-@media (min-width: 48rem) {
-  .snapshot-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3rem;
-  }
-}
-
-@media (min-width: 56rem) {
-  .hero-layout {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  }
-
-  .hero-art {
-    position: relative;
-    display: grid;
-    inline-size: min(100%, 27rem);
-    aspect-ratio: 1;
-    place-items: center;
-    justify-self: end;
-    isolation: isolate;
-  }
-
-  .hero-art::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-      repeating-radial-gradient(
-        circle closest-side,
-        transparent 0 14%,
-        rgb(75 233 172 / 19%) 14.4% 14.8%,
-        transparent 15.2% 17%
-      );
-    mask-image: radial-gradient(circle, black 42%, transparent 72%);
-    content: "";
-  }
-
-  .hero-mark {
-    display: grid;
-    inline-size: 38%;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid rgb(75 233 172 / 32%);
-    border-radius: 50%;
-    background: var(--color-hero);
-  }
-
-  .hero-mark img {
-    inline-size: 67%;
-    block-size: auto;
-  }
 }

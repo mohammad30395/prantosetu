@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the F01 scope under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F03 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -15,10 +15,12 @@ This document records the F01 scope under the Aethermind 2026 Round 1 static moc
 
 Round 1 permits static frontend mockups, presentation-only interactions, and documentation for the submission. Before the product-build window opens, the project brief excludes functional backend or asset-management logic, database implementations and schemas, API routes and integrations, server actions, authentication, AI/ML, allocation and budget optimization, live GIS, and persistent application data. It also excludes dormant implementations, prewritten functional code for later use, and reuse of existing project code. Future architecture remains conceptual. Demo values must be clearly labeled fictional.
 
-The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. GitHub metadata checked for F01 shows creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. Public repository access and a public prototype are pending. The project brief requires organizer confirmation for temporary private development. That confirmation is unverified.
+The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. GitHub metadata checked before F03 shows creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. The project owner reported organizer confirmation that development can stay private until completion, when the owner can make the repository public. The repository and prototype links must be public for submission. Both are pending.
+
+F03 uses a static export with only presentation interactions. The homepage labels its scene and asset records as illustrative. Its displayed values are the approved fictional inventory (33 existing water points, 24 functional, 9 broken, 72.7% asset functionality) and intervention plan (8 repairs and 6 new installations). The fictional WP-003 passport records a broken asset in Village C with an inspection required and unverified water quality. Other approved scenario figures are documented in the [project overview](project-overview.md).
 
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The Aid360 AI project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
 
-Record actual assistance from ChatGPT and Codex and any use of third-party tools and assets in the [README](../README.md). Label AI-generated design artwork **AI-generated design concept.** Keep it separate from field photographs and verification evidence. Project documentation describes all example figures as fictional and distinguishes planned features from the static preview.
+The [README](../README.md) records actual assistance from ChatGPT and Codex and the use of third-party tools and assets. The homepage displays **AI-generated SVG illustration** beside the fictional asset data. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.

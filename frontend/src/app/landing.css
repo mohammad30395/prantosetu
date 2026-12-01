@@ -1,0 +1,648 @@
+.landing-page {
+  --layout-max: 96rem;
+  --layout-gutter: clamp(1.25rem, 4.55vw, 5rem);
+}
+
+.landing-skip {
+  position: absolute;
+  z-index: 5;
+  inset: 0.5rem auto auto var(--layout-gutter);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--tone-elevated);
+  color: var(--tone-primary);
+}
+
+.landing-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.landing-header {
+  position: relative;
+  z-index: 3;
+  border-block-end: 1px solid var(--tone-border);
+}
+
+.landing-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 4.5rem;
+}
+
+.landing-brand {
+  display: block;
+  flex: none;
+  border-radius: 0.25rem;
+}
+
+.landing-logo {
+  inline-size: clamp(8.625rem, 11.7vw, 10.5rem);
+  block-size: auto;
+}
+
+.landing-descriptor {
+  display: none;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--tone-control-border);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.desktop-menu {
+  display: none;
+}
+
+.landing-links {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.landing-links a {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.25rem;
+}
+
+.landing-links a:hover,
+.landing-links [aria-current="page"] {
+  color: var(--tone-accent);
+}
+
+.landing-links [aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55rem;
+}
+
+.mobile-menu {
+  margin-inline-start: auto;
+}
+
+.mobile-menu summary {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.38rem;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu summary svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.mobile-menu[open] summary {
+  background: var(--tone-surface);
+  color: var(--tone-accent);
+}
+
+.mobile-menu-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  justify-items: stretch;
+  gap: 0.75rem;
+  padding: 1rem var(--layout-gutter) 1.25rem;
+  border-block-end: 1px solid var(--tone-control-border);
+  background: var(--tone-canvas);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+.mobile-menu-panel .landing-links {
+  flex-direction: column;
+}
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-image: radial-gradient(ellipse at 48% 100%, var(--tone-surface), transparent 72%);
+}
+
+.landing-hero-grid {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1.75rem;
+  padding-block-end: 2rem;
+}
+
+.landing-hero-copy {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: clamp(0.875rem, 1.65vw, 1.55rem);
+  min-inline-size: 0;
+  padding-block-start: clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-badge);
+  background: var(--tone-surface);
+  color: var(--tone-primary);
+  font-size: clamp(0.8rem, 1.1vw, 0.9375rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.hero-eyebrow svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex: none;
+  color: var(--tone-accent);
+}
+
+.landing-title {
+  font-size: clamp(2.125rem, 4.08vw, 4.35rem);
+  letter-spacing: -0.045em;
+  line-height: 1.09;
+}
+
+.landing-title span {
+  display: block;
+}
+
+.hero-description {
+  max-inline-size: 34rem;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-actions svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+
+.landing-hero-copy .prototype-badge {
+  padding: 0;
+  background: transparent;
+  color: var(--tone-secondary);
+}
+
+.landing-hero-copy .prototype-badge .badge-dot {
+  color: var(--tone-accent);
+}
+
+.hero-benefits {
+  inline-size: 100%;
+  padding-block-start: 0.45rem;
+}
+
+.hero-benefits ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 0.75rem;
+  margin-block-start: 0.65rem;
+}
+
+.hero-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero-benefits svg {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  flex: none;
+  color: var(--tone-accent);
+}
+
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: 0.875rem;
+}
+
+.hero-scene {
+  position: relative;
+  z-index: -1;
+  aspect-ratio: 1000 / 620;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--tone-surface);
+}
+
+.hero-scene > img,
+.water-point-overlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.hero-scene > img {
+  object-fit: cover;
+}
+
+.water-point-overlay {
+  pointer-events: none;
+}
+
+.hero-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.hero-information-card {
+  --space-card: clamp(0.75rem, 1.35vw, 1.15rem);
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  background: var(--tone-surface);
+  color: var(--tone-primary);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 22%);
+}
+
+.hero-information-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 750;
+  line-height: 1.23;
+}
+
+.hero-information-card h3 svg {
+  inline-size: 1.22rem;
+  block-size: 1.22rem;
+  flex: none;
+  color: var(--tone-accent);
+}
+
+.hero-information-card p,
+.hero-information-card dl,
+.hero-information-card ul {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.hero-information-card .hero-card-value {
+  font-size: clamp(1.85rem, 2.5vw, 2.4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hero-information-card .hero-card-id {
+  color: var(--tone-accent);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+
+.hero-information-card dl {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.hero-card-counts,
+.hero-card-passport {
+  padding-block-start: 0.45rem;
+  border-block-start: 1px solid var(--tone-border);
+}
+
+.hero-information-card dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem 0.5rem;
+}
+
+.hero-information-card dt {
+  color: var(--tone-secondary);
+}
+
+.hero-information-card dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-information-card .status-badge {
+  padding: 0.17rem 0.4rem;
+  gap: 0.28rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.hero-card-plan {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.hero-card-tag {
+  color: var(--tone-secondary);
+}
+
+.hero-information-card meter {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.55rem;
+  appearance: none;
+  overflow: hidden;
+  border-radius: var(--radius-badge);
+  background: #56756e;
+}
+
+.hero-information-card meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: #56756e;
+}
+
+.hero-information-card meter::-webkit-meter-optimum-value {
+  border-radius: var(--radius-badge);
+  background: var(--tone-accent);
+}
+
+.hero-information-card meter::-moz-meter-bar {
+  border-radius: var(--radius-badge);
+  background: var(--tone-accent);
+}
+
+.hero-guide {
+  justify-self: start;
+  max-inline-size: 100%;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-control);
+  background: var(--tone-canvas);
+  color: var(--tone-secondary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.hero-guide-label {
+  color: var(--tone-primary);
+  font-weight: 700;
+}
+
+.hero-transition {
+  position: absolute;
+  inset: auto 0 -1px;
+  inline-size: 100%;
+  block-size: clamp(1.15rem, 3vw, 2.25rem);
+  pointer-events: none;
+  color: var(--color-background);
+}
+
+.landing-hero:focus-visible,
+.hero-visual:focus-visible,
+.landing-challenge:focus-visible {
+  outline-offset: -0.28rem;
+}
+
+.landing-challenge {
+  padding-block: clamp(2.75rem, 4.3vw, 4rem);
+  background: var(--tone-canvas);
+}
+
+.challenge-grid,
+.challenge-list {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.landing-challenge .section-heading h2::after {
+  display: block;
+  inline-size: 3.5rem;
+  block-size: 0.23rem;
+  margin-block-start: 1.15rem;
+  border-radius: var(--radius-badge);
+  background: var(--color-accent);
+  content: "";
+}
+
+.challenge-list li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.55rem;
+}
+
+.challenge-list li + li {
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--tone-border);
+}
+
+.challenge-list .icon-container {
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  margin-block-end: 0.2rem;
+}
+
+.challenge-list .type-h3 {
+  font-size: clamp(1.075rem, 1.45vw, 1.3rem);
+  text-wrap: initial;
+}
+
+.challenge-list .type-body {
+  max-inline-size: 37ch;
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+
+@media (width < 52rem) {
+  .landing-header-inner {
+    display: grid;
+    align-items: start;
+    gap: 0;
+  }
+
+  .landing-brand {
+    display: flex;
+    align-items: center;
+    min-block-size: 4.5rem;
+    inline-size: max-content;
+  }
+
+  .mobile-menu {
+    margin-inline-start: 0;
+  }
+
+  .mobile-menu summary {
+    position: absolute;
+    inset: 0.875rem var(--layout-gutter) auto auto;
+  }
+
+  .mobile-menu-panel {
+    position: static;
+    padding: 0 0 1rem;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 34rem) {
+  .hero-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .challenge-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .challenge-list li + li {
+    padding-block-start: 0;
+    padding-inline-start: 1.2rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--tone-border);
+  }
+}
+
+@media (min-width: 52rem) {
+  .desktop-menu {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .desktop-menu .landing-links {
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    gap: 0;
+    min-block-size: clamp(34rem, 40vw, 39rem);
+    padding-block-end: 0;
+  }
+
+  .landing-hero-copy {
+    padding-block: 2.5rem 3.9rem;
+  }
+
+  .hero-description {
+    max-inline-size: min(95%, 34rem);
+  }
+
+  .hero-benefits {
+    padding-inline-end: 0.65rem;
+  }
+
+  .hero-benefits ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .hero-benefits li + li {
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--tone-border);
+  }
+
+  .hero-visual {
+    align-content: stretch;
+    grid-template-rows: auto max-content;
+    gap: 0.55rem;
+    margin-inline-end: calc(-1 * max(var(--layout-gutter), (100vw - var(--layout-max)) / 2));
+    padding: 1.65rem max(1.35rem, var(--layout-gutter) * 0.38) 2.4rem 1rem;
+  }
+
+  .hero-scene {
+    position: absolute;
+    inset: 0 0 0 -13%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    mask-image: linear-gradient(90deg, transparent 0 9%, #000 31%);
+  }
+
+  .hero-scene::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(2 35 36 / 45%), transparent 23%);
+    content: "";
+  }
+
+  .hero-cards {
+    grid-row: 1;
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    gap: 0.95rem 1rem;
+  }
+
+  .hero-information-card {
+    inline-size: min(100%, 14.4rem);
+    border-color: #709b88;
+    background: rgb(2 35 36 / 91%);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-card--functionality {
+    place-self: start start;
+    margin-block-start: 2rem;
+  }
+
+  .hero-card--inventory {
+    place-self: start end;
+  }
+
+  .hero-card--passport {
+    place-self: end start;
+    margin-block-end: 1.5rem;
+  }
+
+  .hero-card--plan {
+    place-self: end end;
+  }
+
+  .hero-guide {
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .challenge-grid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 2.45fr);
+    gap: clamp(1.5rem, 3.25vw, 3.85rem);
+  }
+}
+
+@media (min-width: 72rem) {
+  .landing-descriptor {
+    display: block;
+  }
+
+  .hero-card--functionality {
+    margin-inline-start: clamp(1rem, 4.5vw, 5.5rem);
+  }
+}
