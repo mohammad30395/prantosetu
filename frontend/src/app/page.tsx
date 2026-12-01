@@ -1,40 +1,71 @@
+import { BrandLogo } from "@/components/branding/brand-logo";
+import { Container } from "@/components/layout/container";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { Button } from "@/components/ui/button";
+import { MetricCard } from "@/components/ui/metric-card";
+import { PrototypeBadge } from "@/components/ui/prototype-badge";
+
 export default function Home() {
   return (
     <>
-      <div className="hero-surface relative isolate flex flex-1 flex-col bg-hero text-text-light">
-        <header>
-          <div className="site-container flex items-center border-b border-white/15 py-6 sm:py-7">
-            <p className="flex items-center gap-3 font-heading text-xl font-extrabold tracking-tight sm:text-2xl">
-              <span className="wordmark-symbol" aria-hidden="true" />
-              <span>Aid360 <span className="text-accent">AI</span></span>
-            </p>
-          </div>
-        </header>
+      <header data-surface="dark" className="bg-tone-canvas">
+        <Container className="site-header">
+          <BrandLogo variant="dark" />
+          <p className="type-caption text-tone-secondary">Aethermind 2026</p>
+        </Container>
+      </header>
 
-        <main className="site-container flex flex-1 flex-col justify-center py-20 sm:py-28 lg:py-32">
-          <p className="mb-7 flex items-center gap-2.5 text-sm font-semibold text-accent sm:mb-9">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Round 1 · Static prototype
-          </p>
+      <main className="flex-1">
+        <section data-surface="dark" className="hero bg-tone-canvas text-tone-primary" aria-labelledby="hero-title">
+          <Container className="hero-layout section-space">
+            <div className="hero-copy">
+              <PrototypeBadge />
+              <h1 className="type-display" id="hero-title">
+                <span className="block">Deliver Aid Smarter.</span>{" "}
+                <span className="block text-tone-accent">Sustain Impact Longer.</span>
+              </h1>
+              <p className="type-body-lg max-w-[35rem] text-tone-secondary">
+                An intelligent platform for NGOs to allocate resources equitably,
+                manage essential assets throughout their lifecycle, and support
+                long-term, cost-effective community impact.
+              </p>
+              <div>
+                <Button as="a" href="#water-point-example" size="lg">
+                  View fictional example <span aria-hidden="true">↓</span>
+                </Button>
+              </div>
+            </div>
+            <div className="hero-art" aria-hidden="true">
+              <div className="hero-mark">
+                <BrandLogo variant="symbol" size="lg" decorative />
+              </div>
+            </div>
+          </Container>
+        </section>
 
-          <h1 className="hero-title font-heading font-extrabold">
-            <span className="block">Deliver Aid Smarter.</span>{" "}
-            <span className="block text-accent">Sustain Impact Longer.</span>
-          </h1>
-
-          <p className="mt-7 max-w-[35rem] text-base leading-relaxed text-text-light/80 sm:mt-9 sm:text-lg sm:leading-relaxed">
-            An intelligent platform for NGOs to allocate resources equitably,
-            manage essential assets throughout their lifecycle, and support
-            long-term, cost-effective community impact.
-          </p>
-        </main>
-      </div>
+        <section id="water-point-example" className="snapshot section-space" tabIndex={-1} aria-labelledby="snapshot-title">
+          <Container className="snapshot-layout">
+            <SectionHeading
+              id="snapshot-title"
+              title="Water-point snapshot"
+              description="An illustrative inventory of rural water points in Bangladesh."
+            />
+            <MetricCard
+              label="Asset functionality"
+              value="72.7%"
+              supportingText="24 of 33 water points"
+              status="functional"
+              illustrative
+            />
+          </Container>
+        </section>
+      </main>
 
       <footer>
-        <div className="site-container flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-8">
-          <p className="font-semibold">Every resource. Every community. Lasting impact.</p>
-          <p className="text-text-dark/75">Aethermind 2026</p>
-        </div>
+        <Container className="site-footer">
+          <BrandLogo variant="light" size="sm" />
+          <p className="type-body-sm text-tone-secondary">Every resource. Every community. Lasting impact.</p>
+        </Container>
       </footer>
     </>
   );

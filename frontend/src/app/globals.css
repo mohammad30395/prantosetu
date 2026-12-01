@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./design-system.css";
 
 @font-face {
   font-family: "Inter";
@@ -16,7 +17,7 @@
   font-display: swap;
 }
 
-@theme {
+@theme static {
   --color-hero: #022324;
   --color-teal: #063B39;
   --color-accent: #4BE9AC;
@@ -25,62 +26,112 @@
   --color-text-light: #FFFFFF;
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-badge: 999px;
+  --shadow-card: 0 8px 24px rgb(9 43 48 / 6%);
 }
 
-@layer base {
-  :focus-visible {
-    outline: 2px solid var(--color-teal);
-    outline-offset: 4px;
+@theme inline {
+  --color-tone-canvas: var(--tone-canvas);
+  --color-tone-primary: var(--tone-primary);
+  --color-tone-secondary: var(--tone-secondary);
+  --color-tone-accent: var(--tone-accent);
+}
+
+.hero {
+  background-image: radial-gradient(ellipse at 85% 45%, var(--color-teal), transparent 53%);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.site-header {
+  border-block-end: 1px solid var(--tone-border);
+}
+
+.site-footer {
+  border-block-start: 1px solid var(--tone-border);
+}
+
+.hero-layout,
+.snapshot-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  min-inline-size: 0;
+}
+
+.hero-art {
+  display: none;
+}
+
+.snapshot:focus-visible {
+  outline-offset: -0.375rem;
+}
+
+@media (min-width: 48rem) {
+  .snapshot-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   }
 
-  .hero-surface :focus-visible {
-    outline-color: var(--color-accent);
+  .hero-art {
+    position: relative;
+    display: grid;
+    inline-size: min(100%, 27rem);
+    aspect-ratio: 1;
+    place-items: center;
+    justify-self: end;
+    isolation: isolate;
   }
-}
 
-.site-container {
-  width: min(100% - clamp(2.5rem, 10vw, 9rem), 76rem);
-  margin-inline: auto;
-}
+  .hero-art::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      repeating-radial-gradient(
+        circle closest-side,
+        transparent 0 14%,
+        rgb(75 233 172 / 19%) 14.4% 14.8%,
+        transparent 15.2% 17%
+      );
+    mask-image: radial-gradient(circle, black 42%, transparent 72%);
+    content: "";
+  }
 
-/* A static water-ripple motif, independent of the hero content. */
-.hero-surface::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--color-hero) 18%, transparent 84%),
-    repeating-radial-gradient(
-      ellipse at 100% 68%,
-      transparent 0 2.4rem,
-      color-mix(in srgb, var(--color-accent) 14%, transparent) 2.45rem 2.5rem,
-      transparent 2.55rem 3.45rem
-    ),
-    radial-gradient(ellipse at 100% 68%, var(--color-teal), transparent 66%);
-  content: "";
-  pointer-events: none;
-}
+  .hero-mark {
+    display: grid;
+    inline-size: 38%;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(75 233 172 / 32%);
+    border-radius: 50%;
+    background: var(--color-hero);
+  }
 
-.wordmark-symbol {
-  display: inline-block;
-  width: 1.55rem;
-  height: 1.55rem;
-  flex: none;
-  border: 2px solid var(--color-accent);
-  border-radius: 20% 56% 56% 56%;
-  background: radial-gradient(circle, var(--color-accent) 0 2px, transparent 2.5px);
-  transform: rotate(45deg);
-}
-
-.hero-title {
-  font-size: clamp(2.65rem, 6.4vw, 5.4rem);
-  letter-spacing: -0.055em;
-  line-height: 1.09;
-  text-wrap: balance;
-}
-
-@media (max-width: 40rem) {
-  .hero-surface::before {
-    opacity: 0.5;
+  .hero-mark img {
+    inline-size: 67%;
+    block-size: auto;
   }
 }

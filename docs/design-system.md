@@ -1,24 +1,95 @@
 # Design system
 
-## Initial color tokens
+## Proposed identity
 
-| Token | Value | Use |
+Aid360 AI helps NGO teams connect equitable resource allocation with sustainable water-asset management. The proposed mark combines a water droplet with two curved strokes around a central point. The droplet anchors the brand in water services, while the curves suggest resources returning to use through maintenance and repair. The logo remains a proposal for user review.
+
+The SVG wordmark uses outlines from the bundled Plus Jakarta Sans. The outlines keep the assets consistent across static pages and standalone viewers. The AI-assisted SVG brand artwork was drafted with Codex.
+
+| Asset in `frontend/public/branding/` | Usage |
+| --- | --- |
+| `logo-primary.svg` | Horizontal logo on a built-in deep teal plate for use on mixed backgrounds |
+| `logo-dark.svg` | Transparent mark for dark surfaces, with white Aid360 and mint AI |
+| `logo-light.svg` | Transparent mark for light surfaces, with dark teal Aid360 and accessible green AI |
+| `logo-symbol.svg` | Compact mint symbol for dark surfaces |
+| `favicon.svg` | Tab icon with the symbol on a deep teal plate |
+
+Use `BrandLogo` at `sm`, `md`, or `lg` for nominal heights of 28, 36, or 48 px. Preserve the aspect ratio and allow clear space around the shape. Choose the variant for the underlying surface. The component supplies “Aid360 AI” as its accessible name. Use `decorative` when adjacent content already conveys the identity.
+
+## Colors and surfaces
+
+The core Tailwind theme keeps `--color-hero` `#022324`, `--color-teal` `#063B39`, `--color-accent` `#4BE9AC`, `--color-background` `#F7F7EF`, `--color-text-dark` `#092B30`, and `--color-text-light` `#FFFFFF`. Components use the semantic `--tone-*` tokens. Light is the default surface. Use `data-surface="dark"` on a dark section and `data-surface="light"` to restore the light palette within it.
+
+| Semantic token suffix | Light | Dark |
 | --- | --- | --- |
-| `--color-hero` | `#022324` | Deep teal hero and header surface |
-| `--color-teal` | `#063B39` | Secondary teal surface and focus outline on light backgrounds |
-| `--color-accent` | `#4BE9AC` | Mint emphasis and focus outline on dark backgrounds |
-| `--color-background` | `#F7F7EF` | Ivory lower surfaces |
-| `--color-text-dark` | `#092B30` | Primary text on light surfaces |
-| `--color-text-light` | `#FFFFFF` | Primary text on dark surfaces |
+| `canvas` | `#F7F7EF` | `#022324` |
+| `surface` | `#EDF2EC` | `#063B39` |
+| `elevated` | `#FFFFFF` | `#104441` |
+| `primary` | `#092B30` | `#FFFFFF` |
+| `secondary` | `#39565B` | `#C3D7D3` |
+| `muted` | `#526B6C` | `#A1BCB6` |
+| `border` | `#D6E2DA` | `#28504D` |
+| `control-border` | `#637E79` | `#7CA09B` |
+| `accent` / `accent-ink` | `#09654F` / `#FFFFFF` | `#4BE9AC` / `#022324` |
+| `focus` | `#09654F` | `#4BE9AC` |
+| `success` / `success-bg` | `#17643F` / `#E2F5EA` | `#A0EDBC` / `#153B2C` |
+| `warning` / `warning-bg` | `#795014` / `#FFF1D5` | `#FFDB8C` / `#493815` |
+| `critical` / `critical-bg` | `#9D3238` / `#FCE9E9` | `#FFB7B8` / `#49282D` |
+| `info` / `info-bg` | `#255A79` / `#E5F2FA` | `#A8DBF8` / `#173E56` |
+| `muted` / `neutral-bg` | `#526B6C` / `#EDF2EF` | `#A1BCB6` / `#193C3A` |
+| `disabled` / `disabled-bg` | `#526260` / `#E4EBE6` | `#ACBFB9` / `#29403E` |
 
-## Typography and layout
+Use the soft border for decorative dividers and the control border where the edge identifies a control. Keep paired state text and fills together. Use the accent hover, pressed, and soft tokens for interaction states and quiet highlights.
 
-Use Plus Jakarta Sans for headings and the wordmark. Use Inter for body text. Each family falls back to `system-ui, sans-serif`. The prototype stores upright Latin variable WOFF2 files and their SIL Open Font License 1.1 notices in `frontend/public/fonts/`. The files were sourced from version 5.3.0 of each Fontsource distribution and load from the static export. [Inter font distribution](https://fontsource.org/fonts/inter) · [Plus Jakarta Sans font distribution](https://fontsource.org/fonts/plus-jakarta-sans)
+## Typography
 
-Use a centered container with fluid gutters, generous spacing, and responsive heading sizes. Preserve a single H1 and semantic landmarks. Use visible keyboard focus, readable surface and text pairings, and text labels alongside status colors. Navigation, actions, and asset cards should use accessible HTML whenever those components are introduced.
+Use Plus Jakarta Sans for the wordmark and headings. Use Inter for body copy, navigation, buttons, tables, captions, asset details, and tabular figures. Both upright Latin variable WOFF2 files are served from `frontend/public/fonts/` with their existing SIL Open Font License 1.1 notices and a `system-ui, sans-serif` fallback. [Inter font distribution](https://fontsource.org/fonts/inter) · [Plus Jakarta Sans font distribution](https://fontsource.org/fonts/plus-jakarta-sans)
 
-## Approved homepage direction
+| Style | Class | Default size at a 16 px root |
+| --- | --- | --- |
+| Display heading | `type-display` | 38–70.4 px |
+| H1 | `type-h1` | 32–56 px |
+| H2 | `type-h2` | 26–40 px |
+| H3 | `type-h3` | 20–26 px |
+| Body large | `type-body-lg` | 16–18 px |
+| Body regular | `type-body` | 16 px |
+| Body small | `type-body-sm` | 14 px |
+| Caption | `type-caption` | 13 px |
+| Eyebrow | `type-eyebrow` | 13 px, bold |
+| Metric value | `type-metric` | 32–48 px, tabular figures |
 
-The brief describes a selected **AI-generated design concept.** Its image file was unavailable for F01. The written direction describes a premium humanitarian enterprise interface with a dark teal navigation and hero, mint accents, and spacious ivory lower sections. The full homepage hero pairs the approved headline and description with a visualization of rural Bangladeshi water infrastructure. Floating asset cards and subtle links between water points support the scene.
+## Spacing and layout
 
-F01 applies the palette, wordmark, type, and responsive spacing in a minimal preview. The CSS water-ripple motif is decorative. The future homepage should keep text and controls in HTML and identify any AI-generated illustration as concept artwork.
+The Tailwind spacing unit is 4 px at the default root size. Use 4, 8, 12, 16, 24, 32, 48, 64, 80, and 96 px as the standard layout increments. `Container` centers content at a maximum of 76 rem with fluid 20–72 px gutters. Section padding grows from 48 to 96 px, card padding from 20 to 32 px, and the header uses 20 px vertical padding with wrapping for narrow widths.
+
+Start with one column. The example uses two columns at 48 rem and the hero splits at 56 rem. Let copy wrap and keep decorative art out of the mobile layout. Controls use a 10 px radius, cards use 16 px, and status pills use a full radius. Card elevation uses a single low-opacity shadow. Buttons transition background color in 160 ms and honor reduced motion.
+
+## Components
+
+| Component | Purpose |
+| --- | --- |
+| `BrandLogo` | Named or decorative SVG logo with four variants and three sizes |
+| `Container` | Centered responsive page gutters |
+| `SectionHeading` | H1, H2, or H3 with optional eyebrow and description |
+| `Button` | Native action or destination link with four variants and three sizes |
+| `Card` | Elevated content surface with optional article semantics |
+| `StatusBadge` | Explicit asset state label with a decorative status dot |
+| `MetricCard` | Preset value with optional icon, supporting text, status, and fictional-data label |
+| `PrototypeBadge` | Visible Round 1 static prototype label |
+| `IconContainer` | Decorative icon slot for adjacent labeled content |
+
+Use primary for the main action, secondary for a supporting action, outline for a lighter control with a defined edge, and ghost for low-emphasis inline actions. Sizes have minimum heights of 36, 42, and 48 px. Use a native disabled button where an action is unavailable. Link controls require an actual destination. Hover and pressed states change the surface and keyboard focus uses a 2 px outline with 4 px offset.
+
+| Status | Meaning in a prototype example |
+| --- | --- |
+| Functional | The asset is marked operational in the scenario. |
+| Broken | The asset is marked out of operation in the scenario. |
+| Inspection required | The asset condition needs a follow-up inspection. |
+| Pending approval | A decision awaits review. |
+| Unverified | The scenario lacks confirmation of asset status. |
+
+## Accessibility and milestone scope
+
+Keep heading order meaningful, preserve named landmarks, use native controls, and keep every status label visible in text. Target at least 4.5:1 for ordinary text and 3:1 for large text and essential control boundaries or focus cues. Keep the decorative logo mark silent and give fictional metrics a visible label. [WCAG 2.2 text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+The supplied **AI-generated homepage concept** was reviewed for F02. It uses a deep teal header and hero, a mint accent, large two-tone type, and an ivory lower section. The right side depicts rural Bangladesh water points, curved connections, and floating glass-like cards. F02 adapts the hierarchy and color treatment with a decorative brand mark and a single fictional asset metric. The image remains an external visual reference. Its example figures and illustrated recommendations are excluded from the interface. The complete navigation, scene, and feature sections belong to F03.

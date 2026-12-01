@@ -4,7 +4,7 @@
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Public project introduction and Round 1 status | F01 foundation delivered. Full homepage deferred. |
+| `/` | Project introduction, Round 1 status, and branding preview | F02 static preview with a fictional metric. Full homepage scheduled for F03. |
 | `/dashboard` | NGO programme overview | Proposed |
 | `/communities` | Community needs and service gaps | Proposed |
 | `/assets` | Water point inventory and maintenance status | Proposed |
@@ -20,7 +20,8 @@ The full homepage direction pairs an ivory lower canvas with a deep teal navigat
 ## Development milestones
 
 1. **F01, frontend foundation.** Configure the static stack and verification workflow. Deliver a responsive introduction, establish design tokens, and record the Round 1 restrictions and fictional scenario.
-2. **Later frontend milestones.** Complete the public homepage, navigation, water-infrastructure scene, and approved static prototype views. Document the page flows and test mobile layout, readability, keyboard behavior, and prototype labels.
-3. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
+2. **F02, brand and design system.** Preview a proposed logo family and a limited set of components on the existing homepage. Define light and dark surface tokens, typography, spacing, and the accessibility conventions for future screens.
+3. **F03, full homepage.** Develop the navigation, water-infrastructure scene, and approved landing page sections using the F02 system. Confirm the brand direction before extending the prototype.
+4. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
 
-For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges. The complete homepage and Three.js scene are deferred beyond F01.
+For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges. F02 remains a local visual foundation for review.

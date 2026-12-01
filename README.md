@@ -10,16 +10,18 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 ## Round 1 status
 
-F01 is a static homepage preview and a frontend foundation. The approved fictional water-point scenario and future product capabilities are documented for use in later milestones. See the [project overview](docs/project-overview.md) and [frontend plan](docs/frontend-plan.md).
+F02 is a static branding and design system preview. It adds a proposed SVG logo family and presents a single fictional water-point snapshot through reusable components. Future product capabilities and the approved fictional scenario are documented for later milestones. See the [project overview](docs/project-overview.md) and [frontend plan](docs/frontend-plan.md).
 
 ## Stack and repository
 
-The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, ESLint, and npm. It uses self-hosted Inter and Plus Jakarta Sans fonts. GitHub Actions is configured to verify the frontend.
+The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, ESLint, and npm. It uses self-hosted Inter and Plus Jakarta Sans fonts. GitHub Actions is configured to verify the frontend with the existing lockfile.
 
 | Path | Purpose |
 | --- | --- |
 | `frontend/` | Next.js project and npm lockfile |
 | `frontend/src/app/` | Root layout, homepage, and global styles |
+| `frontend/src/components/` | Branding, layout, and reusable UI components |
+| `frontend/public/branding/` | Proposed SVG logo variants and favicon |
 | `frontend/public/fonts/` | Local font assets and their license notices |
 | `docs/` | Project, frontend, design, compliance, and architecture documentation |
 | `.github/workflows/frontend-ci.yml` | Frontend lint, type checking, and static build |
@@ -54,9 +56,9 @@ The preliminary mockup window is November 25 through December 5, 2026. Functiona
 
 ## AI and third-party tool disclosure
 
-- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, and local verification. Aid360 AI's Round 1 preview calls no AI service.
-- The approved homepage direction came from an AI-generated design concept described in the brief. The artwork is absent from the repository. The page uses original CSS styling and text. The project scenario was supplied in the brief and is fictional.
-- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. The Latin variable font files came from Fontsource and are distributed under the SIL Open Font License 1.1. See the [design system](docs/design-system.md) for font attribution.
+- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, the proposed AI-assisted SVG brand artwork, and local verification. Aid360 AI's Round 1 preview calls no AI service.
+- The supplied AI-generated homepage concept is an external visual reference. The local preview uses original SVG and CSS styling with fictional water-point figures from the project brief.
+- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths during asset authoring. The two local fonts came from Fontsource under the SIL Open Font License 1.1. F02 adds no frontend package dependencies. See the [design system](docs/design-system.md) for attribution.
 
 ## License
 
