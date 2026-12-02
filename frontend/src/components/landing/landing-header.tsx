@@ -34,12 +34,12 @@ export function LandingHeader() {
 
         <nav className="desktop-menu" aria-label="Main navigation">
           <LandingLinks />
-          <Button as="a" href="#prototype" size="sm">Explore Prototype</Button>
+          <Button as="a" href="/dashboard" size="sm">Explore Prototype</Button>
         </nav>
 
         <MobileNavigation>
           <LandingLinks />
-          <Button as="a" href="#prototype" size="md">Explore Prototype</Button>
+          <Button as="a" href="/dashboard" size="md">Explore Prototype</Button>
         </MobileNavigation>
       </Container>
     </header>

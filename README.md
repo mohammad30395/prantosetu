@@ -10,7 +10,7 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 ## Round 1 status
 
-The Round 1 homepage presents the proposed NGO workflow, features, fictional intervention comparison, SDG indicators, and pricing hypotheses. Its prototype links lead to the Connected Rural Water Ecosystem, a presentation-only Three.js hero with four fictional records, a matching static poster, and a keyboard-accessible pause control. The NGO dashboard is the next planned prototype screen. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
+The Round 1 homepage presents the proposed NGO workflow, features, fictional intervention comparison, SDG indicators, and pricing hypotheses. Its Three.js hero shows four fictional records alongside the rural landscape, with a static poster and keyboard-accessible pause control. The prototype links open the static NGO Operations Dashboard, which shows a fictional water-point inventory, village breakdown, inspection example, and preset planning budget. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
 
 ## Stack and repository
 
@@ -19,7 +19,7 @@ The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS
 | Path | Purpose |
 | --- | --- |
 | `frontend/` | Next.js project and npm lockfile |
-| `frontend/src/app/` | Root layout, homepage, and global styles |
+| `frontend/src/app/` | Root layout, homepage, dashboard, and styles |
 | `frontend/src/components/` | Branding, layout, and reusable UI components |
 | `frontend/src/components/landing/` | Homepage navigation, hero, solution, workflow, case study, impact, pricing, and footer |
 | `frontend/src/components/three/` | Original scene geometry, lighting, animation and renderer lifecycle |
@@ -47,7 +47,7 @@ npm run typecheck
 npm run build
 ```
 
-The production build writes `out/index.html` and related assets to `frontend/out/`. Serve the export with any static file server. With Python 3 installed, run the following from `frontend/` and open `http://127.0.0.1:4173`.
+The production build writes `out/index.html`, `out/dashboard/index.html`, and related assets to `frontend/out/`. Serve the export with a static file server that supports directory indexes. With Python 3 installed, run the following from `frontend/` and open `http://127.0.0.1:4173`.
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out

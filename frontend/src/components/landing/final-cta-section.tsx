@@ -12,7 +12,7 @@ export function FinalCtaSection() {
             id="final-cta-title"
             title="Every Resource Deserves a Purpose. Every Community Deserves Lasting Impact."
           />
-          <Button as="a" href="#prototype" size="lg">Explore Interactive Prototype <LandingIcon name="arrow" /></Button>
+          <Button as="a" href="/dashboard" size="lg">Explore Interactive Prototype <LandingIcon name="arrow" /></Button>
         </div>
       </Container>
     </section>

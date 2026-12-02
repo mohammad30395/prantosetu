@@ -5,13 +5,13 @@
 | Route | Purpose | Status |
 | --- | --- | --- |
 | `/` | Project introduction, 3D water-point preview, proposed workflow, case study, impact, and pricing | F05 homepage |
-| `/dashboard` | NGO programme overview | Proposed |
+| `/dashboard` | NGO programme overview with fictional KPIs, inventory charts, and budget | F06 static dashboard |
 | `/communities` | Community needs and service gaps | Proposed |
 | `/assets` | Water point inventory and maintenance status | Proposed |
 | `/assets/[id]` | Digital asset passport and inspection history | Proposed |
 | `/planning` | Illustrative repair-versus-replace plans and allocation rationale | Proposed |
 
-The proposed paths are design planning only. Any preliminary screens approved for a later milestone would use static, fictional content and presentation-only interactions. Dynamic data, live maps, and functional workflows belong to the official build phase.
+The implemented screens use static, fictional content and presentation-only navigation. Dynamic data, live maps, and functional workflows belong to the official build phase.
 
 ## Visual direction
 
@@ -19,20 +19,22 @@ The supplied homepage reference guides the dark navigation, split hero, mint hea
 
 ## Landing navigation
 
-| Label | Fragment | Availability |
+| Label | Destination | Availability |
 | --- | --- | --- |
 | Home | `#home` | Hero |
 | Problem | `#problem` | Challenge section |
-| Explore Prototype | `#prototype` | Static hero illustration and fictional information cards |
+| Explore Prototype | `/dashboard` | Static NGO operations dashboard |
 | Solution | `#solution` | Integrated AidBalance AI and AssetCare AI proposal |
 | How It Works | `#how-it-works` | Six-stage proposed workflow and hero CTA target |
 | Features | `#features` | Eight proposed capabilities |
 | Impact | `#impact` | SDG targets and proposed indicators |
 | Pricing | `#pricing` | B2B pricing hypotheses |
 
-Only the existing fragment targets appear in the prototype links. The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 64 rem the hero is split with cards over the scene. Smaller layouts place the illustration after the hero text and the cards in two columns at 34 rem or one below that.
+The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 64 rem the hero is split with cards over the scene. Smaller layouts place the illustration after the hero text and the cards in two columns at 34 rem or one below that.
 
 `page.tsx` assembles all landing sections. `HeroVisual` provides the water-point prototype target and HTML cards. `HeroScene` renders a static poster in that slot and initializes the browser-only renderer when motion preferences allow. An HTML legend labels the representative markers and a button controls animation. The workflow links to `#case-study` for the five-village scenario and preset plan comparison.
+
+The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links back to the homepage case study.
 
 ## Development milestones
 
