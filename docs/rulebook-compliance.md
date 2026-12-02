@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F04 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F05 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -15,11 +15,13 @@ This document records the scope through F04 under the Aethermind 2026 Round 1 st
 
 Round 1 permits static frontend mockups, presentation-only interactions, and documentation for the submission. Before the product-build window opens, the project brief excludes functional backend or asset-management logic, database implementations and schemas, API routes and integrations, server actions, authentication, AI/ML, allocation and budget optimization, live GIS, and persistent application data. It also excludes dormant implementations, prewritten functional code for later use, and reuse of existing project code. Future architecture remains conceptual. Demo values must be clearly labeled fictional.
 
-The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. GitHub metadata checked before F03 shows creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. The project owner reported organizer confirmation that development can stay private until completion, when the owner can make the repository public. The repository and prototype links must be public for submission. Both are pending.
+The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. Authenticated GitHub metadata checked at the start of F05 confirms creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. The project owner reported organizer confirmation that development can stay private until completion, when the owner can make the repository public. The repository and prototype links must be public for submission. Both are pending.
 
 F03 uses a static export with only presentation interactions. The homepage labels its scene and asset records as illustrative. Its displayed values are the approved fictional inventory (33 existing water points, 24 functional, 9 broken, 72.7% asset functionality) and intervention plan (8 repairs and 6 new installations). The fictional WP-003 passport records a broken asset in Village C with an inspection required and unverified water quality. Other approved scenario figures are documented in the [project overview](project-overview.md).
 
 For F04, the project owner reported that the event organizer confirmed that presentation-only, client-side Three.js animation is permitted during the Round 1 static frontend prototype phase. This records the owner's account of the clarification. A verbatim organizer message was not supplied. The scene uses preset geometry, timing, and marker states and preserves the F03 fictional figures. The animation controls only affect the visual playback. The project is served as a static export.
+
+F05 extends the static homepage with the proposed workflow, features, impact indicators, and pricing hypotheses. The fictional case study shows two preset plans and a static village inventory. Its comparison reports additional functional water points. Verified drinking-water access would require separate field evidence.
 
 ## Licensing and disclosure
 

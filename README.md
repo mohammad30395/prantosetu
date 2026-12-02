@@ -10,7 +10,7 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 ## Round 1 status
 
-F04 adds the Connected Rural Water Ecosystem, a presentation-only Three.js hero for the Round 1 static prototype. The homepage retains the approved headline, navigation, challenge section, and four fictional information cards. The scene has a matching static poster and a keyboard-accessible pause control. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
+The Round 1 homepage presents the proposed NGO workflow, features, fictional intervention comparison, SDG indicators, and pricing hypotheses. Its prototype links lead to the Connected Rural Water Ecosystem, a presentation-only Three.js hero with four fictional records, a matching static poster, and a keyboard-accessible pause control. The NGO dashboard is the next planned prototype screen. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
 
 ## Stack and repository
 
@@ -21,7 +21,7 @@ The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS
 | `frontend/` | Next.js project and npm lockfile |
 | `frontend/src/app/` | Root layout, homepage, and global styles |
 | `frontend/src/components/` | Branding, layout, and reusable UI components |
-| `frontend/src/components/landing/` | Homepage navigation, hero, illustration layers, cards, benefits, and challenge |
+| `frontend/src/components/landing/` | Homepage navigation, hero, solution, workflow, case study, impact, pricing, and footer |
 | `frontend/src/components/three/` | Original scene geometry, lighting, animation and renderer lifecycle |
 | `frontend/public/branding/` | Proposed SVG logo variants and favicon |
 | `frontend/public/illustrations/` | Rendered scene poster and original F03 SVG fallback |

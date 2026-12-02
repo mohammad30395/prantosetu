@@ -67,14 +67,8 @@
 }
 
 .landing-links a:hover,
-.landing-links [aria-current="page"] {
+.landing-links a:focus-visible {
   color: var(--tone-accent);
-}
-
-.landing-links [aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.55rem;
 }
 
 .mobile-menu {
@@ -471,7 +465,7 @@
   line-height: 1.48;
 }
 
-@media (width < 52rem) {
+@media (width < 58rem) {
   .landing-header-inner {
     display: grid;
     align-items: start;
@@ -522,7 +516,7 @@
   }
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 58rem) {
   .desktop-menu {
     display: flex;
     flex: 1 1 0;
@@ -534,6 +528,11 @@
   .desktop-menu .landing-links {
     justify-content: center;
     margin-inline: auto;
+    white-space: nowrap;
+  }
+
+  .desktop-menu .landing-links a {
+    padding-inline: clamp(0.4rem, 0.8vw, 0.8rem);
   }
 
   .mobile-menu {
@@ -637,11 +636,13 @@
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .landing-descriptor {
     display: block;
   }
+}
 
+@media (min-width: 72rem) {
   .hero-card--functionality {
     margin-inline-start: clamp(1rem, 4.5vw, 5.5rem);
   }

@@ -3,11 +3,22 @@ import { MobileNavigation } from "@/components/landing/mobile-navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 
+const landingLinks = [
+  { href: "#home", label: "Home" },
+  { href: "#problem", label: "Problem" },
+  { href: "#solution", label: "Solution" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#features", label: "Features" },
+  { href: "#impact", label: "Impact" },
+  { href: "#pricing", label: "Pricing" },
+];
+
 function LandingLinks() {
   return (
     <ul className="landing-links">
-      <li><a href="#home" aria-current="page">Home</a></li>
-      <li><a href="#problem">Problem</a></li>
+      {landingLinks.map(({ href, label }) => (
+        <li key={href}><a href={href}>{label}</a></li>
+      ))}
     </ul>
   );
 }
