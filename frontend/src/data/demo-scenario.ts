@@ -4,7 +4,19 @@ export const demoVillages = [
   { name: "C", households: 150, total: 10, functional: 2, broken: 8 },
   { name: "D", households: 250, total: 3, functional: 3, broken: 0 },
   { name: "E", households: 100, total: 8, functional: 8, broken: 0 },
-];
+] as const;
+
+export type DemoVillageName = (typeof demoVillages)[number]["name"];
+
+export const demoInventory = {
+  villages: 5,
+  households: 800,
+  total: 33,
+  functional: 24,
+  broken: 9,
+  functionalShare: "72.7%",
+  brokenShare: "27.3%",
+};
 
 export const newInstallationsPlan = {
   title: "New installations only",

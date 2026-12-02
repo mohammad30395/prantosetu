@@ -6,10 +6,11 @@
 | --- | --- | --- |
 | `/` | Project introduction, 3D water-point preview, proposed workflow, case study, impact, and pricing | F05 homepage |
 | `/dashboard` | NGO programme overview with fictional KPIs, inventory charts, and budget | F06 static dashboard |
-| `/communities` | Community needs and service gaps | Proposed |
-| `/assets` | Water point inventory and maintenance status | Proposed |
-| `/assets/[id]` | Digital asset passport and inspection history | Proposed |
-| `/planning` | Illustrative repair-versus-replace plans and allocation rationale | Proposed |
+| `/communities` | Fictional inventory and selectable village assessments | F07 static coverage screen |
+| `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
+| `/assets/demo-003` | WP-003 digital asset passport and illustrative inspection history | F07 static passport |
+| `/planner` | Illustrative repair-versus-replace plans and allocation rationale | F08 planned |
+| `/maintenance`, `/impact` | Illustrative maintenance and impact reporting | F09 planned |
 
 The implemented screens use static, fictional content and presentation-only navigation. Dynamic data, live maps, and functional workflows belong to the official build phase.
 
@@ -36,6 +37,8 @@ The mobile menu uses a native disclosure, with a client enhancement for Escape a
 
 The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links back to the homepage case study.
 
+The operations shell links the dashboard, community coverage, and registry. WP-003 opens from the registry and the dashboard inspection example. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens. Planned pages appear as text in the sidebar.
+
 ## Development milestones
 
 1. **F01, frontend foundation.** Configure the static stack and verification workflow. Deliver a responsive introduction, establish design tokens, and record the Round 1 restrictions and fictional scenario.
@@ -44,6 +47,8 @@ The dashboard navigation links to its overview, water points, villages, and plan
 4. **F04, Connected Rural Water Ecosystem.** Add the original, animated Three.js scene, a matching static poster, and accessible motion controls inside the existing hero.
 5. **F05, complete homepage.** Add the solution, workflow, features, fictional case study, impact, pricing, final CTA, and footer.
 6. **F06, NGO Operations Dashboard.** Add a static dashboard shell and fictional indicators.
-7. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
+7. **F07, Community & Asset Management.** Complete the static coverage screen, registry, and WP-003 passport. Verify the five exported routes and the F07 flows at desktop and mobile widths.
+8. **F08, Resource Allocation Planner.** Add the preset plan comparison screen.
+9. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
 
 For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges.
