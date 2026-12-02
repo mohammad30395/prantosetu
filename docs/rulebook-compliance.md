@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F08 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F09 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -26,6 +26,8 @@ F05 extends the static homepage with the proposed workflow, features, impact ind
 F06 shows preset inventory and budget values in the static NGO dashboard. F07 uses the same fictional scenario for its schematic, registry totals, sample records, and WP-003 passport. Marker selection switches among predefined village details. The registry and timeline display fictional records, the QR illustration is a visual placeholder, and the passport describes field checks that would be required before making a decision.
 
 F08 displays fixed costs, outcomes, and bar widths for two fictional allocation plans. Its rationale identifies villages for potential assessment and explains the assumptions behind the preset comparison. The radio selection, checklist, and review preview are transient browser UI. Field verification stays pending throughout the demo.
+
+F09 presents a static maintenance queue with fictional follow-ups and a donor report using the preset F08 projections. The report distinguishes inventory functionality and projected additions from verified drinking-water access. Proposed indicators identify the field evidence needed for reporting, including water quality, service availability, accessibility, and repair history.
 
 ## Licensing and disclosure
 

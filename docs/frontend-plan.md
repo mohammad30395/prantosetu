@@ -10,7 +10,8 @@
 | `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
 | `/assets/demo-003` | WP-003 digital asset passport and illustrative inspection history | F07 static passport |
 | `/planner` | Preset plan comparison, rationale, and demo human review | F08 static planner |
-| `/maintenance`, `/impact` | Illustrative maintenance and impact reporting | F09 planned |
+| `/maintenance` | Fictional inspection and maintenance follow-ups | F09 static queue |
+| `/impact` | Donor briefing with preset projections and evidence needs | F09 static report |
 
 The implemented screens use static, fictional content and presentation-only navigation. Dynamic data, live maps, and functional workflows belong to the official build phase.
 
@@ -37,9 +38,11 @@ The mobile menu uses a native disclosure, with a client enhancement for Escape a
 
 The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links to the Planner and the homepage case study.
 
-The operations shell links the dashboard, community coverage, registry, and Planner. WP-003 opens from the registry and the dashboard inspection example. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens. Planned pages appear as text in the sidebar.
+The operations shell links the dashboard, community coverage, registry, Planner, Maintenance, and Impact Report. WP-003 opens from the registry, dashboard inspection example, and maintenance queue. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens.
 
 The Planner shows prewritten figures from the same fictional scenario as the homepage case study. It links back to community coverage and the registry for context. Its native radio buttons and checklist control a temporary demo review preview.
+
+The Planner links to the donor report after the review panel. The report uses the same two scenario plans and shows the evidence required to verify service outcomes. The maintenance queue links the WP-003 example to its passport and the donor report.
 
 ## Development milestones
 
@@ -51,7 +54,8 @@ The Planner shows prewritten figures from the same fictional scenario as the hom
 6. **F06, NGO Operations Dashboard.** Add a static dashboard shell and fictional indicators.
 7. **F07, Community & Asset Management.** Complete the static coverage screen, registry, and WP-003 passport. Verify the five exported routes and the F07 flows at desktop and mobile widths.
 8. **F08, Resource Allocation Planner.** Add the preset comparison, rationale, and local demo review.
-9. **F09, Maintenance & Impact.** Add static maintenance and impact reporting views.
-10. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
+9. **F09, Maintenance & Impact.** Add the static inspection queue, donor report, and field evidence indicators.
+10. **F10, Integration & Quality Assurance.** Verify the full static demo flow, accessibility, provenance, and submission readiness.
+11. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
 
 For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges.

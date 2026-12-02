@@ -104,7 +104,10 @@ export default function AssetPassport() {
         </div>
       </div>
 
-      <div><Button as="a" href="/assets/" variant="outline">Back to Asset Registry</Button></div>
+      <div className="flex flex-wrap gap-2">
+        <Button as="a" href="/assets/" variant="outline">Back to Asset Registry</Button>
+        <Button as="a" href="/maintenance/">View Inspection Queue</Button>
+      </div>
     </OperationsShell>
   );
 }

@@ -130,6 +130,7 @@ export default function Planner() {
       </section>
 
       <PlannerReview />
+      <div><Button as="a" href="/impact/">View Impact Report</Button></div>
     </OperationsShell>
   );
 }
