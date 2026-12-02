@@ -9,7 +9,7 @@
 | `/communities` | Fictional inventory and selectable village assessments | F07 static coverage screen |
 | `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
 | `/assets/demo-003` | WP-003 digital asset passport and illustrative inspection history | F07 static passport |
-| `/planner` | Illustrative repair-versus-replace plans and allocation rationale | F08 planned |
+| `/planner` | Preset plan comparison, rationale, and demo human review | F08 static planner |
 | `/maintenance`, `/impact` | Illustrative maintenance and impact reporting | F09 planned |
 
 The implemented screens use static, fictional content and presentation-only navigation. Dynamic data, live maps, and functional workflows belong to the official build phase.
@@ -35,9 +35,11 @@ The mobile menu uses a native disclosure, with a client enhancement for Escape a
 
 `page.tsx` assembles all landing sections. `HeroVisual` provides the water-point prototype target and HTML cards. `HeroScene` renders a static poster in that slot and initializes the browser-only renderer when motion preferences allow. An HTML legend labels the representative markers and a button controls animation. The workflow links to `#case-study` for the five-village scenario and preset plan comparison.
 
-The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links back to the homepage case study.
+The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links to the Planner and the homepage case study.
 
-The operations shell links the dashboard, community coverage, and registry. WP-003 opens from the registry and the dashboard inspection example. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens. Planned pages appear as text in the sidebar.
+The operations shell links the dashboard, community coverage, registry, and Planner. WP-003 opens from the registry and the dashboard inspection example. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens. Planned pages appear as text in the sidebar.
+
+The Planner shows prewritten figures from the same fictional scenario as the homepage case study. It links back to community coverage and the registry for context. Its native radio buttons and checklist control a temporary demo review preview.
 
 ## Development milestones
 
@@ -48,7 +50,8 @@ The operations shell links the dashboard, community coverage, and registry. WP-0
 5. **F05, complete homepage.** Add the solution, workflow, features, fictional case study, impact, pricing, final CTA, and footer.
 6. **F06, NGO Operations Dashboard.** Add a static dashboard shell and fictional indicators.
 7. **F07, Community & Asset Management.** Complete the static coverage screen, registry, and WP-003 passport. Verify the five exported routes and the F07 flows at desktop and mobile widths.
-8. **F08, Resource Allocation Planner.** Add the preset plan comparison screen.
-9. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
+8. **F08, Resource Allocation Planner.** Add the preset comparison, rationale, and local demo review.
+9. **F09, Maintenance & Impact.** Add static maintenance and impact reporting views.
+10. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
 
 For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges.

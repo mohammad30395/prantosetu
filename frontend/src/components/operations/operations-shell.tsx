@@ -9,6 +9,7 @@ const routes = [
   { href: "/dashboard", label: "Dashboard", icon: "layers" },
   { href: "/communities", label: "Communities", icon: "people" },
   { href: "/assets", label: "Asset Registry", icon: "water" },
+  { href: "/planner", label: "Planner", icon: "clipboard" },
 ] as const;
 
 type OperationsShellProps = {
@@ -51,7 +52,6 @@ export function OperationsShell({ current, title, description, sectionNavigation
             </nav>
             {sectionNavigation}
             <ul className="operations-planned type-caption" aria-label="Planned prototype pages" role="list">
-              <li>Allocation Planner <span>Planned</span></li>
               <li>Maintenance &amp; Impact <span>Planned</span></li>
             </ul>
           </div>

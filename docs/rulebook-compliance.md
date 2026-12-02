@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F07 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F08 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -24,6 +24,8 @@ For F04, the project owner reported that the event organizer confirmed that pres
 F05 extends the static homepage with the proposed workflow, features, impact indicators, and pricing hypotheses. The fictional case study shows two preset plans and a static village inventory. Its comparison reports additional functional water points. Verified drinking-water access would require separate field evidence.
 
 F06 shows preset inventory and budget values in the static NGO dashboard. F07 uses the same fictional scenario for its schematic, registry totals, sample records, and WP-003 passport. Marker selection switches among predefined village details. The registry and timeline display fictional records, the QR illustration is a visual placeholder, and the passport describes field checks that would be required before making a decision.
+
+F08 displays fixed costs, outcomes, and bar widths for two fictional allocation plans. Its rationale identifies villages for potential assessment and explains the assumptions behind the preset comparison. The radio selection, checklist, and review preview are transient browser UI. Field verification stays pending throughout the demo.
 
 ## Licensing and disclosure
 

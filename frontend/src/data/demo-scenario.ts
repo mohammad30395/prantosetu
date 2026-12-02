@@ -43,3 +43,19 @@ export const combinedPlan = {
 };
 
 export const demoBudget = "BDT 500,000";
+
+export const demoUnitCosts = {
+  installation: "BDT 50,000",
+  repair: "BDT 10,000",
+};
+
+export const demoPlanComparison = {
+  costReduction: "24%",
+  costDifference: "BDT 120,000",
+  additionalPointsIncrease: "40%",
+};
+
+export const demoAllocationOptions = [
+  { id: "A", label: "New-only plan", figures: newInstallationsPlan },
+  { id: "B", label: "Combined plan", figures: combinedPlan },
+] as const;

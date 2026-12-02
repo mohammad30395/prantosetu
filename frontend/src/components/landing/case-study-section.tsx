@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Card } from "@/components/ui/card";
-import { combinedPlan, demoVillages, newInstallationsPlan } from "@/data/demo-scenario";
+import { combinedPlan, demoPlanComparison, demoUnitCosts, demoVillages, newInstallationsPlan } from "@/data/demo-scenario";
 
 const plans = [newInstallationsPlan, combinedPlan];
 
@@ -16,7 +16,7 @@ export function CaseStudySection() {
           description="Five villages, 800 households, and a BDT 500,000 budget. The example starts with 33 water points, of which 24 are functional and nine are broken."
         />
         <p className="type-body text-tone-secondary">
-          The example assumes BDT 50,000 per new water point and BDT 10,000 per repair.
+          The example assumes {demoUnitCosts.installation} per new water point and {demoUnitCosts.repair} per repair.
         </p>
         <div className="plan-grid">
           {plans.map((plan) => (
@@ -42,8 +42,8 @@ export function CaseStudySection() {
           ))}
         </div>
         <ul className="case-results" aria-label="Combined plan compared with new installations only">
-          <li><strong>24%</strong><span>lower cost in this example</span></li>
-          <li><strong>40%</strong><span>more additional functional water points (14 versus 10)</span></li>
+          <li><strong>{demoPlanComparison.costReduction}</strong><span>lower cost in this example</span></li>
+          <li><strong>{demoPlanComparison.additionalPointsIncrease}</strong><span>more additional functional water points ({combinedPlan.added} versus {newInstallationsPlan.added})</span></li>
         </ul>
         <p className="case-note type-body-sm text-tone-secondary">
           The comparison uses preset assumptions. Field decisions require confirmation of repairability, safety, water quality,

@@ -99,7 +99,10 @@ export default function Dashboard() {
             <div><dt>Illustrative plan cost</dt><dd>{combinedPlan.cost}</dd></div>
             <div><dt>Budget remaining</dt><dd>{combinedPlan.remaining}</dd></div>
           </dl>
-          <Button as="a" href="/#case-study" variant="outline">Compare the Example Plans</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button as="a" href="/planner/">Open Planner</Button>
+            <Button as="a" href="/#case-study" variant="outline">Compare the Example Plans</Button>
+          </div>
         </Card>
       </section>
     </OperationsShell>

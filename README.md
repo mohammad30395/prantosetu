@@ -14,6 +14,8 @@ The Round 1 homepage presents the proposed NGO workflow, features, fictional int
 
 The dashboard links to Community Coverage (`/communities/`), the Asset Registry (`/assets/`), and the WP-003 Digital Asset Passport (`/assets/demo-003/`). The community map shows five fictional villages and switches between preset summaries. The registry distinguishes the full fictional inventory from five sample records. The passport presents a fictional timeline, a QR placeholder, and a proposed field inspection.
 
+The Resource Allocation Planner (`/planner/`) compares the preset new-only and combined plans from the same fictional scenario. It shows assumed unit costs, budget and water-point totals, and field checks for the illustrative plans. The demo review uses temporary UI controls and retains a pending field-verification status.
+
 ## Stack and repository
 
 The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, ESLint, and npm. It uses self-hosted Inter and Plus Jakarta Sans fonts. GitHub Actions is configured to verify the frontend with the existing lockfile.

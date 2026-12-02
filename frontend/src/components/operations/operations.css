@@ -309,10 +309,6 @@
   font-size: 1rem;
 }
 
-.operations-budget + .button {
-  justify-self: start;
-}
-
 @media (min-width: 22rem) {
   .operations-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -321,7 +317,7 @@
 
 @media (min-width: 40rem) {
   .operations-page-links {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .operations-section-nav ul {
