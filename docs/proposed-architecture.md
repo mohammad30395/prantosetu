@@ -1,8 +1,8 @@
 # Proposed architecture
 
-## F01 implementation
+## Verified Round 1 baseline
 
-The Next.js App Router compiles the public homepage to static files. The exported HTML, styles, fonts, and framework assets can be served by a plain static host. The preview presents the project introduction and prototype status. CI runs npm dependency installation, linting, TypeScript checks, and the static build.
+The Next.js App Router exports the homepage and seven operations pages as static files. The preview uses fictional water-point records, preset allocation plans, and a temporary review demonstration. Use the `feature/f11-round1-release` snapshot at `b38a896` as the verified preview reference. The [frontend plan](frontend-plan.md#f10-integration-and-quality-assurance) records the route and accessibility checks.
 
 ## Concept for the official build phase
 
@@ -11,4 +11,17 @@ The Next.js App Router compiles the public homepage to static files. The exporte
 - **Explainable decision support.** A proposed service would combine community needs, asset condition, and available budget to support repair, replacement, and equitable allocation decisions. Reviewers would see the reasons, assumptions, and tradeoffs behind a recommendation and retain approval authority.
 - **Audit and reporting.** The system would record which evidence was available when a recommendation was reviewed and which plan NGO staff approved. Reporting would distinguish asset functionality from separately measured water safety and access.
 
-These capabilities are design proposals for the official build phase. Implementation details and technology choices are deferred. The [fictional demo scenario](project-overview.md#fictional-demo-scenario) illustrates the proposed workflow through fixed values.
+These capabilities are design proposals for the official build phase. Confirm finalist participation before beginning implementation on or after December 11, 2026 at noon Bangladesh time. The [rulebook compliance notes](rulebook-compliance.md) record the Round 1 scope and the official build window.
+
+## Proposed delivery order and acceptance criteria
+
+The first functional slice would let a field officer record an inspection of the fictional WP-003 asset and a programme manager review the observation. That gives the later planner and report a traceable condition record to reference. Use the [fictional demo scenario](project-overview.md#fictional-demo-scenario) for the walkthrough.
+
+| Order | Existing preview | Acceptance after implementation |
+| --- | --- | --- |
+| 1. Record and review an inspection | Asset Registry, WP-003 Passport, Maintenance | An authorized field officer submits a dated observation. A programme manager can review the observation and its source from the passport. A user outside the organization is denied access. |
+| 2. Compare interventions | Communities, Planner | The reviewer can compare feasible inspection, repair, replacement, and new-installation options using the available evidence and budget. Each option explains its assumptions and shows where evidence is missing. |
+| 3. Record a human decision | Planner review panel | An authorized officer records a decision and its rationale. The decision retains the comparison and evidence used at the time. An incomplete field check remains visible to the reviewer. |
+| 4. Verify service and report | Maintenance, Impact Report | A service-restoration claim has a field verification record. The report clearly labels forecast figures and separately records evidence for safe drinking-water access. |
+
+The first demo checkpoint is a traceable inspection and review on one asset. Model-based risk prediction remains conditional on suitable data and evaluation. The end-to-end demo uses fictional records, with human decision authority and evidence requirements visible at each step.

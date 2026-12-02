@@ -27,10 +27,10 @@ export function HeroSection() {
           </p>
 
           <div className="hero-actions">
-            <Button as="a" href="#prototype" size="lg">
+            <Button as="a" href="/dashboard" size="lg">
               Explore Interactive Prototype <LandingIcon name="arrow" />
             </Button>
-            <Button as="a" href="#prototype-guide" variant="outline" size="lg">
+            <Button as="a" href="#how-it-works" variant="outline" size="lg">
               How It Works
             </Button>
           </div>

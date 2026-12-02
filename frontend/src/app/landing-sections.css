@@ -1,0 +1,328 @@
+.landing-section {
+  border-block-start: 1px solid var(--tone-border);
+}
+
+.landing-section:focus-visible {
+  outline-offset: -4px;
+}
+
+.landing-section-inner {
+  --layout-max: 76rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.landing-section-tinted {
+  background: var(--tone-surface);
+}
+
+.landing-section-dark,
+.landing-footer {
+  background: var(--tone-canvas);
+  color: var(--tone-primary);
+}
+
+.solution-grid,
+.workflow-list,
+.feature-grid,
+.plan-grid,
+.impact-grid,
+.pricing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.landing-content-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.65rem;
+}
+
+.landing-content-card .type-h3 {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  text-wrap: wrap;
+}
+
+.solution-summary {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.1rem;
+  padding: var(--space-card);
+  border-radius: var(--radius-card);
+  background: var(--tone-surface);
+  color: var(--tone-primary);
+}
+
+.solution-summary > div {
+  flex: 1 1 15rem;
+}
+
+.workflow-list {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--tone-border);
+  border-radius: var(--radius-card);
+  background: var(--tone-border);
+}
+
+.workflow-list > li {
+  padding: var(--space-card);
+  background: var(--tone-canvas);
+}
+
+.workflow-step {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--tone-accent-soft);
+  color: var(--tone-accent);
+  font-weight: 750;
+}
+
+.feature-grid .card,
+.pricing-grid .card {
+  block-size: 100%;
+}
+
+.plan-card {
+  justify-items: stretch;
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-metrics,
+.plan-details {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.plan-metric,
+.plan-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.plan-metric {
+  position: relative;
+  padding-block-end: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.plan-metric dd {
+  color: var(--tone-accent);
+}
+
+.plan-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  block-size: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--tone-canvas);
+}
+
+.plan-bar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--tone-accent);
+}
+
+.plan-details {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--tone-control-border);
+  color: var(--tone-secondary);
+}
+
+.plan-details dd {
+  color: var(--tone-primary);
+  font-weight: 650;
+}
+
+.case-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2.25rem;
+}
+
+.case-results li {
+  display: flex;
+  flex: 1 1 18rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--tone-border);
+  font-size: 0.875rem;
+}
+
+.case-results strong {
+  color: var(--tone-accent);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.case-note {
+  max-inline-size: 75ch;
+}
+
+.case-baseline {
+  max-inline-size: 42rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
+}
+
+.case-baseline summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.case-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-block-start: 1px solid var(--tone-border);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-table :is(th, td) {
+  padding: 0.55rem 0.15rem;
+}
+
+.case-table th {
+  font-size: clamp(0.63rem, 2.3vw, 0.875rem);
+  overflow-wrap: anywhere;
+}
+
+.case-table tbody tr:nth-child(odd) {
+  background: var(--tone-surface);
+}
+
+.impact-grid {
+  gap: 1.5rem;
+}
+
+.impact-target {
+  padding: var(--space-card);
+  border-radius: var(--radius-card);
+  background: var(--tone-accent-soft);
+}
+
+.impact-metrics {
+  padding: var(--space-card);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--radius-card);
+}
+
+.impact-list {
+  display: grid;
+  gap: 0.45rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.impact-list li::marker {
+  color: var(--tone-accent);
+}
+
+.pricing-card h3 {
+  font-weight: 650;
+}
+
+.pricing-amount {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.final-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.35rem, 5vw, 3.5rem);
+  border-radius: var(--radius-card);
+  background: linear-gradient(115deg, var(--tone-canvas), var(--tone-surface));
+  color: var(--tone-primary);
+}
+
+.final-cta .section-heading {
+  max-inline-size: 34rem;
+}
+
+.final-cta .button svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.landing-footer {
+  padding-block: 2rem 1.25rem;
+}
+
+.footer-main,
+.footer-links,
+.footer-disclosure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-block-end: 0.5rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-links a:hover {
+  color: var(--tone-accent);
+}
+
+.footer-disclosure {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--tone-border);
+}
+
+@media (min-width: 38rem) {
+  .solution-grid,
+  .workflow-list,
+  .feature-grid,
+  .plan-grid,
+  .impact-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .workflow-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,8 +1,14 @@
-import { BrandLogo } from "@/components/branding/brand-logo";
+import { CaseStudySection } from "@/components/landing/case-study-section";
 import { ChallengeSection } from "@/components/landing/challenge-section";
+import { FeaturesSection } from "@/components/landing/features-section";
+import { FinalCtaSection } from "@/components/landing/final-cta-section";
 import { HeroSection } from "@/components/landing/hero-section";
+import { ImpactSection } from "@/components/landing/impact-section";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
-import { Container } from "@/components/layout/container";
+import { PricingSection } from "@/components/landing/pricing-section";
+import { SolutionSection } from "@/components/landing/solution-section";
+import { WorkflowSection } from "@/components/landing/workflow-section";
 
 export default function Home() {
   return (
@@ -12,13 +18,15 @@ export default function Home() {
       <main>
         <HeroSection />
         <ChallengeSection />
+        <SolutionSection />
+        <WorkflowSection />
+        <FeaturesSection />
+        <CaseStudySection />
+        <ImpactSection />
+        <PricingSection />
+        <FinalCtaSection />
       </main>
-      <footer>
-        <Container className="site-footer">
-          <BrandLogo variant="light" size="sm" />
-          <p className="type-body-sm text-tone-secondary">Every resource. Every community. Lasting impact.</p>
-        </Container>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }
