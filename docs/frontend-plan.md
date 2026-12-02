@@ -44,6 +44,22 @@ The Planner shows prewritten figures from the same fictional scenario as the hom
 
 The Planner links to the donor report after the review panel. The report uses the same two scenario plans and shows the evidence required to verify service outcomes. The maintenance queue links the WP-003 example to its passport and the donor report.
 
+## F10 integration and quality assurance
+
+F10 verified the static export from F09 commit `9992642` with Node.js 24.23.0. Lint, typecheck, and build passed. All eight product routes served their exported HTML with HTTP 200. All 27 distinct link destinations resolved, including page fragments.
+
+| Check | Result |
+| --- | --- |
+| Responsive layout | Eight routes at 320, 390, 768, 1024, 1440, and 1920 CSS px without horizontal overflow. |
+| Keyboard | Skip link, mobile menu and Escape focus return, village selection, WP-003, Planner review, Maintenance, and Impact Report. |
+| Accessibility | Axe reported zero WCAG A/AA violations at 390 and 1440 px. Background sampling of the homepage text flagged over gradients and imagery met the applicable contrast thresholds on the reduced-motion view. |
+| Static fallback | All eight pages rendered with JavaScript disabled. Dashboard, Planner, and donor report links worked through the static server. |
+| Three.js | Play/pause and reduced-motion poster passed. Blocking WebGL showed the poster, and blocking the WebP showed the labeled SVG. |
+
+Two cold loads in local Chrome over loopback used software WebGL and no network throttling. The first scene frame appeared at about 1,234 ms at 1440 px and 864 ms at 390 px. The requested uncompressed JavaScript totaled approximately 1,038 KiB in each sample. The startup layout shift up to the first scene frame was 0.0274 and 0, respectively. These samples describe local startup. Deployed and physical-device performance are unmeasured.
+
+The [compliance notes](rulebook-compliance.md#f10-submission-readiness) record the remaining publication requirements.
+
 ## Development milestones
 
 1. **F01, frontend foundation.** Configure the static stack and verification workflow. Deliver a responsive introduction, establish design tokens, and record the Round 1 restrictions and fictional scenario.
@@ -55,7 +71,9 @@ The Planner links to the donor report after the review panel. The report uses th
 7. **F07, Community & Asset Management.** Complete the static coverage screen, registry, and WP-003 passport. Verify the five exported routes and the F07 flows at desktop and mobile widths.
 8. **F08, Resource Allocation Planner.** Add the preset comparison, rationale, and local demo review.
 9. **F09, Maintenance & Impact.** Add the static inspection queue, donor report, and field evidence indicators.
-10. **F10, Integration & Quality Assurance.** Verify the full static demo flow, accessibility, provenance, and submission readiness.
-11. **Official build phase.** Implement functional services and connect approved interfaces once the product-build window opens on December 11 at noon Bangladesh time, subject to the competition timetable.
+10. **F10, Integration & Quality Assurance.** Verify the eight-route static demo, accessibility, provenance, and publication readiness.
+11. **F11, Deployment & Submission.** Publish the authorized code and static export, verify the four public submission links, and confirm submission.
+
+The official product-build window opens on December 11 at noon Bangladesh time for confirmed finalists.
 
 For Round 1, prioritize clear scope, prominent prototype and fictional data labels, a static build, and easy access for judges.

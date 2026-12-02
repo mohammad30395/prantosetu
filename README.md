@@ -61,6 +61,8 @@ The production build writes an `index.html` for each route to `frontend/out/`. S
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
+The [F10 verification results](docs/frontend-plan.md#f10-integration-and-quality-assurance) record the tested routes, accessibility checks, WebGL fallbacks, and local startup figures.
+
 ## Competition compliance
 
 The preliminary mockup window is November 25 through December 5, 2026. Functional product work starts December 11, 2026 at noon Bangladesh time. The preliminary repository is limited to static frontend work and documentation. Backend, databases, APIs, authentication, AI/ML, operational asset management, live GIS, persistent application data, and allocation or budget optimization are outside the preliminary implementation scope. Competition submissions require a public repository created on or after November 25 and a publicly accessible prototype. See the [compliance notes](docs/rulebook-compliance.md).

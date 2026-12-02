@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F09 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the scope through F10 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -15,7 +15,7 @@ This document records the scope through F09 under the Aethermind 2026 Round 1 st
 
 Round 1 permits static frontend mockups, presentation-only interactions, and documentation for the submission. Before the product-build window opens, the project brief excludes functional backend or asset-management logic, database implementations and schemas, API routes and integrations, server actions, authentication, AI/ML, allocation and budget optimization, live GIS, and persistent application data. It also excludes dormant implementations, prewritten functional code for later use, and reuse of existing project code. Future architecture remains conceptual. Demo values must be clearly labeled fictional.
 
-The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. Authenticated GitHub metadata checked at the start of F05 confirms creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. The project owner reported organizer confirmation that development can stay private until completion, when the owner can make the repository public. The F06 audit found a live earlier homepage on Vercel. Public repository access and deployment of the current prototype are pending.
+The Round 1 submission requires publicly accessible links for the repository and the deployed prototype, alongside the pitch deck and video. The repository must have been created on or after November 25. Authenticated GitHub metadata checked during F10 confirms creation on December 2, 2026 at 12:42:13 a.m. Bangladesh time and private visibility. The project owner reported organizer confirmation that development can stay private until completion, when the owner can make the repository public.
 
 F03 uses a static export with only presentation interactions. The homepage labels its scene and asset records as illustrative. Its displayed values are the approved fictional inventory (33 existing water points, 24 functional, 9 broken, 72.7% asset functionality) and intervention plan (8 repairs and 6 new installations). The fictional WP-003 passport records a broken asset in Village C with an inspection required and unverified water quality. Other approved scenario figures are documented in the [project overview](project-overview.md).
 
@@ -34,3 +34,16 @@ F09 presents a static maintenance queue with fictional follow-ups and a donor re
 The competition requires public code under an open-source license. The Aid360 AI project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
 
 The [README](../README.md) records assistance from ChatGPT and Codex and the use of Three.js and other tools. The homepage displays **AI-assisted 3D illustration** beside the fictional data and labels the original SVG fallback when displayed. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.
+
+## F10 submission readiness
+
+The [local verification](frontend-plan.md#f10-integration-and-quality-assurance) confirmed eight exported pages and zero external resource requests in the route check. The source review covered browser-only interactions, fixed fictional records, and the absence of backend routes, database schemas, persistence, API integrations, authentication, AI/ML, and optimization implementation. The history review found zero matches for the sampled API token and private key signatures. Asset review confirmed the bundled font notices and the documented AI disclosures for the homepage scene, village schematic, asset artwork, and QR placeholder.
+
+| Round 1 requirement | F10 finding |
+| --- | --- |
+| Public code and open-source license | GitHub is private. MIT copyright attribution and authorization are pending. |
+| Public static prototype | The current [Vercel homepage](https://aid360-ai.vercel.app/) serves an earlier version. `/dashboard/`, `/maintenance/`, and `/impact/` returned HTTP 404. |
+| Google Drive pitch PDF and YouTube pitch | Final public or unlisted links await verification. |
+| Registration and submission confirmation | Awaiting confirmation. |
+
+The [organizer's Round 1 page](https://aethermind.bracucc.org/) lists the December 5 deadline and four required links.
