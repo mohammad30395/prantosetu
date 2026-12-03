@@ -123,7 +123,7 @@ export function mountRuralWaterScene(
       }
       if (!hasFrame) {
         hasFrame = true;
-        performance.mark("aid360:scene-first-frame");
+        performance.mark("prantosetu:scene-first-frame");
         publish("live");
       }
     } catch {

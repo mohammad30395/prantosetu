@@ -1,20 +1,22 @@
 # Project overview
 
-Aid360 AI is a proposed platform for NGOs that allocate resources and manage rural water-service infrastructure in Bangladesh. It combines AidBalance AI and AssetCare AI for Aethermind 2026 under Industry and Enterprise Automation. The project's primary goal is to support [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6), which concerns equitable access to safe and affordable drinking water.
+PrantoSetu is a proposed platform for NGOs in Bangladesh to allocate resources equitably, manage community assets, and administer microcredit. The team is entering Aethermind 2026 under Industry and Enterprise Automation. The first demonstration focuses on rural drinking-water infrastructure and illustrates how a water programme could track progress toward [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6).
 
 ## Problem and users
 
-An NGO planning water investments needs to understand which communities face service gaps and whether existing water points can be restored. Needs assessments, asset records, inspection notes, and repair histories can be held separately. That makes it harder to compare restoring an existing water point with installing a new one, and to explain who benefits from each option.
+An NGO needs to understand which communities face service gaps and whether existing assets can be restored. Needs assessments, asset records, inspection notes, and repair histories can be held separately. That makes it harder to compare restoring assets with providing new ones and to explain who benefits from each option.
 
 NGO water, sanitation, and hygiene (WASH) programme managers and resource planners are the primary decision-makers. Field officers and maintenance teams would record inspections and follow-up work. Programme leadership could review the rationale for prioritization and use it in reporting.
 
 ## Proposed solution and business model
 
 - **AidBalance AI** would map community needs, identify service gaps, and support equitable resource allocation.
-- **AssetCare AI** would track the lifecycle of water-service assets through digital asset passports, inspections, and maintenance histories.
+- **AssetCare AI** would track tube wells, solar systems, sewing machines, and other community equipment through digital asset passports, inspections, and maintenance histories. Each asset category could use its own condition and service checks.
 - **The proposed decision engine** would bring both views together, explain repair-versus-replace recommendations, and show how each proposed plan addresses gaps under a limited budget. NGO staff would review the underlying evidence and make the final decision.
 
-The business model hypothesis is an organizational subscription for NGO programme teams, with optional paid onboarding and training. This is a proposal for validation. The initial scope is WASH, specifically drinking-water points in rural Bangladesh.
+The business model hypothesis is an organizational subscription for NGO programme teams, with optional paid onboarding and training. The initial demonstration uses drinking-water points in rural Bangladesh. The wider asset catalogue and category-specific workflows are proposed capabilities.
+
+The NGO workspace also previews a microcredit programme for individuals in the fictional villages. Staff would assign each borrower a stable ID, review loan applications, and use that ID to find multiple loans and their disbursement and repayment histories. The [microcredit build-phase proposal](proposed-architecture.md#microcredit-build-phase-proposal) describes the records and approval workflow.
 
 ## Fictional demo scenario
 

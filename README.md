@@ -1,12 +1,14 @@
-# Aid360 AI
+# PrantoSetu
 
-**AI-Powered Equitable Resource Allocation and Sustainable Asset Management Platform for NGOs**
+**An NGO Platform for Equitable Resource Allocation, Community Asset Management, and Microcredit**
 
 *Every resource. Every community. Lasting impact.*
 
-Aid360 AI is a project for the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The team is entering **Industry and Enterprise Automation**. The project supports [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6) through a focus on rural drinking-water infrastructure in Bangladesh.
+PrantoSetu is a project for the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The team is entering **Industry and Enterprise Automation**. The product is designed for NGO programmes in Bangladesh. The first asset scenario demonstrates rural drinking-water infrastructure and its connection to [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6).
 
-AidBalance AI covers community needs, service gaps, and equitable resource allocation. AssetCare AI covers the water-asset lifecycle, including digital asset passports, inspections, and maintenance. The proposed innovation combines these concepts in an explainable repair-versus-replace and resource allocation engine for NGO decision-makers.
+AidBalance AI covers community needs, service gaps, and equitable resource allocation. AssetCare AI covers the lifecycle of community assets such as water points, solar systems, sewing machines, and other equipment. It uses digital asset passports, inspections, and maintenance histories. The proposed decision engine would explain repair, replacement, and allocation options for NGO staff. The Microcredit workspace previews borrower IDs, loans, installments, and transaction history.
+
+The [project brief](docs/PrantoSetu_Project_Brief.pdf) explains the workflows, demo figures, proposed implementation, and business model.
 
 ## Round 1 status
 
@@ -17,6 +19,8 @@ The dashboard links to Community Coverage (`/communities/`), the Asset Registry 
 The Resource Allocation Planner (`/planner/`) compares the preset new-only and combined plans from the same fictional scenario. It shows assumed unit costs, budget and water-point totals, and field checks for the illustrative plans. The demo review uses temporary UI controls and retains a pending field-verification status.
 
 Maintenance & Interventions (`/maintenance/`) shows an illustrative inspection queue linked to the WP-003 passport. The Impact & Donor Report (`/impact/`) presents projected water-point totals, the combined plan budget, and the field evidence needed to report progress toward SDG Target 6.1.
+
+Microcredit (`/microcredit/`) extends the NGO workspace with a searchable fictional borrower directory. Each borrower has a unique ID and a profile with sample loan applications, balances, installment status, and transaction history. Disbursements and repayments have separate references. The preview uses preset loan records and a principal-only example. The [proposed architecture](docs/proposed-architecture.md#microcredit-build-phase-proposal) describes how a future staff workflow would issue loans and store transactions.
 
 ## Stack and repository
 
@@ -69,7 +73,7 @@ The preliminary mockup window is November 25 through December 5, 2026. Functiona
 
 ## AI and third-party tool disclosure
 
-- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, original geometry for the 3D scene, the SVG assets, and local verification. The 3D scene and its browser-captured poster are disclosed as an **AI-assisted 3D illustration**. The F03 SVG is labeled **AI-generated SVG illustration** when used. Aid360 AI's Round 1 preview calls no AI service.
+- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, original geometry for the 3D scene, the SVG assets, and local verification. The 3D scene and its browser-captured poster are disclosed as an **AI-assisted 3D illustration**. The F03 SVG is labeled **AI-generated SVG illustration** when used. PrantoSetu's Round 1 preview calls no AI service.
 - F07 labels its Codex-generated village schematic, tube-well illustration, and QR placeholder in the interface. Its sample asset records and timeline are fictional.
 - The supplied AI-generated homepage concept served as an external visual reference. The preview uses the approved fictional figures from the project brief. Asset functionality describes the condition of the sample inventory. Water quality is labeled unverified in the example passport.
 - Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. F04 adds the MIT-licensed Three.js `0.187.0` runtime and matching `@types/three` development definitions. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths. The two local fonts came from Fontsource under the SIL Open Font License 1.1. See the [design system](docs/design-system.md) for attribution.

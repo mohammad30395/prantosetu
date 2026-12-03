@@ -9,8 +9,8 @@ import { demoPassport } from "@/data/demo-assets";
 import "@/components/operations/community-assets.css";
 
 export const metadata: Metadata = {
-  title: "WP-003 Digital Asset Passport | Aid360 AI",
-  description: "The fictional WP-003 community tube well passport for the Aid360 AI Round 1 prototype.",
+  title: "WP-003 Digital Asset Passport | PrantoSetu",
+  description: "The fictional WP-003 community tube well passport for the PrantoSetu Round 1 prototype.",
 };
 
 const demoTimeline = [
@@ -22,7 +22,8 @@ const demoTimeline = [
 export default function AssetPassport() {
   return (
     <OperationsShell
-      current="/assets/demo-003"
+      current="/assets"
+      isSubpage
       title="Digital Asset Passport"
       description={`Fictional water-point record ${demoPassport.id} in Village ${demoPassport.village}.`}
     >

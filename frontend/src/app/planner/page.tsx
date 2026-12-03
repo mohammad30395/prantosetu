@@ -15,8 +15,8 @@ import { PlannerReview } from "./planner-review";
 import "./planner.css";
 
 export const metadata: Metadata = {
-  title: "Resource Allocation Planner | Aid360 AI",
-  description: "Compare two predefined fictional intervention plans in the Aid360 AI Round 1 prototype.",
+  title: "Resource Allocation Planner | PrantoSetu",
+  description: "Compare two predefined fictional intervention plans in the PrantoSetu Round 1 prototype.",
 };
 
 const baseline = [

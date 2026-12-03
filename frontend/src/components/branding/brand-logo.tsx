@@ -28,7 +28,7 @@ export function BrandLogo({
   return (
     <Image
       src={logoFiles[variant]}
-      alt={decorative ? "" : "Aid360 AI"}
+      alt={decorative ? "" : "PrantoSetu"}
       width={width}
       height={height}
       className={className}

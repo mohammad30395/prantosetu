@@ -2,7 +2,7 @@
 
 ## Verified Round 1 baseline
 
-The Next.js App Router exports the homepage and seven operations pages as static files. The preview uses fictional water-point records, preset allocation plans, and a temporary review demonstration. Use the `feature/f11-round1-release` snapshot at `b38a896` as the verified preview reference. The [frontend plan](frontend-plan.md#f10-integration-and-quality-assurance) records the route and accessibility checks.
+The Next.js App Router exports the preview as static files. The F11 release snapshot at `b38a896` contains the homepage and seven water-programme operations pages. The microcredit extension adds a borrower directory and three fictional borrower profiles. The [frontend plan](frontend-plan.md) describes the screens and records the original F10 route and accessibility checks.
 
 ## Concept for the official build phase
 
@@ -25,3 +25,11 @@ The first functional slice would let a field officer record an inspection of the
 | 4. Verify service and report | Maintenance, Impact Report | A service-restoration claim has a field verification record. The report clearly labels forecast figures and separately records evidence for safe drinking-water access. |
 
 The first demo checkpoint is a traceable inspection and review on one asset. Model-based risk prediction remains conditional on suitable data and evaluation. The end-to-end demo uses fictional records, with human decision authority and evidence requirements visible at each step.
+
+## Microcredit build-phase proposal
+
+The first functional workflow would register a borrower, record an application, let authorized staff approve and record a disbursement, and post an installment repayment. The borrower ID would be system-generated, unique across the platform, stable across loans, and kept separate from staff sign-in IDs and personal identifiers. Each loan would reference its borrower ID, and each disbursement, repayment, or reversal would have a unique transaction ID linked to its loan. A borrower statement would show activity across all of their loans.
+
+An authorized approver would record the approved terms before disbursement. Staff would see upcoming and overdue installments and could issue receipts for posted repayments. The system would derive balances and statements from ledger entries, prevent duplicate postings when a request is retried, and record corrections as traceable reversals. Access would be restricted to authorized staff in the borrower's organization, with each financial action attributed to a staff account.
+
+The first acceptance check would reopen a borrower profile after a fresh sign-in and confirm that the same ID shows the application, one disbursement, and one repayment. Retrying the same repayment must leave one ledger entry. Another organization must be unable to read the profile or its transactions. The loan portfolio and water-intervention budget would have separate figures.

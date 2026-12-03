@@ -31,7 +31,7 @@ F09 presents a static maintenance queue with fictional follow-ups and a donor re
 
 ## Licensing and disclosure
 
-The competition requires public code under an open-source license. The Aid360 AI project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
+The competition requires public code under an open-source license. The PrantoSetu project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
 
 The [README](../README.md) records assistance from ChatGPT and Codex and the use of Three.js and other tools. The homepage displays **AI-assisted 3D illustration** beside the fictional data and labels the original SVG fallback when displayed. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.
 
@@ -42,7 +42,7 @@ The [local verification](frontend-plan.md#f10-integration-and-quality-assurance)
 | Round 1 requirement | F10 finding |
 | --- | --- |
 | Public code and open-source license | GitHub is private. MIT copyright attribution and authorization are pending. |
-| Public static prototype | The current [Vercel homepage](https://aid360-ai.vercel.app/) serves an earlier version. `/dashboard/`, `/maintenance/`, and `/impact/` returned HTTP 404. |
+| Public static prototype | During F10, the [Vercel homepage](https://aid360-ai.vercel.app/) served an earlier version. `/dashboard/`, `/maintenance/`, and `/impact/` returned HTTP 404. |
 | Google Drive pitch PDF and YouTube pitch | Final public or unlisted links await verification. |
 | Registration and submission confirmation | Awaiting confirmation. |
 

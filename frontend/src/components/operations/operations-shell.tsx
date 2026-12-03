@@ -12,22 +12,24 @@ const routes = [
   { href: "/planner", label: "Planner", icon: "clipboard" },
   { href: "/maintenance", label: "Maintenance", icon: "wrench" },
   { href: "/impact", label: "Impact Report", icon: "chart" },
+  { href: "/microcredit", label: "Microcredit", icon: "coins" },
 ] as const;
 
 type OperationsShellProps = {
-  current: (typeof routes)[number]["href"] | "/assets/demo-003";
+  current: (typeof routes)[number]["href"];
+  isSubpage?: boolean;
   title: string;
   description: string;
   sectionNavigation?: ReactNode;
   children: ReactNode;
 };
 
-export function OperationsShell({ current, title, description, sectionNavigation, children }: OperationsShellProps) {
+export function OperationsShell({ current, isSubpage, title, description, sectionNavigation, children }: OperationsShellProps) {
   return (
     <div className="operations">
       <a className="operations-skip" href="#operations-main">Skip to {current === "/dashboard" ? "dashboard" : "content"}</a>
       <header className="operations-header bg-tone-canvas text-tone-primary" data-surface="dark">
-        <Link href="/" prefetch={false} aria-label="Aid360 AI home">
+        <Link href="/" prefetch={false} aria-label="PrantoSetu home">
           <BrandLogo variant="dark" size="md" decorative />
         </Link>
         <Link className="operations-return" href="/" prefetch={false}>Project homepage</Link>
@@ -43,8 +45,8 @@ export function OperationsShell({ current, title, description, sectionNavigation
                     <Link
                       href={href}
                       prefetch={false}
-                      aria-current={current === href ? "page" : undefined}
-                      data-parent-page={href === "/assets" && current === "/assets/demo-003" ? "" : undefined}
+                      aria-current={current === href && !isSubpage ? "page" : undefined}
+                      data-parent-page={current === href && isSubpage ? "" : undefined}
                     >
                       <LandingIcon name={icon} /> {label}
                     </Link>

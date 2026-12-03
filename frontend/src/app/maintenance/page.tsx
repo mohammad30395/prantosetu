@@ -10,8 +10,8 @@ import { demoInventory } from "@/data/demo-scenario";
 import "@/components/operations/maintenance-impact.css";
 
 export const metadata: Metadata = {
-  title: "Maintenance & Interventions | Aid360 AI",
-  description: "Fictional inspections and maintenance follow-ups in the Aid360 AI Round 1 prototype.",
+  title: "Maintenance & Interventions | PrantoSetu",
+  description: "Fictional inspections and maintenance follow-ups in the PrantoSetu Round 1 prototype.",
 };
 
 const villageFollowUps = [

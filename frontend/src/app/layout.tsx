@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
-  title: "Aid360 AI | Round 1 Prototype",
+  title: "PrantoSetu | Round 1 Prototype",
   description:
-    "A static preview of Aid360 AI, a proposed platform for equitable resource allocation and sustainable water asset management for NGOs in Bangladesh.",
+    "A static preview of PrantoSetu, an NGO platform for equitable resource allocation, community asset management, and microcredit in Bangladesh.",
   icons: { icon: { url: "/branding/favicon.svg", type: "image/svg+xml" } },
 };
 
