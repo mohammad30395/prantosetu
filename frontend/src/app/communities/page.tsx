@@ -8,8 +8,8 @@ import { demoInventory, demoVillages } from "@/data/demo-scenario";
 import "@/components/operations/community-assets.css";
 
 export const metadata: Metadata = {
-  title: "Community Coverage | Aid360 AI",
-  description: "A fictional village inventory and schematic for the Aid360 AI Round 1 prototype.",
+  title: "Community Coverage | PrantoSetu",
+  description: "A fictional village inventory and schematic for the PrantoSetu Round 1 prototype.",
 };
 
 const metrics = [

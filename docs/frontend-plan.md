@@ -12,12 +12,14 @@
 | `/planner` | Preset plan comparison, rationale, and demo human review | F08 static planner |
 | `/maintenance` | Fictional inspection and maintenance follow-ups | F09 static queue |
 | `/impact` | Donor briefing with preset projections and evidence needs | F09 static report |
+| `/microcredit` | Searchable fictional borrower directory and portfolio counts | Static microcredit preview |
+| `/microcredit/[borrowerId]` | Three pre-rendered borrower profiles with loan records, installments, and transaction references | Static microcredit preview |
 
 The implemented screens use static, fictional content and presentation-only navigation. Dynamic data, live maps, and functional workflows belong to the official build phase.
 
 ## Visual direction
 
-The supplied homepage reference guides the dark navigation, split hero, mint headline, floating information cards, understated curve, and ivory challenge section. F04 replaces the scene layer with original 3D geometry, a warm sky, village terrain and representative water points. The rendered environment is a stylized three-dimensional illustration. The current Aid360 AI wordmark is the F02 brand. See the [design system](design-system.md) and [3D scene guide](hero-3d-scene.md).
+The supplied homepage reference guides the dark navigation, split hero, mint headline, floating information cards, understated curve, and ivory challenge section. F04 replaces the scene layer with original 3D geometry, a warm sky, village terrain and representative water points. The rendered environment is a stylized three-dimensional illustration. The PrantoSetu wordmark uses the F02 droplet symbol and colors. See the [design system](design-system.md) and [3D scene guide](hero-3d-scene.md).
 
 ## Landing navigation
 
@@ -43,6 +45,8 @@ The operations shell links the dashboard, community coverage, registry, Planner,
 The Planner shows prewritten figures from the same fictional scenario as the homepage case study. It links back to community coverage and the registry for context. Its native radio buttons and checklist control a temporary demo review preview.
 
 The Planner links to the donor report after the review panel. The report uses the same two scenario plans and shows the evidence required to verify service outcomes. The maintenance queue links the WP-003 example to its passport and the donor report.
+
+The dashboard and operations navigation link to Microcredit. The directory search filters preset profiles by borrower ID, name, or village. Profile `MC-001` shows an open and a repaid loan under the same borrower ID. `MC-002` shows a missed installment. `MC-003` shows an application awaiting staff approval. The loan amounts, balances, and transaction histories are fictional fixtures.
 
 ## F10 integration and quality assurance
 

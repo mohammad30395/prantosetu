@@ -6,8 +6,8 @@ import { combinedPlan, demoAllocationOptions, demoInventory, demoPlanComparison,
 import "@/components/operations/maintenance-impact.css";
 
 export const metadata: Metadata = {
-  title: "Impact & Donor Report | Aid360 AI",
-  description: "Projected water-point outcomes and evidence needs from the fictional Aid360 AI Round 1 scenario.",
+  title: "Impact & Donor Report | PrantoSetu",
+  description: "Projected water-point outcomes and evidence needs from the fictional PrantoSetu Round 1 scenario.",
 };
 
 export default function Impact() {

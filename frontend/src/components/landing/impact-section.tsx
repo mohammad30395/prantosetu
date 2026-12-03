@@ -10,7 +10,7 @@ export function ImpactSection() {
         <SectionHeading
           id="impact-title"
           title="Measuring Water Access and Asset Performance"
-          description="Aid360 AI aligns with SDG Target 6.1 through its focus on equitable access to safe, affordable drinking water."
+          description="PrantoSetu aligns with SDG Target 6.1 through its focus on equitable access to safe, affordable drinking water."
         />
         <div className="impact-grid">
           <div className="impact-target landing-content-card">

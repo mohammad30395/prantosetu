@@ -9,8 +9,8 @@ import { demoInventory } from "@/data/demo-scenario";
 import "@/components/operations/community-assets.css";
 
 export const metadata: Metadata = {
-  title: "Asset Registry | Aid360 AI",
-  description: "Fictional water-point totals and sample records for the Aid360 AI Round 1 prototype.",
+  title: "Asset Registry | PrantoSetu",
+  description: "Fictional water-point totals and sample records for the PrantoSetu Round 1 prototype.",
 };
 
 export default function Assets() {

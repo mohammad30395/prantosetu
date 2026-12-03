@@ -25,7 +25,7 @@ export function ChallengeSection() {
   return (
     <section className="landing-challenge" id="problem" aria-labelledby="challenge-title" tabIndex={-1}>
       <Container className="challenge-grid">
-        <SectionHeading eyebrow="THE CHALLENGE" title="Why NGOs Need Aid360 AI?" id="challenge-title" />
+        <SectionHeading eyebrow="THE CHALLENGE" title="Why NGOs Need PrantoSetu" id="challenge-title" />
 
         <ul className="challenge-list">
           {challenges.map(({ icon, title, description }) => (

@@ -10,8 +10,8 @@ import { demoPassport } from "@/data/demo-assets";
 import { combinedPlan, demoBudget, demoInventory, demoVillages } from "@/data/demo-scenario";
 
 export const metadata: Metadata = {
-  title: "NGO Operations Dashboard | Aid360 AI",
-  description: "A static overview of a fictional rural water programme for the Aid360 AI Round 1 prototype.",
+  title: "NGO Operations Dashboard | PrantoSetu",
+  description: "A static overview of a fictional rural water programme for the PrantoSetu Round 1 prototype.",
 };
 
 const metrics = [
@@ -103,6 +103,13 @@ export default function Dashboard() {
             <Button as="a" href="/planner/">Open Planner</Button>
             <Button as="a" href="/#case-study" variant="outline">Compare the Example Plans</Button>
           </div>
+        </Card>
+      </section>
+      <section className="operations-section" aria-labelledby="microcredit-title">
+        <h2 id="microcredit-title" className="type-h2">Microcredit</h2>
+        <Card className="operations-card">
+          <p className="type-body text-tone-secondary">Look up a fictional borrower, review their loans, and trace disbursements and repayments by transaction ID.</p>
+          <div><Button as="a" href="/microcredit/">Open Microcredit</Button></div>
         </Card>
       </section>
     </OperationsShell>

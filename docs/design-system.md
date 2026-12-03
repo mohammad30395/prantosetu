@@ -2,19 +2,19 @@
 
 ## Proposed identity
 
-Aid360 AI helps NGO teams connect equitable resource allocation with sustainable water-asset management. The proposed mark combines a water droplet with two curved strokes around a central point. The droplet anchors the brand in water services, while the curves suggest resources returning to use through maintenance and repair. The logo remains a proposal for user review.
+PrantoSetu helps NGO teams connect equitable resource allocation with sustainable water-asset management. The proposed mark combines a water droplet with two curved strokes around a central point. The droplet anchors the brand in water services, while the curves suggest resources returning to use through maintenance and repair. The logo remains a proposal for user review.
 
 The SVG wordmark uses outlines from the bundled Plus Jakarta Sans. The outlines keep the assets consistent across static pages and standalone viewers. The AI-assisted SVG brand artwork was drafted with Codex.
 
 | Asset in `frontend/public/branding/` | Usage |
 | --- | --- |
 | `logo-primary.svg` | Horizontal logo on a built-in deep teal plate for use on mixed backgrounds |
-| `logo-dark.svg` | Transparent mark for dark surfaces, with white Aid360 and mint AI |
-| `logo-light.svg` | Transparent mark for light surfaces, with dark teal Aid360 and accessible green AI |
+| `logo-dark.svg` | Transparent mark for dark surfaces, with white Pranto and mint Setu |
+| `logo-light.svg` | Transparent mark for light surfaces, with dark teal Pranto and green Setu |
 | `logo-symbol.svg` | Compact mint symbol for dark surfaces |
 | `favicon.svg` | Tab icon with the symbol on a deep teal plate |
 
-Use `BrandLogo` at `sm`, `md`, or `lg` for nominal heights of 28, 36, or 48 px. Preserve the aspect ratio and allow clear space around the shape. Choose the variant for the underlying surface. The component supplies “Aid360 AI” as its accessible name. Use `decorative` when adjacent content already conveys the identity.
+Use `BrandLogo` at `sm`, `md`, or `lg` for nominal heights of 28, 36, or 48 px. Preserve the aspect ratio and allow clear space around the shape. Choose the variant for the underlying surface. The component supplies “PrantoSetu” as its accessible name. Use `decorative` when adjacent content already conveys the identity.
 
 ## Colors and surfaces
 
@@ -92,7 +92,7 @@ Use primary for the main action, secondary for a supporting action, outline for 
 
 Keep heading order meaningful, preserve named landmarks, use native controls, and keep every status label visible in text. Target at least 4.5:1 for ordinary text and 3:1 for large text and essential control boundaries or focus cues. Keep the decorative logo mark silent and give fictional metrics a visible label. [WCAG 2.2 text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
-The supplied **AI-generated homepage concept** guides F03's deep teal header and split hero, two-tone type, glass-like cards, gentle curve, and ivory challenge section. The image remains an external reference. F03's original `rural-water-ecosystem.svg` is visibly labeled **AI-generated SVG illustration** and uses shapes, field textures, and gradients to depict a fictional village. The large vector forms read differently from the reference's photographic detail. The homepage keeps the F02 wordmark and uses the approved fictional figures and statuses.
+The supplied **AI-generated homepage concept** guides F03's deep teal header and split hero, two-tone type, glass-like cards, gentle curve, and ivory challenge section. The image remains an external reference. F03's original `rural-water-ecosystem.svg` is visibly labeled **AI-generated SVG illustration** and uses shapes, field textures, and gradients to depict a fictional village. The large vector forms read differently from the reference's photographic detail. The homepage uses the PrantoSetu wordmark and the approved fictional figures and statuses.
 
 The scene and curved water-point routes are decorative layers except for the illustrated landscape's short alternative text. Data lives in HTML articles and description lists. The translucent cards use a dark scrim, restrained blur, and text labels for condition and quality. Under 64 rem the scene has a reserved aspect ratio and the cards move below it on solid teal surfaces. Icons are decorative when adjacent copy supplies the meaning. The mobile navigation uses a native disclosure and visible focus, and the CTA transitions respect reduced motion.
 

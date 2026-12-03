@@ -1,0 +1,80 @@
+.microcredit-search-field {
+  display: grid;
+  gap: 0.375rem;
+  max-inline-size: 27rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.microcredit-search-field input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
+  background: var(--tone-elevated);
+  color: var(--tone-primary);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.microcredit-search-field input::placeholder {
+  color: var(--tone-secondary);
+}
+
+.microcredit-borrowers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+}
+
+.microcredit-borrowers .card {
+  block-size: 100%;
+}
+
+.microcredit-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.microcredit-ledger {
+  inline-size: 100%;
+  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.microcredit-ledger caption {
+  padding-block-end: 0.5rem;
+  text-align: start;
+  font-weight: 700;
+}
+
+.microcredit-ledger :is(th, td) {
+  padding: 0.5rem clamp(0.25rem, 1vw, 0.625rem);
+  border-block-end: 1px solid var(--tone-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.microcredit-ledger thead th {
+  background: var(--tone-surface);
+  color: var(--tone-secondary);
+}
+
+.microcredit-ledger :is(th, td):last-child {
+  text-align: end;
+}
+
+.microcredit-reference {
+  display: block;
+  color: var(--tone-secondary);
+}
+
+@media (min-width: 72rem) {
+  .operations-metrics.microcredit-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

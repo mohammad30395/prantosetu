@@ -11,7 +11,7 @@ export function SolutionSection() {
         <SectionHeading
           id="solution-title"
           title="From Resource Distribution to Lasting Impact"
-          description="Aid360 AI brings community needs and water-point condition into one planning workflow for NGOs in rural Bangladesh."
+          description="PrantoSetu brings community needs and water-point condition into one planning workflow for NGOs in rural Bangladesh."
         />
         <div className="solution-grid">
           <Card as="article" className="landing-content-card">
