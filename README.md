@@ -10,6 +10,8 @@ AidBalance AI covers community needs, service gaps, and equitable resource alloc
 
 The [project brief](docs/PrantoSetu_Project_Brief.pdf) explains the workflows, demo figures, proposed implementation, and business model.
 
+[Live Round 1 prototype](https://prantosetu.vercel.app/) · [GitHub repository](https://github.com/mohammad30395/prantosetu)
+
 ## Round 1 status
 
 The Round 1 homepage presents the proposed NGO workflow, features, fictional intervention comparison, SDG indicators, and pricing hypotheses. Its Three.js hero shows four fictional records alongside the rural landscape, with a static poster and keyboard-accessible pause control. The prototype links open the static NGO Operations Dashboard, which shows a fictional water-point inventory, village breakdown, inspection example, and preset planning budget. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
@@ -80,4 +82,7 @@ The preliminary mockup window is November 25 through December 5, 2026. Functiona
 
 ## License
 
-Project licensing is pending. The project is intended to use MIT once the copyright attribution is supplied. The bundled fonts are covered by the separate SIL Open Font License notices in `frontend/public/fonts/`.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
+
+The bundled fonts are covered by the separate SIL Open Font License notices in `frontend/public/fonts/`.

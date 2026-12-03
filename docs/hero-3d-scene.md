@@ -24,7 +24,7 @@ The button pauses and resumes playback with the keyboard or pointer. Reduced mot
 
 ## Origin and scope
 
-Codex assisted with the original geometry and code. The local WebP is a browser capture of that geometry. The F03 SVG is labeled as AI-generated if displayed, and the 3D scene or its still is labeled as AI-assisted. The supplied homepage artwork guided the composition. The scene uses no downloaded geometry, photography, footage, or textures. The Three.js engine is MIT-licensed, and the project's MIT license and font notices have their existing separate statuses.
+Codex assisted with the original geometry and code. The local WebP is a browser capture of that geometry. The F03 SVG is labeled as AI-generated if displayed, and the 3D scene or its still is labeled as AI-assisted. The supplied homepage artwork guided the composition. The scene uses no downloaded geometry, photography, footage, or textures. Three.js and the [project](../LICENSE) each use the MIT License. The fonts retain their separate SIL Open Font License notices.
 
 The four HTML cards still present the approved fictional inventory and preset intervention plan. The geography, marker locations, animation and connections serve visual storytelling. The visualization performs no allocation, budget optimization, GIS, data persistence, or AI operations. [Rulebook compliance](rulebook-compliance.md)
 

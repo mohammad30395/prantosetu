@@ -1,6 +1,6 @@
 # Rulebook compliance
 
-This document records the scope through F10 under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
+This document records the current prototype and earlier milestones under the Aethermind 2026 Round 1 static mockup exemption and the project brief's implementation limits. All dates and times below use Bangladesh time. See sections 3, 5, 6, and 7 of the [official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf).
 
 | Date | Requirement |
 | --- | --- |
@@ -29,11 +29,17 @@ F08 displays fixed costs, outcomes, and bar widths for two fictional allocation 
 
 F09 presents a static maintenance queue with fictional follow-ups and a donor report using the preset F08 projections. The report distinguishes inventory functionality and projected additions from verified drinking-water access. Proposed indicators identify the field evidence needed for reporting, including water quality, service availability, accessibility, and repair history.
 
+The PrantoSetu rebrand adds a presentation-only microcredit preview with preset fictional borrower, loan, installment, and transaction records. Directory search filters sample records in the browser. Round 1 remains a static export.
+
 ## Licensing and disclosure
 
-The competition requires public code under an open-source license. The PrantoSetu project license is pending copyright attribution. The two bundled fonts have separate SIL Open Font License notices.
+The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.
 
 The [README](../README.md) records assistance from ChatGPT and Codex and the use of Three.js and other tools. The homepage displays **AI-assisted 3D illustration** beside the fictional data and labels the original SVG fallback when displayed. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.
+
+## Current release
+
+Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. Public repository access is a separate submission requirement.
 
 ## F10 submission readiness
 
