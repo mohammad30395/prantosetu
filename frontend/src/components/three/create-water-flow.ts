@@ -19,7 +19,8 @@ export function createWaterFlow(outlet: Group, fallHeight: number) {
   outlet.add(drops);
   const drop = new Object3D();
 
-  return (seconds: number) => {
+  return (seconds: number, emphasis: number) => {
+    stream.material.opacity = 0.64 + 0.20 * emphasis;
     for (let index = 0; index < drops.count; index++) {
       const time = (seconds * 2 + index / drops.count) % 1;
       const fall = time * time;

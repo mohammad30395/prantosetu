@@ -1,4 +1,4 @@
-import { BoxGeometry, CatmullRomCurve3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry, TubeGeometry, Vector3 } from "three";
+import { BoxGeometry, CatmullRomCurve3, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, TorusGeometry, TubeGeometry, Vector3 } from "three";
 import { workshopSite } from "./scene-config";
 import { mountProps, positionAtSite, propMeshes, shelter } from "./scene-props";
 
@@ -33,7 +33,6 @@ export function createTailoringWorkshop(parent: Group) {
   wood.add(0.61, 1.42, 1.16, 0.30, 0.42, 0.26, 0x263630);
   tin.add(0.34, 1.298, 1.24, 0.43, 0.023, 0.24, 0xa8acab);
   tin.add(-0.16, 1.44, 1.18, 0.11, 0.33, 0.11, 0x596459);
-  round.add(-0.16, 1.31, 1.18, 0.021, 0.16, 0.021, 0xd0cbc6);
   mountProps(workshop, parts);
 
   const enamel = new MeshStandardMaterial({ color: 0x233431, roughness: 0.40, metalness: 0.25 });
@@ -61,5 +60,24 @@ export function createTailoringWorkshop(parent: Group) {
   otherSpoke.rotation.z = Math.PI / 2;
   wheel.add(otherSpoke);
   workshop.add(wheel);
-  return workshop;
+
+  const needle = new Mesh(new CylinderGeometry(0.0105, 0.0105, 0.16, 12), new MeshStandardMaterial({
+    color: 0xd0cbc6, roughness: 0.86,
+  }));
+  needle.name = "SewingMachineNeedle";
+  needle.position.set(-0.16, 1.31, 1.18);
+  needle.castShadow = true;
+  needle.receiveShadow = true;
+  workshop.add(needle);
+
+  const restingWheel = wheel.quaternion.clone();
+  const turn = new Quaternion();
+  const axis = new Vector3(0, 0, 1);
+  return {
+    workshop,
+    animateMachine(angle: number) {
+      wheel.quaternion.copy(restingWheel).multiply(turn.setFromAxisAngle(axis, angle));
+      needle.position.y = 1.31 - 0.062 * (0.5 - 0.5 * Math.cos(angle));
+    },
+  };
 }

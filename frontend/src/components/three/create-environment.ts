@@ -1,4 +1,4 @@
-import { Group, Object3D, Scene } from "three";
+import { Group, Object3D, Scene, Vector3 } from "three";
 import { addLighting } from "./scene-lighting";
 import { createCommunityFigures } from "./create-community-figures";
 import { createHouses } from "./create-houses";
@@ -10,6 +10,8 @@ import { createVegetation } from "./create-vegetation";
 import { createWaterPumps } from "./create-water-pumps";
 import { buildVillageBatches } from "./scene-meshes";
 import { groundHeight, shopSite, solarHouse, waterSites, workshopSite } from "./scene-config";
+import { createStoryEffects } from "./story-effects";
+import type { StoryFrame } from "./story-timeline";
 
 export function createEnvironment(small: boolean) {
   const scene = new Scene();
@@ -19,15 +21,15 @@ export function createEnvironment(small: boolean) {
   scene.add(village);
   const path = createPath();
   const spurs = createAccessPaths();
-  createTerrain(village, path, spurs);
+  const animatePond = createTerrain(village, path, spurs);
   const batches = buildVillageBatches();
   createHouses(batches);
   createVegetation(village, batches, [path, ...spurs], small);
   for (const batch of Object.values(batches)) batch.mesh(village);
 
-  const animate = createWaterPumps(village);
-  createSolarSystem(village);
-  const workshop = createTailoringWorkshop(village);
+  const animatePump = createWaterPumps(village);
+  const porchLight = createSolarSystem(village);
+  const { workshop, animateMachine } = createTailoringWorkshop(village);
   const shop = createRuralShop(village);
   createCommunityFigures(village, workshop, shop);
 
@@ -41,11 +43,21 @@ export function createEnvironment(small: boolean) {
     ["MicroenterpriseAnchor", shopSite, 1.4],
     ["ResourceAllocationAnchor", { x: 6, z: -4.2 }, 0.4],
   ] as const;
-  for (const [name, { x, z }, height] of sites) {
+  const positions = sites.map(([name, { x, z }, height]) => {
     const anchor = new Object3D();
     anchor.name = name;
     anchor.position.set(x, groundHeight(x, z) + height, z);
     connections.add(anchor);
+    return anchor.position;
+  });
+  const animateEffects = createStoryEffects(village, positions, porchLight.getWorldPosition(new Vector3()));
+
+  function animate(frame: StoryFrame) {
+    animatePump(frame.time, frame.assets);
+    animatePond(frame.time);
+    porchLight.material.emissiveIntensity = 0.38 + frame.assets * 1.05;
+    animateMachine(frame.livelihoodTurn);
+    animateEffects(frame);
   }
 
   return { scene, sun, animate };

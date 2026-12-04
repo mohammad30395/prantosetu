@@ -1,7 +1,3 @@
-import { PerspectiveCamera, Vector3 } from "three";
-
-export const sceneAspect = 1200 / 960;
-export const cycleSeconds = 14;
 export const pond = { x: 26, z: -17, radiusX: 11.5, radiusZ: 6.7 };
 export const waterSites = [
   { x: 8.2, z: 9.4, status: "functional" },
@@ -54,21 +50,4 @@ export function groundHeight(x: number, z: number) {
   const shoreline = pondDistance(x, z);
   const basin = Math.min(1, Math.max(0, (1.24 - shoreline) / 0.45));
   return (folds + hills) * (1 - basin) - basin * 1.12;
-}
-
-const cameraBase = new Vector3(10.5, 11, 29.5);
-const cameraTarget = new Vector3(8.1, 1.6, -3.8);
-
-export function configureCamera(camera: PerspectiveCamera, aspect: number, seconds: number) {
-  const cycle = (seconds / cycleSeconds) * Math.PI * 2;
-  const fov = 2 * Math.atan(Math.tan(43 * Math.PI / 360) * sceneAspect / aspect) * 180 / Math.PI;
-  if (camera.aspect !== aspect || camera.fov !== fov) {
-    camera.aspect = aspect;
-    camera.fov = fov;
-    camera.updateProjectionMatrix();
-  }
-  camera.position.copy(cameraBase);
-  camera.position.x += Math.sin(cycle) * 0.26;
-  camera.position.y += (1 - Math.cos(cycle)) * 0.08;
-  camera.lookAt(cameraTarget);
 }

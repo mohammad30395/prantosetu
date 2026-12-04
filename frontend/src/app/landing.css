@@ -466,6 +466,46 @@
   font-weight: 700;
 }
 
+.hero-story-caption {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+  min-block-size: 7.2rem;
+  padding: 0.68rem 0.82rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
+  background: var(--tone-canvas);
+  color: var(--tone-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.hero-story-copy {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 0.26rem;
+}
+
+.hero-story-copy[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.hero-story-step {
+  color: var(--tone-accent);
+  font-size: 0.72rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.hero-story-title {
+  color: var(--tone-primary);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
 .hero-transition {
   position: absolute;
   inset: auto 0 -1px;
@@ -667,6 +707,14 @@
   .hero-guide {
     grid-row: 3;
     justify-self: end;
+  }
+
+  .hero-story-caption {
+    grid-row: 2;
+    align-self: start;
+    justify-self: end;
+    inline-size: min(100%, 20rem);
+    background: rgb(2 35 36 / 95%);
   }
 
   .challenge-grid {

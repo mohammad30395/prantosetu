@@ -120,8 +120,8 @@ export function createWaterPumps(parent: Group) {
   const upper = new Vector3();
   const lower = new Vector3();
   const direction = new Vector3();
-  return (seconds: number) => {
-    const angle = 0.051 * Math.sin(seconds * Math.PI * 2 * 0.42);
+  return (seconds: number, emphasis: number) => {
+    const angle = (0.051 + 0.093 * emphasis) * Math.sin(seconds * Math.PI);
     handle.rotation.z = angle;
     upper.copy(handleJoint).applyAxisAngle(pivotAxis, angle).add(pivot.position);
     lower.set(0, 1.141 + upper.y - 1.41, 0);
@@ -129,6 +129,6 @@ export function createWaterPumps(parent: Group) {
     linkage.position.copy(lower).lerp(upper, 0.5);
     linkage.scale.y = direction.length();
     linkage.quaternion.setFromUnitVectors(vertical, direction.normalize());
-    animateWater(seconds);
+    animateWater(seconds, emphasis);
   };
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { mountRuralWaterScene } from "@/components/three/rural-water-renderer";
+import { storyStages, storySummary } from "@/components/three/story-config";
 
 const poster = "/illustrations/community-ecosystem-poster.webp";
 type SceneState = "poster" | "live" | "fallback";
@@ -13,6 +14,7 @@ export function HeroScene() {
   const handleRef = useRef<RendererHandle | null>(null);
   const [state, setState] = useState<SceneState>("poster");
   const [paused, setPaused] = useState(false);
+  const [stageIndex, setStageIndex] = useState(0);
   const [useSvg, setUseSvg] = useState(false);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function HeroScene() {
       if (!surface) return;
       dispose();
       setPaused(false);
+      setStageIndex(0);
       if (motion.matches) {
         publish("poster");
         return;
@@ -65,6 +68,8 @@ export function HeroScene() {
         if (attempt !== generation) return;
         handleRef.current = mountRuralWaterScene(surface, canvas, context, next => {
           if (attempt === generation) publish(next);
+        }, stage => {
+          if (attempt === generation) setStageIndex(stage);
         });
         pendingContext = null;
       }).catch(() => {
@@ -84,6 +89,7 @@ export function HeroScene() {
   }, []);
 
   const showingSvg = useSvg && state !== "live";
+  const chapter = state === "live" ? storyStages[stageIndex] : undefined;
 
   return (
     <>
@@ -102,9 +108,25 @@ export function HeroScene() {
         />
       </div>
 
+      <div className="hero-story-caption" data-story-stage={chapter ? stageIndex + 1 : undefined}>
+        <div className="hero-story-copy" aria-hidden={chapter ? true : undefined}>
+          <p className="hero-story-title">Community development story</p>
+          <p>{storySummary}</p>
+        </div>
+        {chapter && <div className="hero-story-copy">
+          <p className="hero-story-step">
+            <span className="sr-only">Stage </span>{String(stageIndex + 1).padStart(2, "0")}
+            <span aria-hidden="true"> / </span><span className="sr-only"> of </span>05
+          </p>
+          <p className="hero-story-title">{chapter.title}</p>
+          <p>{chapter.description}</p>
+        </div>}
+      </div>
+
       <div className="hero-guide" id="prototype-guide" tabIndex={-1}>
         <div>
           <p className="hero-guide-label">{showingSvg ? "Fictional water programme · AI-generated SVG illustration" : "Fictional village · AI-assisted 3D illustration"}</p>
+          <p>Illustrative programme workflow and intended community outcomes.</p>
         </div>
         <button
           className="hero-scene-toggle"

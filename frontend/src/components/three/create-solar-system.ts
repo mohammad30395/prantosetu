@@ -43,5 +43,5 @@ export function createSolarSystem(parent: Group) {
   light.name = "SolarHousePorchLight";
   light.position.set(-0.73, 2.4, 1.8);
   house.add(light);
-  return array;
+  return light;
 }

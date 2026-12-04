@@ -4,6 +4,7 @@ import {
   RGBAFormat, Vector3,
 } from "three";
 import { accessPaths, fields, groundHeight, pond, pondDistance, seededRandom, villagePath } from "./scene-config";
+import { storyDuration } from "./story-config";
 
 type GroundOptions = {
   color?: number;
@@ -101,7 +102,23 @@ function pondSurface(parent: Group) {
     colors.push(...(i === 0 ? deep : shallow).toArray());
   }
   bank.setAttribute("color", new Float32BufferAttribute(colors, 3));
-  groundMesh(bank, landscapeMaterial({ roughness: 0.27 }), parent);
+  const material = landscapeMaterial({ roughness: 0.27 });
+  const phase = { value: 0 };
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.pondPhase = phase;
+    shader.vertexShader = `varying vec2 pondPosition;\n${shader.vertexShader}`.replace(
+      "#include <begin_vertex>", "#include <begin_vertex>\npondPosition = position.xz;",
+    );
+    shader.fragmentShader = `varying vec2 pondPosition;\nuniform float pondPhase;\n${shader.fragmentShader}`.replace(
+      "#include <color_fragment>",
+      `#include <color_fragment>
+       float ripple = sin(pondPosition.x * 1.6 + pondPosition.y * 3.8 - pondPhase * 4.0);
+       float glint = ripple * (0.5 - 0.5 * cos(pondPhase));
+       diffuseColor.rgb += vec3(0.011, 0.017, 0.014) * glint;`,
+    );
+  };
+  groundMesh(bank, material, parent);
+  return (seconds: number) => { phase.value = seconds * (Math.PI * 2 / storyDuration); };
 }
 
 export function createTerrain(parent: Group, pathway: CatmullRomCurve3, spurs: CatmullRomCurve3[]) {
@@ -145,5 +162,5 @@ export function createTerrain(parent: Group, pathway: CatmullRomCurve3, spurs: C
   fieldGround(parent, grain);
   addPath(parent, pathway, grain, 1.22, 128, 0.09);
   for (const spur of spurs) addPath(parent, spur, grain, 0.72, 28, 0.075);
-  pondSurface(parent);
+  return pondSurface(parent);
 }

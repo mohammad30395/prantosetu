@@ -1,5 +1,35 @@
 # PrantoSetu 3D scene
 
+## U03 Community Development Story
+
+The existing renderer advances a single elapsed-time clock and samples a 20-second timeline. A five-stage HTML caption changes at four-second boundaries without a live region. Smooth cue weights overlap briefly between beats and return to zero at the seam. The camera interpolates from the U02 overview to a slightly closer water-and-solar view and a wider livelihood view, then returns to the exact opening pose. Narrow screens use smaller camera offsets.
+
+| Time | Visual beat |
+| --- | --- |
+| 0–4 s | Amber rings identify representative water, household, and livelihood examples. |
+| 4–8 s | Mint pulses follow predetermined curves from the support anchor to the well, solar home, workshop, and shop. |
+| 8–12 s | The fixed pump pivot supports a wider handle stroke. Its linkage follows the handle pin while the pump body stays fixed. The stream still starts at the downward spout and falls into the vessel. A small roof-to-porch cue and brighter porch light illustrate the solar use case. |
+| 12–16 s | The sewing-machine handwheel rotates around its existing axle, driving a small needle stroke. Links and rings emphasize the workshop and shop, with the figures kept in their U02 poses. |
+| 16–20 s | A mint circulation path brings the locations together and fades into the opening view. The caption identifies the intended contributions toward Target 1.4. |
+
+The pond uses a subtle material ripple on the same clock. Preset paths and instanced pulses are allocated once. React receives stage changes only, while the scene loop retains its frame caps, pixel budget, cached shadows, and GPU disposal. Pause preserves the current story time. Off-screen and hidden-document pauses, WebGL recovery, and reduced motion use the existing renderer lifecycle. The HTML summary remains available with JavaScript and WebGL disabled. The U02 WebP still matches the opening camera, and the emergency water-programme SVG retains its separate label.
+
+Codex assisted with the code and procedural visual effects. The story adds no external art or dependencies. Round 1 activity remains presentation-only, with the fictional demo records and disclosures preserved. The full floating cards and outcome overlays remain U04 scope. [Round 1 scope](rulebook-compliance.md)
+
+### U03 browser measurements and verification
+
+The production static export was served over loopback. One cold Chrome context per viewport used Apple M3 ANGLE Metal. The update rate uses 30 rendered submissions after startup. The mobile viewport emulated touch and a device pixel ratio of 3 with the scene's existing mobile cap.
+
+| CSS viewport | Scene updates/s | First WebGL frame | Startup draw calls | Startup triangles | Subresource bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1440 × 900 | 59.9 | 362 ms | 56 | 217,575 | 1,306,067 |
+| 1920 × 1080 | 59.9 | 334 ms | 56 | 217,575 | 1,306,067 |
+| 390 × 844 | 35.5 | 324 ms | 56 | 214,015 | 1,306,067 |
+
+The sampled desktop chapter views used up to 60 draw calls and 218,767 triangles. The two consecutive browser loops took 19.93 and 20.00 seconds between the opening caption appearances. With the same camera, the scene at zero and at the wrapped 20-second point produced identical raster captures. The 43.08-second, 1280 × 800 browser recording decoded at points spanning both loops.
+
+Chrome verified 12 exported routes and 34 internal destinations. Poster-to-live handoff kept the caption height and disclosure position stable at 320, 390, 768, 1440, and 1920 px. Keyboard pause and resume, off-screen and hidden-document pauses, simulated context loss and recovery, and reduced motion passed. The disabled-WebGL and disabled-JavaScript checks retained the story summary. Blocking the WebP activated the labeled water-programme SVG. Physical mobile and hosted performance were outside the U03 checks.
+
 ## U02 Integrated Community Development Ecosystem
 
 The hero shows one fictional rural Bangladeshi village. A foreground hand pump, a midground solar-roof home, a tailoring workbench on the left, and an open village shop on the right connect through earthen paths. The surrounding houses, crops, palms, and pond reuse the F04 environment. A lower three-quarter camera, warmer directional key, cool fill, and distance haze separate the sites. Three simplified fictional figures depict a water collector, tailor, and shopkeeper.
