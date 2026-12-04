@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: BorrowerPageProps): Promise<M
   const { borrowerId } = await params;
   return {
     title: `${borrowerId} Borrower Profile | PrantoSetu`,
-    description: "Fictional microcredit loan and transaction history for an PrantoSetu sample borrower.",
+    description: "Fictional microcredit loan and transaction history for a PrantoSetu sample borrower.",
   };
 }
 

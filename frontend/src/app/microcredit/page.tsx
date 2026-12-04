@@ -20,7 +20,7 @@ export default function Microcredit() {
     <OperationsShell
       current="/microcredit"
       title="Microcredit"
-      description="Find borrowers by their unique ID and review loan applications, disbursements, and repayments in this fictional portfolio."
+      description="Preview responsible microcredit programme support with a fictional portfolio. Find borrowers by ID and review sample loan applications, disbursements, and repayments."
     >
       <section className="operations-section" aria-labelledby="portfolio-title">
         <h2 id="portfolio-title" className="type-h2">Portfolio overview</h2>

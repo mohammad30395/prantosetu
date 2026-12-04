@@ -2,7 +2,7 @@ import { LandingIcon } from "@/components/landing/landing-icon";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { IconContainer } from "@/components/ui/icon-container";
-import { primarySdg, waterSdg } from "@/data/sdg-alignment";
+import { additionalSdgTargets, primarySdg, waterSdg } from "@/data/sdg-alignment";
 
 export function ImpactSection() {
   return (
@@ -18,9 +18,9 @@ export function ImpactSection() {
             <IconContainer><LandingIcon name="people" /></IconContainer>
             <h3 className="type-h3">How the three modules support access</h3>
             <ul className="impact-list type-body text-tone-secondary">
-              <li><strong>Resource allocation</strong> identifies gaps in access to essential resources and services.</li>
-              <li><strong>Community asset management</strong> supports reliable infrastructure over its service life.</li>
-              <li><strong>Responsible microcredit</strong> supports access to livelihood finance and economic opportunities.</li>
+              <li><strong>Resource allocation</strong> would identify gaps in access to essential resources and services.</li>
+              <li><strong>Community asset management</strong> would help keep essential infrastructure reliable over its service life.</li>
+              <li><strong>Responsible microcredit</strong> would support access to livelihood finance and economic opportunities.</li>
             </ul>
             <h3 className="type-h3">Secondary SDG Target {waterSdg.target} — {waterSdg.name}</h3>
             <p className="type-body text-tone-secondary">
@@ -38,6 +38,15 @@ export function ImpactSection() {
             </ul>
             <p className="type-body-sm text-tone-secondary">These are proposed pilot measures. The prototype uses fictional records.</p>
           </div>
+        </div>
+        <div className="impact-metrics landing-content-card">
+          <h3 className="type-h3">Additional potential SDG alignment</h3>
+          <ul className="impact-list type-body-sm text-tone-secondary">
+            {additionalSdgTargets.map(({ target, description }) => (
+              <li key={target}><strong>Target {target}</strong> · {description}</li>
+            ))}
+          </ul>
+          <p className="type-body-sm text-tone-secondary">The solar illustration shows one energy-access use case. The repair example shows how keeping assets in service could reduce waste.</p>
         </div>
       </Container>
     </section>

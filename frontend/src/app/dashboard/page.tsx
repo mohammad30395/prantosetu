@@ -8,10 +8,11 @@ import { InventoryBreakdown } from "@/components/operations/inventory-breakdown"
 import { OperationsShell } from "@/components/operations/operations-shell";
 import { demoPassport } from "@/data/demo-assets";
 import { combinedPlan, demoBudget, demoInventory, demoVillages } from "@/data/demo-scenario";
+import { primarySdg, waterSdg } from "@/data/sdg-alignment";
 
 export const metadata: Metadata = {
   title: "NGO Operations Dashboard | PrantoSetu",
-  description: "A static overview of a fictional rural water programme for the PrantoSetu Round 1 prototype.",
+  description: "The PrantoSetu Round 1 workspace previews resource allocation, community assets, and responsible microcredit through fictional examples.",
 };
 
 const metrics = [
@@ -26,7 +27,7 @@ export default function Dashboard() {
     <OperationsShell
       current="/dashboard"
       title="NGO Operations Dashboard"
-      description={`A fictional rural water programme spanning five villages and ${demoInventory.households} households in Bangladesh.`}
+      description={`This preview brings together resource allocation, community asset management, and responsible microcredit under primary SDG Target ${primarySdg.target}. The fictional water programme below covers ${demoInventory.villages} villages and ${demoInventory.households} households and illustrates secondary Target ${waterSdg.target}.`}
       sectionNavigation={
         <nav className="operations-section-nav" aria-label="Dashboard sections">
           <ul role="list">
