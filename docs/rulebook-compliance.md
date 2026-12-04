@@ -47,7 +47,7 @@ The [README](../README.md) records assistance from ChatGPT and Codex and the use
 
 ## Current release
 
-Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. Public repository access is a separate submission requirement.
+Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. The [U05–U06 readiness report](round1-submission-readiness.md) records the locally verified V2 export and the four submission links and their status.
 
 ## F10 submission readiness
 

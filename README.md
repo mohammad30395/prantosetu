@@ -67,7 +67,7 @@ The production build writes an `index.html` for each route to `frontend/out/`. S
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
-The [F10 verification results](docs/frontend-plan.md#f10-integration-and-quality-assurance) record the tested routes, accessibility checks, WebGL fallbacks, and local startup figures.
+The [Round 1 submission readiness report](docs/round1-submission-readiness.md) records the verified routes, accessibility and WebGL checks, local performance, and remaining submission requirements.
 
 ## Competition compliance
 

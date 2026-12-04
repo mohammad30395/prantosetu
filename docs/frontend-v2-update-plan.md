@@ -10,8 +10,8 @@ The homepage brings together Equitable Resource Allocation, Community Asset Mana
 | U02 · Integrated 3D Environment | Built the fictional village environment and captured a matching poster |
 | U03 · Animated Project Story | Implemented the deterministic five-stage presentation and accessible captions |
 | U04 · Homepage Visual Integration | Integrated the three module cards, projected leaders, compact playback strip, intended-impact sequence, and static fallbacks |
-| U05 · Remaining Frontend Consistency | Review the remaining static screens and navigation for consistency |
-| U06 · Final Quality and Compliance Audit | Verify accessibility, static export, disclosures, routes, and Round 1 scope |
+| U05 · Remaining Frontend Consistency | Aligned the homepage workflow, proposed features, impact copy, and sample pages with the three modules and SDG Target 1.4 |
+| U06 · Final Quality and Compliance Audit | Verified the static export, 12 routes, accessibility, scene playback, disclosures, and Round 1 scope. [Readiness report](round1-submission-readiness.md) |
 | U07 · Merge and Production Deployment | Review and publish the verified static export with authorization |
 
 ## Connected Community Development Ecosystem
