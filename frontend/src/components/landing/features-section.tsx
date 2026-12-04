@@ -6,8 +6,8 @@ import { IconContainer } from "@/components/ui/icon-container";
 
 const features: [LandingIconName, string, string][] = [
   ["target", "Community Need Mapping", "Document service gaps and household needs by community."],
-  ["clipboard", "Digital Asset Passport", "Keep each water point’s condition and intervention history together."],
-  ["water", "Asset Condition Monitoring", "Record breakdowns and identify water points that need inspection."],
+  ["clipboard", "Digital Asset Passport", "Keep each community asset’s condition and intervention history together."],
+  ["layers", "Asset Condition Monitoring", "Record breakdowns and identify equipment that needs inspection."],
   ["wrench", "Repair vs. Replace Planning", "Compare repairs, replacements, and new installations."],
   ["coins", "Budget Optimization", "Plan interventions within spending, capacity, and equity constraints."],
   ["layers", "Maintenance Management", "Track inspections, repair work, and return to service."],

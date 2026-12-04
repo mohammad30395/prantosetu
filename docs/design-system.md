@@ -1,8 +1,8 @@
 # Design system
 
-## Proposed identity
+## Project identity
 
-PrantoSetu helps NGO teams connect equitable resource allocation with sustainable water-asset management. The proposed mark combines a water droplet with two curved strokes around a central point. The droplet anchors the brand in water services, while the curves suggest resources returning to use through maintenance and repair. The logo remains a proposal for user review.
+PrantoSetu brings together equitable resource allocation, community asset management, and responsible microcredit programme support. The established droplet refers to the original water-programme demo. Its two curved strokes suggest resources returning to use through maintenance and repair.
 
 The SVG wordmark uses outlines from the bundled Plus Jakarta Sans. The outlines keep the assets consistent across static pages and standalone viewers. The AI-assisted SVG brand artwork was drafted with Codex.
 
@@ -63,6 +63,8 @@ Use Plus Jakarta Sans for the wordmark and headings. Use Inter for body copy, na
 The Tailwind spacing unit is 4 px at the default root size. Use 4, 8, 12, 16, 24, 32, 48, 64, 80, and 96 px as the standard layout increments. `Container` centers content at a maximum of 76 rem with fluid 20–72 px gutters. Section padding grows from 48 to 96 px, card padding from 20 to 32 px, and the header uses 20 px vertical padding with wrapping for narrow widths.
 
 Start with one column. The landing hero splits at 64 rem, with the scene below the hero copy at smaller widths. Let copy wrap and keep decorative effects clear of the text. Controls use a 10 px radius, cards use 16 px, and status pills use a full radius. Card elevation uses a single low-opacity shadow. Buttons transition background color in 160 ms and honor reduced motion.
+
+In the hero, use a mint fill and dark text for primary SDG Target 1.4, an outlined chip for secondary Target 6.1, and muted chips for the potential targets. Keep the target numbers legible and provide text descriptions for screen readers. The indicators are static labels.
 
 ## Components
 

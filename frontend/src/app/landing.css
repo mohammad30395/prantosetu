@@ -138,7 +138,7 @@
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: clamp(0.875rem, 1.65vw, 1.55rem);
+  gap: clamp(0.8rem, 1.15vw, 1.15rem);
   min-inline-size: 0;
   padding-block-start: clamp(2rem, 4vw, 3.5rem);
 }
@@ -164,9 +164,9 @@
 }
 
 .landing-title {
-  font-size: clamp(2.125rem, 4.08vw, 4.35rem);
+  font-size: clamp(2.125rem, 3.85vw, 4.2rem);
   letter-spacing: -0.045em;
-  line-height: 1.09;
+  line-height: 1.06;
 }
 
 .landing-title span {
@@ -175,7 +175,7 @@
 
 .hero-description {
   max-inline-size: 34rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .hero-actions {
@@ -200,32 +200,68 @@
   color: var(--tone-accent);
 }
 
-.hero-benefits {
-  inline-size: 100%;
-  padding-block-start: 0.45rem;
-}
-
-.hero-benefits ul {
+.hero-sdg,
+.hero-sdg-additional {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem 0.75rem;
-  margin-block-start: 0.65rem;
+  gap: 0.6rem;
 }
 
-.hero-benefits li {
+.hero-sdg-additional > p {
+  font-weight: 700;
+}
+
+.hero-sdg-list {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.hero-sdg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 0;
+  padding: 0.48rem 0.56rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
-.hero-benefits svg {
-  inline-size: 1.45rem;
-  block-size: 1.45rem;
+.hero-sdg-chip svg {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
   flex: none;
   color: var(--tone-accent);
+}
+
+.hero-sdg-primary {
+  border-color: var(--tone-accent);
+  background: var(--tone-accent);
+  color: var(--tone-accent-ink);
+  font-weight: 750;
+}
+
+.hero-sdg-primary svg {
+  color: inherit;
+}
+
+.hero-sdg-secondary {
+  background: var(--tone-canvas);
+}
+
+.hero-sdg-potential {
+  gap: 0.3rem;
+  padding: 0.38rem 0.48rem;
+  border-color: var(--tone-border);
+  background: var(--tone-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-sdg-potential svg {
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 .hero-visual {
@@ -255,6 +291,15 @@
 
 .hero-scene > img {
   object-fit: cover;
+}
+
+.hero-visual-title {
+  justify-self: start;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-badge);
+  background: var(--tone-canvas);
+  color: var(--tone-primary);
 }
 
 .hero-cards {
@@ -549,31 +594,22 @@
   }
 
   .landing-hero-copy {
-    padding-block: 2.5rem 3.9rem;
+    padding-block: 2rem 3.45rem;
+    padding-inline-end: 0.75rem;
+  }
+
+  .landing-title {
+    text-wrap: wrap;
   }
 
   .hero-description {
     max-inline-size: min(95%, 34rem);
   }
 
-  .hero-benefits {
-    padding-inline-end: 0.65rem;
-  }
-
-  .hero-benefits ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.55rem;
-  }
-
-  .hero-benefits li + li {
-    padding-inline-start: 0.55rem;
-    border-inline-start: 1px solid var(--tone-border);
-  }
-
   .hero-visual {
     align-content: stretch;
-    grid-template-rows: auto max-content;
-    gap: 0.55rem;
+    grid-template-rows: max-content 1fr max-content;
+    gap: 0.75rem;
     margin-inline-end: calc(-1 * max(var(--layout-gutter), (100vw - var(--layout-max)) / 2));
     padding: 1.65rem max(1.35rem, var(--layout-gutter) * 0.38) 2.4rem 1rem;
   }
@@ -594,7 +630,7 @@
   }
 
   .hero-cards {
-    grid-row: 1;
+    grid-row: 2;
     grid-template-rows: repeat(2, minmax(min-content, 1fr));
     gap: 0.95rem 1rem;
   }
@@ -626,7 +662,7 @@
   }
 
   .hero-guide {
-    grid-row: 2;
+    grid-row: 3;
     justify-self: end;
   }
 

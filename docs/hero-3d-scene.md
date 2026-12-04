@@ -6,7 +6,7 @@ The F04 hero depicts a fictional rural Bangladeshi village with gently rolling g
 
 ## Architecture and rendering
 
-- `HeroVisual` owns the prototype anchor and the four accessible HTML cards. `HeroScene` provides the image, disclosure, status legend, and pause control. The existing hero copy, navigation, CTA destinations, benefit strip, and challenge remain in their DOM layout.
+- `HeroVisual` owns the prototype anchor and the four accessible HTML cards. `HeroScene` provides the image, disclosure, status legend, and pause control. U01 labels this scene Illustrative Water Programme. [Frontend V2 roadmap](frontend-v2-update-plan.md)
 - `rural-water-renderer.ts` owns the WebGL 2 renderer, one animation loop, resize and visibility observers, and context recovery. It imports the environment only on the client. The published still and all essential text are part of the Next.js static export.
 - `create-environment.ts` assembles terrain, buildings, vegetation, pumps, markers, and connection lines. The scene uses Three.js `0.187.0` with matching TypeScript definitions, sRGB output, ACES tone mapping, and PCF shadows. [Three.js r187](https://github.com/mrdoob/three.js/releases/tag/r187)
 

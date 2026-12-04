@@ -31,6 +31,8 @@ F09 presents a static maintenance queue with fictional follow-ups and a donor re
 
 The PrantoSetu rebrand adds a presentation-only microcredit preview with preset fictional borrower, loan, installment, and transaction records. Directory search filters sample records in the browser. Round 1 remains a static export.
 
+U01 reflects DU_Synapse's registered primary SDG Target 1.4 and preserves Target 6.1 as the secondary water-programme alignment. It updates static content and proposed pilot measures. The existing illustrative water scene, fictional records, and lending preview stay within the documented Round 1 scope. The wider 3D scene and storyboard are planning documents at this stage. [Frontend V2 roadmap](frontend-v2-update-plan.md)
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.

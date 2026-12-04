@@ -2,6 +2,7 @@ import { LandingIcon } from "@/components/landing/landing-icon";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { IconContainer } from "@/components/ui/icon-container";
+import { primarySdg, waterSdg } from "@/data/sdg-alignment";
 
 export function ImpactSection() {
   return (
@@ -9,33 +10,33 @@ export function ImpactSection() {
       <Container className="landing-section-inner">
         <SectionHeading
           id="impact-title"
-          title="Measuring Water Access and Asset Performance"
-          description="PrantoSetu aligns with SDG Target 6.1 through its focus on equitable access to safe, affordable drinking water."
+          title="Measuring Access to Essential Services"
+          description={`Primary SDG Target ${primarySdg.target} — ${primarySdg.name}. PrantoSetu proposes to help poor and vulnerable communities access basic services, economic resources, appropriate technology, and financial services including microfinance.`}
         />
         <div className="impact-grid">
           <div className="impact-target landing-content-card">
-            <IconContainer><LandingIcon name="water" /></IconContainer>
-            <h3 className="type-h3">From functioning assets to verified access</h3>
-            <p className="type-body text-tone-secondary">
-              To assess drinking-water access, teams would verify water quality, availability, affordability, and accessibility
-              alongside the condition of each water point.
-            </p>
-            <ul className="impact-list type-body-sm text-tone-secondary">
-              <li><strong>Target 6.b</strong> — Include local communities in water-service management.</li>
-              <li><strong>Target 12.5</strong> — Extend asset life through safe repair and reuse.</li>
+            <IconContainer><LandingIcon name="people" /></IconContainer>
+            <h3 className="type-h3">How the three modules support access</h3>
+            <ul className="impact-list type-body text-tone-secondary">
+              <li><strong>Resource allocation</strong> identifies gaps in access to essential resources and services.</li>
+              <li><strong>Community asset management</strong> supports reliable infrastructure over its service life.</li>
+              <li><strong>Responsible microcredit</strong> supports access to livelihood finance and economic opportunities.</li>
             </ul>
+            <h3 className="type-h3">Secondary SDG Target {waterSdg.target} — {waterSdg.name}</h3>
+            <p className="type-body text-tone-secondary">
+              The water programme would verify quality, availability, affordability, and accessibility alongside asset condition.
+              Indicator {waterSdg.indicator} tracks use of safely managed drinking-water services.
+            </p>
           </div>
           <div className="impact-metrics landing-content-card">
-            <h3 className="type-h3">Proposed project indicators</h3>
+            <h3 className="type-h3">Evidence a pilot would collect</h3>
             <ul className="impact-list type-body text-tone-secondary">
-              <li>Functional water points as a share of registered points</li>
-              <li>Verified service coverage and underserved households</li>
-              <li>Water-point downtime and average time to repair</li>
-              <li>Restoration costs compared with replacement costs</li>
-              <li>Cost per unit of verified service restored</li>
-              <li>Distribution of access improvements across communities</li>
-              <li>Water-quality status and community feedback</li>
+              <li>Households with basic-service gaps and underserved communities reached</li>
+              <li>Verified access to essential services and inclusion of vulnerable communities</li>
+              <li>Functional community assets, downtime, and repair expenditure</li>
+              <li>Microcredit participation, loan records, and repayments</li>
             </ul>
+            <p className="type-body-sm text-tone-secondary">These are proposed pilot measures. The prototype uses fictional records.</p>
           </div>
         </div>
       </Container>

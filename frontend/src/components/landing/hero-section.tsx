@@ -1,6 +1,6 @@
-import { HeroBenefits } from "@/components/landing/hero-benefits";
 import { HeroVisual } from "@/components/landing/hero-visual";
 import { LandingIcon } from "@/components/landing/landing-icon";
+import { SdgAlignment } from "@/components/landing/sdg-alignment";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { PrototypeBadge } from "@/components/ui/prototype-badge";
@@ -12,19 +12,21 @@ export function HeroSection() {
         <div className="landing-hero-copy">
           <p className="hero-eyebrow">
             <LandingIcon name="leaf" />
-            AI for Equitable &amp; Sustainable Aid
+            Integrated Community Development Ecosystem
           </p>
 
           <h1 className="landing-title type-display" id="hero-title">
             <span>Deliver Aid Smarter.</span>{" "}
-            <span className="text-tone-accent">Sustain Impact Longer.</span>
+            <span className="text-tone-accent">Empower Communities Longer.</span>
           </h1>
 
           <p className="hero-description type-body-lg text-tone-primary">
-            An intelligent platform for NGOs to allocate resources equitably,
-            manage essential assets throughout their lifecycle, and support
-            long-term, cost-effective community impact.
+            An integrated platform for NGOs to support equitable resource allocation,
+            community asset management, and responsible microcredit programmes
+            for sustainable livelihoods in rural Bangladesh.
           </p>
+
+          <SdgAlignment />
 
           <div className="hero-actions">
             <Button as="a" href="/dashboard" size="lg">
@@ -35,8 +37,6 @@ export function HeroSection() {
             </Button>
           </div>
           <PrototypeBadge />
-
-          <HeroBenefits />
         </div>
 
         <HeroVisual />

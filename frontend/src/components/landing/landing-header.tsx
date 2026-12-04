@@ -30,7 +30,7 @@ export function LandingHeader() {
         <a className="landing-brand" href="#home">
           <BrandLogo variant="dark" size="lg" className="landing-logo" />
         </a>
-        <p className="landing-descriptor">NGO Resource &amp; Asset<br />Management Platform</p>
+        <p className="landing-descriptor">Integrated NGO<br />Development Platform</p>
 
         <nav className="desktop-menu" aria-label="Main navigation">
           <LandingLinks />

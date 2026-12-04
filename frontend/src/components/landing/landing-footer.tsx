@@ -1,5 +1,6 @@
 import { BrandLogo } from "@/components/branding/brand-logo";
 import { Container } from "@/components/layout/container";
+import { primarySdg } from "@/data/sdg-alignment";
 
 export function LandingFooter() {
   return (
@@ -14,7 +15,7 @@ export function LandingFooter() {
             <ul className="footer-links type-body-sm">
               <li><a href="#how-it-works">How It Works</a></li>
               <li><a href="#case-study">Fictional Case Study</a></li>
-              <li><a href="#impact">SDG Target 6.1</a></li>
+              <li><a href="#impact">SDG Alignment · Primary Target {primarySdg.target}</a></li>
               <li><a href="#pricing">Pricing</a></li>
             </ul>
           </nav>

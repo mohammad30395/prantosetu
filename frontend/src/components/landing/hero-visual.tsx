@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 export function HeroVisual() {
   return (
     <section className="hero-visual" id="prototype" aria-labelledby="prototype-title" tabIndex={-1}>
-      <h2 className="sr-only" id="prototype-title">Water-point prototype</h2>
+      <h2 className="hero-visual-title type-eyebrow" id="prototype-title">Illustrative Water Programme</h2>
 
       <HeroScene />
 

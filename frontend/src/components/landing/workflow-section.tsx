@@ -18,7 +18,7 @@ export function WorkflowSection() {
         <SectionHeading
           id="workflow-title"
           title="How It Works"
-          description="The proposed workflow connects community assessment to verified service restoration."
+          description="The illustrative water programme shows how the proposed workflow would connect community assessment to verified service restoration."
         />
         <ol className="workflow-list">
           {workflow.map(([title, description], index) => (

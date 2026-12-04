@@ -1,22 +1,45 @@
 # Project overview
 
-PrantoSetu is a proposed platform for NGOs in Bangladesh to allocate resources equitably, manage community assets, and administer microcredit. The team is entering Aethermind 2026 under Industry and Enterprise Automation. The first demonstration focuses on rural drinking-water infrastructure and illustrates how a water programme could track progress toward [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6).
+PrantoSetu is a proposed platform for NGOs in Bangladesh to allocate resources equitably, manage community assets, and support responsible microcredit programmes. Team DU_Synapse is entering Aethermind 2026 under Industry and Enterprise Automation with SDG Target 1.4 as its primary target. The rural drinking-water scenario illustrates one programme within the wider platform. [Updated project brief](PrantoSetu_Project_Brief.pdf)
 
 ## Problem and users
 
 An NGO needs to understand which communities face service gaps and whether existing assets can be restored. Needs assessments, asset records, inspection notes, and repair histories can be held separately. That makes it harder to compare restoring assets with providing new ones and to explain who benefits from each option.
 
-NGO water, sanitation, and hygiene (WASH) programme managers and resource planners are the primary decision-makers. Field officers and maintenance teams would record inspections and follow-up work. Programme leadership could review the rationale for prioritization and use it in reporting.
+NGO programme managers and resource planners would compare needs and interventions. Field officers and maintenance teams would record inspections and follow-up work. Microcredit staff would manage borrower records and loan activity. Programme leadership could review the rationale for prioritization and use it in reporting.
 
 ## Proposed solution and business model
 
-- **AidBalance AI** would map community needs, identify service gaps, and support equitable resource allocation.
-- **AssetCare AI** would track tube wells, solar systems, sewing machines, and other community equipment through digital asset passports, inspections, and maintenance histories. Each asset category could use its own condition and service checks.
-- **The proposed decision engine** would bring both views together, explain repair-versus-replace recommendations, and show how each proposed plan addresses gaps under a limited budget. NGO staff would review the underlying evidence and make the final decision.
+- **Equitable Resource Allocation** would identify service gaps across communities and compare appropriate interventions within available budgets. NGO staff would review the evidence and make the final decision.
+- **Community Asset Management** would track tube wells, solar systems, sewing machines, and other community equipment through digital asset passports, inspections, and maintenance histories. Each asset category could use its own condition and service checks.
+- **Responsible Microcredit Programme Support** would help staff review borrower records, administer loans, and track disbursements, installments, and repayments.
 
 The business model hypothesis is an organizational subscription for NGO programme teams, with optional paid onboarding and training. The initial demonstration uses drinking-water points in rural Bangladesh. The wider asset catalogue and category-specific workflows are proposed capabilities.
 
 The NGO workspace also previews a microcredit programme for individuals in the fictional villages. Staff would assign each borrower a stable ID, review loan applications, and use that ID to find multiple loans and their disbursement and repayment histories. The [microcredit build-phase proposal](proposed-architecture.md#microcredit-build-phase-proposal) describes the records and approval workflow.
+
+## SDG alignment and proposed pilot measures
+
+**Primary · SDG 1, Target 1.4 (No Poverty).** The project proposes to improve equitable access to basic services, economic resources, appropriate technology, and financial services including microfinance, with particular attention to poor and vulnerable populations. Resource allocation would address essential-service gaps. Asset management would help keep essential infrastructure reliable over its service life. Responsible microcredit would support access to livelihood finance and economic opportunities. Indicator 1.4.1 concerns the population living in households with access to basic services. [UN Goal 1](https://sdgs.un.org/goals/goal1)
+
+**Secondary · SDG 6, Target 6.1 (Clean Water and Sanitation).** The water programme would assess access to safe, affordable drinking water. Indicator 6.1.1 concerns the population using safely managed drinking-water services. Pilot field verification would cover water quality, availability, accessibility, and affordability. [UN Goal 6](https://sdgs.un.org/goals/goal6)
+
+| Additional target | Potential programme contribution |
+| --- | --- |
+| 7.1 | Access to affordable, reliable and modern energy services, such as through maintained solar systems |
+| 8.3 | Productive activities, entrepreneurship and livelihood development |
+| 8.10 | Indirect support for financial-service access through responsible microfinance |
+| 10.2 | Social and economic inclusion of underserved communities |
+| 12.5 | Waste prevention, reduction and reuse through repair and sustainable asset management |
+
+| Pilot measurement area | Proposed evidence |
+| --- | --- |
+| Service gaps and reach | Households with identified basic-service gaps, underserved communities reached, and participation of vulnerable groups |
+| Verified service access | Household and field verification that essential services are accessible and available |
+| Asset performance | Functional assets by category, downtime, repair expenditure, and verification of restored service |
+| Responsible microcredit | Programme participation, loan and disbursement records, installments, and repayments |
+
+These are proposed project-level pilot measures. They establish no measured SDG outcomes, national poverty reduction, or UN endorsement.
 
 ## Fictional demo scenario
 

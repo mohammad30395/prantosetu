@@ -3,6 +3,7 @@ import { OperationsShell } from "@/components/operations/operations-shell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { combinedPlan, demoAllocationOptions, demoInventory, demoPlanComparison, newInstallationsPlan } from "@/data/demo-scenario";
+import { primarySdg, waterSdg } from "@/data/sdg-alignment";
 import "@/components/operations/maintenance-impact.css";
 
 export const metadata: Metadata = {
@@ -64,11 +65,13 @@ export default function Impact() {
       </section>
 
       <section className="operations-section" aria-labelledby="impact-indicators-title">
-        <h2 id="impact-indicators-title" className="type-h2">SDG Target 6.1 and field evidence</h2>
+        <h2 id="impact-indicators-title" className="type-h2">Secondary SDG Target {waterSdg.target} and field evidence</h2>
         <Card className="operations-card">
           <p className="type-body text-tone-secondary">
-            The proposal aligns with equitable access to safe, affordable drinking water. The household count describes the scenario area.
-            Reporting households with verified access would require evidence of water quality, availability, affordability, and accessibility.
+            This water-programme report complements PrantoSetu&apos;s primary SDG Target {primarySdg.target} alignment.
+            The household count describes the fictional scenario area. Reporting verified access would require evidence
+            of water quality, availability, affordability, and accessibility. Indicator {waterSdg.indicator} concerns use
+            of safely managed drinking-water services.
           </p>
           <dl className="report-indicators">
             <div><dt>Water-point downtime and time to repair</dt><dd>Field records needed</dd></div>

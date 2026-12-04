@@ -4,7 +4,7 @@
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Project introduction, 3D water-point preview, proposed workflow, case study, impact, and pricing | F05 homepage |
+| `/` | Three-module introduction, SDG hierarchy, 3D water-programme preview, and existing landing sections | U01 homepage foundation |
 | `/dashboard` | NGO programme overview with fictional KPIs, inventory charts, and budget | F06 static dashboard |
 | `/communities` | Fictional inventory and selectable village assessments | F07 static coverage screen |
 | `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
@@ -19,7 +19,7 @@ The implemented screens use static, fictional content and presentation-only navi
 
 ## Visual direction
 
-The supplied homepage reference guides the dark navigation, split hero, mint headline, floating information cards, understated curve, and ivory challenge section. F04 replaces the scene layer with original 3D geometry, a warm sky, village terrain and representative water points. The rendered environment is a stylized three-dimensional illustration. The PrantoSetu wordmark uses the F02 droplet symbol and colors. See the [design system](design-system.md) and [3D scene guide](hero-3d-scene.md).
+The approved V2 reference guides the dark navigation, split hero, mint headline, SDG indicators, and ivory module introduction. U01 keeps the F04 Three.js environment as the Illustrative Water Programme. The broader scene in the reference is the direction for later milestones. The PrantoSetu wordmark retains the F02 droplet symbol and colors. [Design system](design-system.md) · [3D scene guide](hero-3d-scene.md) · [Frontend V2 roadmap](frontend-v2-update-plan.md)
 
 ## Landing navigation
 
@@ -28,10 +28,10 @@ The supplied homepage reference guides the dark navigation, split hero, mint hea
 | Home | `#home` | Hero |
 | Problem | `#problem` | Challenge section |
 | Explore Prototype | `/dashboard` | Static NGO operations dashboard |
-| Solution | `#solution` | Integrated AidBalance AI and AssetCare AI proposal |
+| Solution | `#solution` | The three proposed modules |
 | How It Works | `#how-it-works` | Six-stage proposed workflow and hero CTA target |
 | Features | `#features` | Eight proposed capabilities |
-| Impact | `#impact` | SDG targets and proposed indicators |
+| Impact | `#impact` | Primary Target 1.4, secondary Target 6.1, and proposed pilot measures |
 | Pricing | `#pricing` | B2B pricing hypotheses |
 
 The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 64 rem the hero is split with cards over the scene. Smaller layouts place the illustration after the hero text and the cards in two columns at 34 rem or one below that.
