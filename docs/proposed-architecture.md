@@ -6,10 +6,10 @@ The Next.js App Router exports the preview as static files. The F11 release snap
 
 ## Concept for the official build phase
 
-- **NGO workspace.** A browser interface would let programme staff inspect community service gaps, review water point condition, and compare proposed plans. Field teams would enter inspection and maintenance observations with the date and source visible to reviewers.
-- **Community and asset records.** A proposed data layer would relate community needs to their water-service infrastructure and preserve asset passports, inspection history, and maintenance history. Organizations would control staff access to their information.
+- **NGO workspace.** A browser interface would let programme staff inspect basic-service gaps, review asset condition, compare proposed plans, and access a responsible microcredit workspace. Field teams would enter inspection and maintenance observations with the date and source visible to reviewers.
+- **Community and asset records.** A proposed data layer would relate community needs to assets such as water points, solar systems, and livelihood equipment. It would preserve asset passports, inspection history, and maintenance history. Organizations would control staff access to their information.
 - **Explainable decision support.** A proposed service would combine community needs, asset condition, and available budget to support repair, replacement, and equitable allocation decisions. Reviewers would see the reasons, assumptions, and tradeoffs behind a recommendation and retain approval authority.
-- **Audit and reporting.** The system would record which evidence was available when a recommendation was reviewed and which plan NGO staff approved. Reporting would distinguish asset functionality from separately measured water safety and access.
+- **Audit and reporting.** The system would record the evidence reviewed and the plan NGO staff approved. Proposed reporting for primary SDG Target 1.4 would cover service gaps, verified basic-service access, asset reliability, and microcredit participation. The water programme would record field evidence for secondary Target 6.1 and Indicator 6.1.1 separately from asset functionality. [Pilot measures](project-overview.md#sdg-alignment-and-proposed-pilot-measures)
 
 These capabilities are design proposals for the official build phase. Confirm finalist participation before beginning implementation on or after December 11, 2026 at noon Bangladesh time. The [rulebook compliance notes](rulebook-compliance.md) record the Round 1 scope and the official build window.
 

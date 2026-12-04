@@ -4,9 +4,9 @@
 
 *Every resource. Every community. Lasting impact.*
 
-PrantoSetu is a project for the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The team is entering **Industry and Enterprise Automation**. The product is designed for NGO programmes in Bangladesh. The first asset scenario demonstrates rural drinking-water infrastructure and its connection to [SDG 6, Target 6.1](https://sdgs.un.org/goals/goal6).
+PrantoSetu is team DU_Synapse's entry in **Industry and Enterprise Automation** at the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The platform's primary alignment is **SDG 1, Target 1.4 (No Poverty)**. The illustrative rural drinking-water programme contributes to the secondary alignment with **SDG 6, Target 6.1 (Clean Water and Sanitation)**. [SDG alignment and proposed pilot measures](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
 
-AidBalance AI covers community needs, service gaps, and equitable resource allocation. AssetCare AI covers the lifecycle of community assets such as water points, solar systems, sewing machines, and other equipment. It uses digital asset passports, inspections, and maintenance histories. The proposed decision engine would explain repair, replacement, and allocation options for NGO staff. The Microcredit workspace previews borrower IDs, loans, installments, and transaction history.
+The three proposed modules work together. Equitable Resource Allocation would help staff assess gaps and compare interventions. Community Asset Management would use digital passports, inspections, and maintenance histories for assets such as water points, solar systems, and sewing machines. Responsible Microcredit Programme Support would help staff track borrowers, loans, disbursements, installments, and repayments.
 
 The [project brief](docs/PrantoSetu_Project_Brief.pdf) explains the workflows, demo figures, proposed implementation, and business model.
 
@@ -14,13 +14,13 @@ The [project brief](docs/PrantoSetu_Project_Brief.pdf) explains the workflows, d
 
 ## Round 1 status
 
-The Round 1 homepage presents the proposed NGO workflow, features, fictional intervention comparison, SDG indicators, and pricing hypotheses. Its Three.js hero shows four fictional records alongside the rural landscape, with a static poster and keyboard-accessible pause control. The prototype links open the static NGO Operations Dashboard, which shows a fictional water-point inventory, village breakdown, inspection example, and preset planning budget. See the [project overview](docs/project-overview.md), [frontend plan](docs/frontend-plan.md), and [3D scene guide](docs/hero-3d-scene.md).
+The Round 1 homepage presents a six-stage integrated NGO workflow and twelve proposed capabilities. It separates the fictional five-village water case study under secondary SDG Target 6.1 from the project's primary alignment with Target 1.4. The 20-second Three.js story depicts how NGOs could identify needs, coordinate resources, maintain assets, and support livelihoods through responsible microcredit. HTML module cards, a matching static poster, a full-story text summary, and keyboard-accessible playback controls accompany the scene. [Frontend plan](docs/frontend-plan.md) · [3D scene guide](docs/hero-3d-scene.md) · [Frontend V2 roadmap](docs/frontend-v2-update-plan.md)
 
 The dashboard links to Community Coverage (`/communities/`), the Asset Registry (`/assets/`), and the WP-003 Digital Asset Passport (`/assets/demo-003/`). The community map shows five fictional villages and switches between preset summaries. The registry distinguishes the full fictional inventory from five sample records. The passport presents a fictional timeline, a QR placeholder, and a proposed field inspection.
 
 The Resource Allocation Planner (`/planner/`) compares the preset new-only and combined plans from the same fictional scenario. It shows assumed unit costs, budget and water-point totals, and field checks for the illustrative plans. The demo review uses temporary UI controls and retains a pending field-verification status.
 
-Maintenance & Interventions (`/maintenance/`) shows an illustrative inspection queue linked to the WP-003 passport. The Impact & Donor Report (`/impact/`) presents projected water-point totals, the combined plan budget, and the field evidence needed to report progress toward SDG Target 6.1.
+Maintenance & Interventions (`/maintenance/`) shows an illustrative inspection queue linked to the WP-003 passport. The Impact & Donor Report (`/impact/`) presents projected water-point totals, the combined plan budget, and the field evidence needed for the water programme's secondary SDG Target 6.1.
 
 Microcredit (`/microcredit/`) extends the NGO workspace with a searchable fictional borrower directory. Each borrower has a unique ID and a profile with sample loan applications, balances, installment status, and transaction history. Disbursements and repayments have separate references. The preview uses preset loan records and a principal-only example. The [proposed architecture](docs/proposed-architecture.md#microcredit-build-phase-proposal) describes how a future staff workflow would issue loans and store transactions.
 
@@ -67,7 +67,7 @@ The production build writes an `index.html` for each route to `frontend/out/`. S
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
-The [F10 verification results](docs/frontend-plan.md#f10-integration-and-quality-assurance) record the tested routes, accessibility checks, WebGL fallbacks, and local startup figures.
+The [Round 1 submission readiness report](docs/round1-submission-readiness.md) records the verified routes, accessibility and WebGL checks, local performance, and remaining submission requirements.
 
 ## Competition compliance
 

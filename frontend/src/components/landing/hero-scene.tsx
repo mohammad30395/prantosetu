@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { StatusBadge } from "@/components/ui/status-badge";
+import { HeroImpactCycle, HeroModuleCards } from "@/components/landing/hero-overlays";
 import type { mountRuralWaterScene } from "@/components/three/rural-water-renderer";
+import { storyStages, storySummary } from "@/components/three/story-config";
 
-const poster = "/illustrations/rural-water-poster.webp";
+const poster = "/illustrations/community-ecosystem-poster.webp";
 type SceneState = "poster" | "live" | "fallback";
 type RendererHandle = ReturnType<typeof mountRuralWaterScene>;
 
@@ -14,6 +15,7 @@ export function HeroScene() {
   const handleRef = useRef<RendererHandle | null>(null);
   const [state, setState] = useState<SceneState>("poster");
   const [paused, setPaused] = useState(false);
+  const [stageIndex, setStageIndex] = useState(0);
   const [useSvg, setUseSvg] = useState(false);
 
   useEffect(() => {
@@ -41,6 +43,7 @@ export function HeroScene() {
       if (!surface) return;
       dispose();
       setPaused(false);
+      setStageIndex(0);
       if (motion.matches) {
         publish("poster");
         return;
@@ -66,6 +69,8 @@ export function HeroScene() {
         if (attempt !== generation) return;
         handleRef.current = mountRuralWaterScene(surface, canvas, context, next => {
           if (attempt === generation) publish(next);
+        }, stage => {
+          if (attempt === generation) setStageIndex(stage);
         });
         pendingContext = null;
       }).catch(() => {
@@ -84,30 +89,50 @@ export function HeroScene() {
     };
   }, []);
 
+  const showingSvg = useSvg && state !== "live";
+  const chapter = state === "live" ? storyStages[stageIndex] : undefined;
+
   return (
-    <>
-      <div className="hero-scene" ref={surfaceRef} data-scene-state={state}>
-        <Image
-          src={useSvg ? "/illustrations/rural-water-ecosystem.svg" : poster}
-          alt="Illustration of a rural Bangladeshi village with tin-roof homes, fields, and shared hand-operated tube wells."
-          width={1000}
-          height={620}
-          loading="eager"
-          fetchPriority="high"
-          unoptimized
-          onError={() => setUseSvg(true)}
-        />
+    <div className="hero-composition" data-story-stage={chapter ? stageIndex + 1 : undefined}>
+      <div className="hero-art">
+        <div className="hero-scene" ref={surfaceRef} data-scene-state={state}>
+          <Image
+            src={useSvg ? "/illustrations/rural-water-ecosystem.svg" : poster}
+            alt={showingSvg
+              ? "Water-programme illustration of a rural Bangladeshi village and shared hand-operated tube wells."
+              : "Fictional rural Bangladeshi village with a hand-operated tube well, a solar-roof house, a tailoring workshop, and a village shop linked by footpaths."}
+            width={1200}
+            height={960}
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            onError={() => setUseSvg(true)}
+          />
+        </div>
+        <HeroModuleCards />
+        <HeroImpactCycle />
       </div>
 
-      <div className="hero-guide" id="prototype-guide" tabIndex={-1}>
-        <div>
-          <p className="hero-guide-label">Fictional demo data <span aria-hidden="true">·</span> {useSvg ? "AI-generated SVG illustration" : "AI-assisted 3D illustration"}</p>
-          <p>Compare the inventory, an example asset passport, and a preset intervention plan.</p>
-          <ul className="hero-marker-legend" aria-label="Illustrative water-point markers">
-            <li><StatusBadge status="functional" /></li>
-            <li><StatusBadge status="inspection-required" /></li>
-            <li><StatusBadge status="broken" /></li>
-          </ul>
+      <div className="hero-story-panel" id="prototype-guide" tabIndex={-1}>
+        <div className="hero-story-caption">
+          <div className="hero-story-copy" aria-hidden={chapter ? true : undefined}>
+            <p className="hero-story-title">Community development story</p>
+            <p>{storySummary}</p>
+          </div>
+          {chapter && <div className="hero-story-copy">
+            <div className="hero-story-heading">
+              <p className="hero-story-step">
+                <span className="sr-only">Stage </span>{String(stageIndex + 1).padStart(2, "0")}
+                <span aria-hidden="true"> / </span><span className="sr-only"> of </span>05
+              </p>
+              <p className="hero-story-title">{chapter.title}</p>
+            </div>
+            <p>{chapter.description}</p>
+          </div>}
+        </div>
+        <div className="hero-guide">
+          <p className="hero-guide-label">{showingSvg ? "Fictional water programme · AI-generated SVG illustration" : "Fictional village · AI-assisted 3D illustration"}</p>
+          <p>Illustrative programme workflow and intended community outcomes.</p>
         </div>
         <button
           className="hero-scene-toggle"
@@ -121,6 +146,6 @@ export function HeroScene() {
           {paused ? "Resume animation" : "Pause animation"}
         </button>
       </div>
-    </>
+    </div>
   );
 }

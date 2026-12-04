@@ -17,8 +17,8 @@ export default function Home() {
       <LandingHeader />
       <main>
         <HeroSection />
-        <ChallengeSection />
         <SolutionSection />
+        <ChallengeSection />
         <WorkflowSection />
         <FeaturesSection />
         <CaseStudySection />

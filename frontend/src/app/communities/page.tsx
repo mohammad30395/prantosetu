@@ -25,7 +25,7 @@ export default function Communities() {
     <OperationsShell
       current="/communities"
       title="Community Coverage"
-      description="Explore the fictional village inventory and the locations selected for follow-up in the Round 1 scenario."
+      description="Explore the fictional village inventory and the locations marked for follow-up in the Round 1 water programme."
     >
       <div className="operations-metrics community-metrics" role="group" aria-label="Fictional community totals">
         {metrics.map(({ label, value, icon }) => (

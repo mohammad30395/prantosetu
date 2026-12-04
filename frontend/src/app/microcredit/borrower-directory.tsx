@@ -40,7 +40,7 @@ export function BorrowerDirectory({ borrowers }: { borrowers: readonly BorrowerS
               </div>
               <div><StatusBadge status={status} /></div>
               <div>
-                <Button as="a" href={`/microcredit/${id}/`} variant="outline" size="sm" aria-label={`View ${name}'s profile, ${id}`}>
+                <Button as="a" href={`/microcredit/${id}/`} variant="outline" size="sm" aria-label={`View profile for ${name}, ${id}`}>
                   View profile
                 </Button>
               </div>

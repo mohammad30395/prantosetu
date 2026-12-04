@@ -3,7 +3,8 @@ import {
   LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, PlaneGeometry, RepeatWrapping,
   RGBAFormat, Vector3,
 } from "three";
-import { fields, groundHeight, pond, pondDistance, seededRandom, villagePath } from "./scene-config";
+import { accessPaths, fields, groundHeight, pond, pondDistance, seededRandom, villagePath } from "./scene-config";
+import { storyDuration } from "./story-config";
 
 type GroundOptions = {
   color?: number;
@@ -27,8 +28,12 @@ export function createPath() {
   return new CatmullRomCurve3(villagePath.map(([x, z]) => new Vector3(x, 0, z)));
 }
 
-function addPath(parent: Group, pathway: CatmullRomCurve3, grain: DataTexture) {
-  const points = pathway.getPoints(128);
+export function createAccessPaths() {
+  return accessPaths.map(path => new CatmullRomCurve3(path.map(([x, z]) => new Vector3(x, 0, z))));
+}
+
+function addPath(parent: Group, pathway: CatmullRomCurve3, grain: DataTexture, halfWidth: number, segments: number, rise: number) {
+  const points = pathway.getPoints(segments);
   const vertices: number[] = [];
   const indices: number[] = [];
   const uv: number[] = [];
@@ -38,12 +43,12 @@ function addPath(parent: Group, pathway: CatmullRomCurve3, grain: DataTexture) {
   for (let row = 0; row < points.length; row++) {
     const point = points[row];
     const angle = pathway.getTangent(row / (points.length - 1));
-    const width = 1.22 + 0.2 * Math.sin(row * 0.19) - row * 0.003;
+    const width = halfWidth * (1 + 0.14 * Math.sin(row * 0.19) - row / segments * 0.23);
     for (let col = 0; col < 7; col++) {
       const edgeAmount = col / 3 - 1;
       const x = point.x + angle.z * edgeAmount * width;
       const z = point.z - angle.x * edgeAmount * width;
-      vertices.push(x, groundHeight(x, z) + 0.085, z);
+      vertices.push(x, groundHeight(x, z) + rise, z);
       uv.push(col / 3, row * 0.13);
       colors.push(...middle.clone().lerp(edge, Math.abs(edgeAmount) * 0.8).toArray());
       if (row && col) {
@@ -97,10 +102,26 @@ function pondSurface(parent: Group) {
     colors.push(...(i === 0 ? deep : shallow).toArray());
   }
   bank.setAttribute("color", new Float32BufferAttribute(colors, 3));
-  groundMesh(bank, landscapeMaterial({ roughness: 0.27 }), parent);
+  const material = landscapeMaterial({ roughness: 0.27 });
+  const phase = { value: 0 };
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.pondPhase = phase;
+    shader.vertexShader = `varying vec2 pondPosition;\n${shader.vertexShader}`.replace(
+      "#include <begin_vertex>", "#include <begin_vertex>\npondPosition = position.xz;",
+    );
+    shader.fragmentShader = `varying vec2 pondPosition;\nuniform float pondPhase;\n${shader.fragmentShader}`.replace(
+      "#include <color_fragment>",
+      `#include <color_fragment>
+       float ripple = sin(pondPosition.x * 1.6 + pondPosition.y * 3.8 - pondPhase * 4.0);
+       float glint = ripple * (0.5 - 0.5 * cos(pondPhase));
+       diffuseColor.rgb += vec3(0.011, 0.017, 0.014) * glint;`,
+    );
+  };
+  groundMesh(bank, material, parent);
+  return (seconds: number) => { phase.value = seconds * (Math.PI * 2 / storyDuration); };
 }
 
-export function createTerrain(parent: Group, pathway: CatmullRomCurve3) {
+export function createTerrain(parent: Group, pathway: CatmullRomCurve3, spurs: CatmullRomCurve3[]) {
   const random = seededRandom(139);
   const side = 64;
   const bytes = new Uint8Array(side * side * 4);
@@ -139,6 +160,7 @@ export function createTerrain(parent: Group, pathway: CatmullRomCurve3) {
   floor.setAttribute("color", new Float32BufferAttribute(colors, 3));
   groundMesh(floor, landscapeMaterial({ grain }), parent);
   fieldGround(parent, grain);
-  addPath(parent, pathway, grain);
-  pondSurface(parent);
+  addPath(parent, pathway, grain, 1.22, 128, 0.09);
+  for (const spur of spurs) addPath(parent, spur, grain, 0.72, 28, 0.075);
+  return pondSurface(parent);
 }

@@ -31,6 +31,14 @@ F09 presents a static maintenance queue with fictional follow-ups and a donor re
 
 The PrantoSetu rebrand adds a presentation-only microcredit preview with preset fictional borrower, loan, installment, and transaction records. Directory search filters sample records in the browser. Round 1 remains a static export.
 
+U01 reflects DU_Synapse's registered primary SDG Target 1.4 and preserves Target 6.1 as the secondary water-programme alignment. It updates static content and proposed pilot measures. The existing illustrative water scene, fictional records, and lending preview stay within the documented Round 1 scope. The wider 3D scene and storyboard are planning documents at this stage. [Frontend V2 roadmap](frontend-v2-update-plan.md)
+
+U02 expands the fictional scene with a hand-operated tube well, solar-roof house, tailoring workshop, and village shop. The characters, ambient movement, and water are decorative. Water inventory totals still describe only the fictional water-programme scenario. The new village assets present possible use cases, with no live records, financial actions, energy calculations, or SDG results. The 20-second story and module overlays remain future presentation milestones. [U02 scene, provenance, and verification](hero-3d-scene.md#u02-integrated-community-development-ecosystem)
+
+U03 adds a predetermined five-stage animation and temporary HTML caption. The moving connections depict illustrative programme support, and the pump, solar light, and sewing machine are decorative. The closing caption identifies Target 1.4 contributions as proposed. The water and borrower records remain fictional. The renderer runs entirely in the browser and performs no allocation, lending, or measurement of community outcomes. This implementation uses the existing presentation-only scope above. [U03 animation and verification](hero-3d-scene.md#u03-community-development-story)
+
+U04 adds three explanatory HTML cards, decorative leaders to fixed scene anchors, and an intended-impact sequence. Their emphasis and pulses read the existing presentation clock. The labels describe proposed services and outcomes. The water-programme records remain a separate fictional disclosure. No overlay reads operational records or performs allocation, lending, or measurement. [U04 scene integration](hero-3d-scene.md#u04-reference-aligned-hero)
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.
@@ -39,7 +47,7 @@ The [README](../README.md) records assistance from ChatGPT and Codex and the use
 
 ## Current release
 
-Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. Public repository access is a separate submission requirement.
+Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. The [U05–U06 readiness report](round1-submission-readiness.md) records the locally verified V2 export and the four submission links and their status.
 
 ## F10 submission readiness
 

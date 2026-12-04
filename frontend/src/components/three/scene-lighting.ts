@@ -3,16 +3,16 @@ import {
 } from "three";
 
 export function addLighting(scene: Scene, small: boolean) {
-  scene.fog = new Fog(0xa4baa5, 61, 154);
+  scene.fog = new Fog(0xa8c6b2, 36, 138);
 
   const sky = new Mesh(new SphereGeometry(179, 28, 15), new ShaderMaterial({
     side: BackSide,
     depthWrite: false,
     uniforms: {
-      skyTop: { value: new Color(0x9cb6ae) },
-      horizon: { value: new Color(0xd3d1ab) },
-      sunlight: { value: new Color(0xf8e1aa) },
-      direction: { value: new Vector3(0.71, 0.19, -0.68).normalize() },
+      skyTop: { value: new Color(0x84b6ca) },
+      horizon: { value: new Color(0xc3d6c6) },
+      sunlight: { value: new Color(0xffe6a8) },
+      direction: { value: new Vector3(-0.58, 0.32, 0.64).normalize() },
     },
     vertexShader: `
       varying vec3 skyPosition;
@@ -28,7 +28,7 @@ export function addLighting(scene: Scene, small: boolean) {
       uniform vec3 direction;
       void main() {
         vec3 eye = normalize(skyPosition - cameraPosition);
-        float height = smoothstep(-0.03, 0.68, eye.y);
+        float height = smoothstep(-0.1, 0.39, eye.y);
         float warmth = pow(max(0.0, dot(eye, direction)), 4.5);
         vec3 color = mix(horizon, skyTop, height);
         color = mix(color, sunlight, warmth * 0.82);
@@ -39,10 +39,10 @@ export function addLighting(scene: Scene, small: boolean) {
   sky.frustumCulled = false;
   scene.add(sky);
 
-  const ambient = new HemisphereLight(0xc8ded8, 0x69603f, 1.78);
-  const sun = new DirectionalLight(0xffe3b3, 2.65);
-  sun.position.set(44, 46, -31);
-  sun.target.position.set(1, 0, -15);
+  const ambient = new HemisphereLight(0xcddfe4, 0x797151, 1.72);
+  const sun = new DirectionalLight(0xffdda6, 2.79);
+  sun.position.set(-29, 40, 18);
+  sun.target.position.set(5, 0, -10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(small ? 768 : 1536, small ? 768 : 1536);
   sun.shadow.camera.left = -37;

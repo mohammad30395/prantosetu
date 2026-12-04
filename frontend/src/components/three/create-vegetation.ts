@@ -1,7 +1,7 @@
 import {
   BufferGeometry, CatmullRomCurve3, DoubleSide, Float32BufferAttribute, Group, MeshStandardMaterial,
 } from "three";
-import { fields, groundHeight, pondDistance, seededRandom, waterSites } from "./scene-config";
+import { fields, groundHeight, pondDistance, seededRandom, shopSite, waterSites, workshopSite } from "./scene-config";
 import { houseSites } from "./create-houses";
 import { MeshInstances, type VillageBatches } from "./scene-meshes";
 
@@ -16,7 +16,7 @@ const forestRows = [
   [-81, -69, -50, -37, -28, -13, 1, 15, 31, 39, 55, 67, 82],
 ];
 const palms = [
-  [-26, 3, 1], [4, -1, 0.95], [16, 1, 0.77], [24, -7, 0.91], [35, 0, 1.3],
+  [-26, 3, 1], [2.7, -4, 0.95], [19.2, -3.8, 0.87], [24, -7, 0.91], [35, 0, 1.3],
   [-13, -18, 1.15], [-27, -13, 0.85], [-18, -36, 1.08], [9, -23, 1.07],
   [34, -32, 1.26], [20, -45, 0.94], [-9, -51, 1.1], [3, -70, 0.95], [-40, -39, 0.96],
 ] as const;
@@ -57,14 +57,15 @@ function tuftGeometry() {
   return geo;
 }
 
-export function createVegetation(parent: Group, { trunks, foliage }: VillageBatches, path: CatmullRomCurve3) {
+export function createVegetation(parent: Group, { trunks, foliage }: VillageBatches, paths: CatmullRomCurve3[], small: boolean) {
   const random = seededRandom(8341);
   const pickLeaf = () => leafColors[Math.floor(random() * leafColors.length)];
-  const pathSamples = path.getPoints(76);
+  const pathSamples = paths.flatMap((path, index) => path.getPoints(index === 0 ? 76 : 16));
+  const buildings = [...houseSites, workshopSite, shopSite];
   const isClear = (x: number, z: number, padding: number) =>
     pondDistance(x, z) > 1.12 &&
-    !waterSites.some(site => Math.hypot(site.x - x, site.z - z) < padding + 1.25) &&
-    !houseSites.some(house => Math.abs(house.x - x) < padding + 2.5 && Math.abs(house.z - z) < padding + 1.9) &&
+    !waterSites.some((site, index) => Math.hypot(site.x - x, site.z - z) < padding + (index === 0 ? 2.24 : 1.25)) &&
+    !buildings.some(house => Math.abs(house.x - x) < padding + 3 && Math.abs(house.z - z) < padding + 2.2) &&
     !pathSamples.some(point => Math.hypot(point.x - x, point.z - z) < padding + 0.8);
 
   function tree(x: number, z: number, size: number) {
@@ -128,7 +129,7 @@ export function createVegetation(parent: Group, { trunks, foliage }: VillageBatc
   const grass = new MeshInstances(tuftGeometry(), new MeshStandardMaterial({
     side: DoubleSide, roughness: 0.94,
   }), false);
-  for (let i = 0; i < 2500; i++) {
+  for (let i = 0; i < (small ? 1700 : 2500); i++) {
     const x = (random() - 0.5) * 94, z = 33 - random() * 74;
     if (!isClear(x, z, 0.0)) continue;
     const scale = 0.47 + random() * 0.61;

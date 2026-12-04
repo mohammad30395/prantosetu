@@ -3,7 +3,9 @@ import {
   PerspectiveCamera, Scene, Sprite, SRGBColorSpace, Texture, WebGLRenderer,
 } from "three";
 import { createEnvironment } from "./create-environment";
-import { configureCamera } from "./scene-config";
+import { createHeroOverlayRenderer } from "./hero-overlay-renderer";
+import { createStoryCamera } from "./story-camera";
+import { createStoryTimeline } from "./story-timeline";
 
 type SceneState = "poster" | "live" | "fallback";
 type ReadyState = (state: SceneState) => void;
@@ -35,10 +37,13 @@ export function mountRuralWaterScene(
   canvas: HTMLCanvasElement,
   gl: WebGL2RenderingContext,
   publish: ReadyState,
+  publishStage: (stage: number) => void,
 ) {
   const small = window.matchMedia("(width < 64rem)").matches;
   const environment = createEnvironment(small);
   const camera = new PerspectiveCamera(43, 1, 0.3, 250);
+  const configureCamera = createStoryCamera();
+  const sampleStory = createStoryTimeline();
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, context: gl });
@@ -56,6 +61,7 @@ export function mountRuralWaterScene(
 
   canvas.setAttribute("aria-hidden", "true");
   surface.append(canvas);
+  const overlays = createHeroOverlayRenderer(surface, environment.scene);
   let visible = false;
   let paused = false;
   let lost = false;
@@ -72,6 +78,7 @@ export function mountRuralWaterScene(
   let resizeBuffer = true;
   let nextRender = 0;
   let smallViewport = small;
+  let publishedStage = -1;
 
   function renderable() {
     return !disposed && !lost && !document.hidden && visible && width > 0 && height > 0;
@@ -107,19 +114,25 @@ export function mountRuralWaterScene(
         renderer.setSize(width, height, false);
         resizeBuffer = false;
       }
-      configureCamera(camera, width / height, seconds);
-      environment.animate(seconds);
+      const story = sampleStory(seconds);
+      configureCamera(camera, width / height, story.time, smallViewport);
+      environment.animate(story);
       renderer.render(environment.scene, camera);
       if (gl.isContextLost() || renderer.info.render.calls === 0) {
         if (gl.isContextLost()) onLoss();
         else destroy();
         return;
       }
+      overlays?.draw(story, camera);
 
       if (measuredFrames < 2) {
         canvas.dataset.drawCalls = String(renderer.info.render.calls);
         canvas.dataset.triangles = String(renderer.info.render.triangles);
         measuredFrames++;
+      }
+      if (story.stage !== publishedStage) {
+        publishedStage = story.stage;
+        publishStage(story.stage);
       }
       if (!hasFrame) {
         hasFrame = true;
@@ -185,6 +198,7 @@ export function mountRuralWaterScene(
     stop();
     intersection.disconnect();
     resize.disconnect();
+    overlays?.destroy();
     document.removeEventListener("visibilitychange", syncVisibility);
     canvas.removeEventListener("webglcontextlost", onLoss);
     canvas.removeEventListener("webglcontextrestored", onRestore);

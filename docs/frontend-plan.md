@@ -4,8 +4,8 @@
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Project introduction, 3D water-point preview, proposed workflow, case study, impact, and pricing | F05 homepage |
-| `/dashboard` | NGO programme overview with fictional KPIs, inventory charts, and budget | F06 static dashboard |
+| `/` | Three-module introduction, SDG hierarchy, integrated 3D village, and proposed workflow and capabilities | U05 integrated homepage |
+| `/dashboard` | NGO workspace preview with a fictional water inventory, planning budget, and microcredit entry | Static dashboard |
 | `/communities` | Fictional inventory and selectable village assessments | F07 static coverage screen |
 | `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
 | `/assets/demo-003` | WP-003 digital asset passport and illustrative inspection history | F07 static passport |
@@ -19,7 +19,7 @@ The implemented screens use static, fictional content and presentation-only navi
 
 ## Visual direction
 
-The supplied homepage reference guides the dark navigation, split hero, mint headline, floating information cards, understated curve, and ivory challenge section. F04 replaces the scene layer with original 3D geometry, a warm sky, village terrain and representative water points. The rendered environment is a stylized three-dimensional illustration. The PrantoSetu wordmark uses the F02 droplet symbol and colors. See the [design system](design-system.md) and [3D scene guide](hero-3d-scene.md).
+The approved V2 reference guides the dark navigation, split hero, mint headline, SDG indicators, and ivory module introduction. The integrated Three.js village illustrates water, solar, tailoring, and retail use cases. The PrantoSetu wordmark retains the F02 droplet symbol and colors. [Design system](design-system.md) · [3D scene guide](hero-3d-scene.md) · [Frontend V2 roadmap](frontend-v2-update-plan.md)
 
 ## Landing navigation
 
@@ -28,15 +28,15 @@ The supplied homepage reference guides the dark navigation, split hero, mint hea
 | Home | `#home` | Hero |
 | Problem | `#problem` | Challenge section |
 | Explore Prototype | `/dashboard` | Static NGO operations dashboard |
-| Solution | `#solution` | Integrated AidBalance AI and AssetCare AI proposal |
+| Solution | `#solution` | The three proposed modules |
 | How It Works | `#how-it-works` | Six-stage proposed workflow and hero CTA target |
-| Features | `#features` | Eight proposed capabilities |
-| Impact | `#impact` | SDG targets and proposed indicators |
+| Features | `#features` | Twelve proposed capabilities across allocation, assets, microcredit, and reporting |
+| Impact | `#impact` | Primary Target 1.4, secondary Target 6.1, and proposed pilot measures |
 | Pricing | `#pricing` | B2B pricing hypotheses |
 
-The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 64 rem the hero is split with cards over the scene. Smaller layouts place the illustration after the hero text and the cards in two columns at 34 rem or one below that.
+The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 76 rem the hero splits and floats three cards over the scene. Smaller layouts place the scene and module cards in flow below the hero text.
 
-`page.tsx` assembles all landing sections. `HeroVisual` provides the water-point prototype target and HTML cards. `HeroScene` renders a static poster in that slot and initializes the browser-only renderer when motion preferences allow. An HTML legend labels the representative markers and a button controls animation. The workflow links to `#case-study` for the five-village scenario and preset plan comparison.
+`page.tsx` assembles the landing sections. `HeroVisual` contains the 3D village and fictional water-programme disclosure. `HeroScene` renders a static poster and initializes the browser-only renderer when motion preferences allow. HTML cards explain the modules, and a button controls the animation. The integrated workflow links to `#case-study` for the separate five-village example under secondary SDG Target 6.1.
 
 The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links to the Planner and the homepage case study.
 

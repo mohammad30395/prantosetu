@@ -3,12 +3,12 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Button } from "@/components/ui/button";
 
 const workflow = [
-  ["Assess Communities", "Record household needs and available water services."],
-  ["Identify Service Gaps", "Find communities with limited or unreliable access."],
-  ["Inspect Existing Assets", "Document water-point condition, repairability, and water-quality status."],
-  ["Plan Interventions", "Compare inspection, repair, replacement, and new installation options within the budget."],
-  ["Human Review", "NGO officers review assumptions and make the final allocation decision."],
-  ["Verify and Measure Impact", "Check service restoration and record verified access for the next planning cycle."],
+  ["Assess Community Needs", "Identify gaps in basic services, needs for community assets, and opportunities to support livelihoods."],
+  ["Plan Equitable Interventions", "Compare proposed interventions within available programme budgets and consider which needs each option would meet."],
+  ["Manage Community Assets", "Maintain digital passports and track condition, inspections, maintenance, repair, and replacement needs."],
+  ["Support Responsible Microcredit", "Keep borrower records, review loan records, and track installments and repayments."],
+  ["Human Review and Programme Delivery", "NGO officers would review proposed actions, confirm assumptions, and oversee programme delivery."],
+  ["Monitor and Verify Community Impact", "Use field evidence to track service access, asset performance, inclusion, and livelihood support."],
 ];
 
 export function WorkflowSection() {
@@ -18,7 +18,7 @@ export function WorkflowSection() {
         <SectionHeading
           id="workflow-title"
           title="How It Works"
-          description="The proposed workflow connects community assessment to verified service restoration."
+          description="PrantoSetu proposes one workflow for resource allocation, community assets, and responsible microcredit."
         />
         <ol className="workflow-list">
           {workflow.map(([title, description], index) => (
@@ -29,7 +29,7 @@ export function WorkflowSection() {
             </li>
           ))}
         </ol>
-        <div><Button as="a" href="#case-study" variant="outline">Compare the Example Plans</Button></div>
+        <div><Button as="a" href="#case-study" variant="outline">Compare the Water Programme Plans</Button></div>
       </Container>
     </section>
   );

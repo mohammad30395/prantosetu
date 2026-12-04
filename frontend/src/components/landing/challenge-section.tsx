@@ -19,6 +19,11 @@ const challenges: { icon: LandingIconName; title: string; description: string }[
     title: "Higher Operational Cost",
     description: "Purchasing new infrastructure without assessing repairable assets can create avoidable expenditure and reduce the resources available for other communities.",
   },
+  {
+    icon: "clipboard",
+    title: "Fragmented Microcredit Programme Records",
+    description: "Disconnected borrower, loan, installment, and repayment records can make responsible microcredit programmes harder to administer and monitor.",
+  },
 ];
 
 export function ChallengeSection() {

@@ -1,44 +1,34 @@
 import {
-  BufferGeometry, Float32BufferAttribute, Group, InstancedMesh, Line, LineBasicMaterial,
-  MeshBasicMaterial, Object3D, SphereGeometry,
+  CatmullRomCurve3, Group, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, TubeGeometry, Vector3,
 } from "three";
 
-const outletX = 0.69;
-const outletY = 1.372;
-const dropDistance = 0.875;
-
-export function createWaterFlow(well: Group) {
-  const stream = new BufferGeometry();
-  stream.setAttribute("position", new Float32BufferAttribute([
-    outletX, outletY, 0, outletX + 0.008, outletY - 0.35, 0,
-    outletX + 0.025, outletY - dropDistance, 0.023,
-  ], 3));
-  const strand = new Line(stream, new LineBasicMaterial({
-    color: 0xbff1e5, opacity: 0.5, transparent: true, depthWrite: false, toneMapped: false,
+export function createWaterFlow(outlet: Group, fallHeight: number) {
+  const streamPath = new CatmullRomCurve3([
+    new Vector3(), new Vector3(0.006, -fallHeight * 0.48, 0), new Vector3(0.016, -fallHeight, 0),
+  ]);
+  const stream = new Mesh(new TubeGeometry(streamPath, 6, 0.012, 5, false), new MeshBasicMaterial({
+    color: 0xbbeae1, opacity: 0.64, transparent: true, depthWrite: false, toneMapped: false,
   }));
-  well.add(strand);
+  stream.name = "WaterStream";
+  outlet.add(stream);
 
-  const material = new MeshBasicMaterial({
-    color: 0xbbece8, transparent: true, opacity: 0.64, depthWrite: false, toneMapped: false,
-  });
-  const count = 16;
-  const drops = new InstancedMesh(new SphereGeometry(1, 6, 4), material, count);
+  const drops = new InstancedMesh(new SphereGeometry(1, 6, 4), new MeshBasicMaterial({
+    color: 0xe0f7eb, opacity: 0.74, transparent: true, depthWrite: false, toneMapped: false,
+  }), 10);
   drops.frustumCulled = false;
-  well.add(drops);
+  outlet.add(drops);
   const drop = new Object3D();
 
   return (seconds: number, emphasis: number) => {
-    for (let i = 0; i < count; i++) {
-      const time = (seconds * 1.28 + i / count) % 1;
+    stream.material.opacity = 0.64 + 0.20 * emphasis;
+    for (let index = 0; index < drops.count; index++) {
+      const time = (seconds * 2 + index / drops.count) % 1;
       const fall = time * time;
-      drop.position.set(outletX + fall * 0.025 + Math.sin(i * 1.2) * 0.013 * fall,
-        outletY - fall * dropDistance, 0.025 * fall);
-      const width = 0.01 + (i % 4) * 0.0027;
-      drop.scale.set(width, 0.024 + fall * 0.057, width);
+      drop.position.set(fall * 0.016, -fall * fallHeight, 0);
+      drop.scale.set(0.007, 0.013 + fall * 0.021, 0.007);
       drop.updateMatrix();
-      drops.setMatrixAt(i, drop.matrix);
+      drops.setMatrixAt(index, drop.matrix);
     }
     drops.instanceMatrix.needsUpdate = true;
-    material.opacity = 0.5 + emphasis * 0.2;
   };
 }

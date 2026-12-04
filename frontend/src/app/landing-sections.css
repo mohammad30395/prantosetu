@@ -22,6 +22,7 @@
   color: var(--tone-primary);
 }
 
+.solution-intro,
 .solution-grid,
 .workflow-list,
 .feature-grid,
@@ -45,19 +46,49 @@
   text-wrap: wrap;
 }
 
-.solution-summary {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.1rem;
-  padding: var(--space-card);
-  border-radius: var(--radius-card);
-  background: var(--tone-surface);
-  color: var(--tone-primary);
+.solution-section {
+  padding-block: clamp(2.25rem, 3.5vw, 3.5rem);
 }
 
-.solution-summary > div {
-  flex: 1 1 15rem;
+.solution-intro {
+  gap: clamp(1.25rem, 2.7vw, 3rem);
+}
+
+.solution-intro .type-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.solution-grid > article {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--tone-border);
+}
+
+@media (min-width: 48rem) {
+  .solution-intro .solution-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .solution-grid > article + article {
+    padding-inline-start: clamp(0.75rem, 2vw, 2rem);
+    border-inline-start: 1px solid var(--tone-border);
+  }
+}
+
+@media (min-width: 64rem) {
+  .solution-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.6fr);
+  }
+
+  .solution-grid > article {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .solution-grid > article:first-child {
+    padding-inline-start: clamp(0.75rem, 2vw, 2rem);
+    border-inline-start: 1px solid var(--tone-border);
+  }
 }
 
 .workflow-list {

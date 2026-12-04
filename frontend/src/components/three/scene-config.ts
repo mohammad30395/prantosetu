@@ -1,18 +1,24 @@
-import { PerspectiveCamera, Vector3 } from "three";
-
-export const sceneAspect = 1000 / 620;
-export const cycleSeconds = 14;
 export const pond = { x: 26, z: -17, radiusX: 11.5, radiusZ: 6.7 };
 export const waterSites = [
-  { x: 11, z: 8, status: "functional" },
+  { x: 8.2, z: 9.4, status: "functional" },
   { x: -3, z: -14, status: "inspection-required" },
   { x: 14, z: -17, status: "functional" },
   { x: 3, z: -25, status: "broken" },
 ] as const;
 
+export const workshopSite = { x: -0.8, z: 2.8, yaw: 0.18 };
+export const shopSite = { x: 17.1, z: 2.1, yaw: -0.34 };
+export const solarHouse = { x: 11.2, z: -9, size: 1.13, yaw: -0.12, style: 0 } as const;
+
 export const villagePath = [
-  [1, 34], [8, 18], [10, 10], [8, -1], [-6, -12], [-8, -23], [-1, -31],
+  [1, 34], [6, 17], [11.4, 9], [8, -1], [-6, -12], [-8, -23], [-1, -31],
   [5, -44], [-2, -59], [-13, -89], [-18, -117],
+] as const;
+
+export const accessPaths = [
+  [[10.5, 5], [6, 6.7], [2.3, 6.8], [-0.25, 4.37]],
+  [[11.4, 8.5], [14.1, 6.9], [16.0, 5.0], [16.58, 3.64]],
+  [[1, -6.4], [5.5, -5.2], [9.2, -5.7], [10.13, -6.69]],
 ] as const;
 
 export const fields = [
@@ -44,24 +50,4 @@ export function groundHeight(x: number, z: number) {
   const shoreline = pondDistance(x, z);
   const basin = Math.min(1, Math.max(0, (1.24 - shoreline) / 0.45));
   return (folds + hills) * (1 - basin) - basin * 1.12;
-}
-
-const cameraBase = new Vector3(21, 27, 48);
-const cameraTarget = new Vector3(1.5, 1.4, -10);
-
-export function configureCamera(camera: PerspectiveCamera, aspect: number, seconds: number) {
-  const cycle = (seconds / cycleSeconds) * Math.PI * 2;
-  const baseFov = 43;
-  const fov = aspect <= sceneAspect
-    ? baseFov
-    : 2 * Math.atan(Math.tan(baseFov * Math.PI / 360) * sceneAspect / aspect) * 180 / Math.PI;
-  if (camera.aspect !== aspect || camera.fov !== fov) {
-    camera.aspect = aspect;
-    camera.fov = fov;
-    camera.updateProjectionMatrix();
-  }
-  camera.position.copy(cameraBase);
-  camera.position.x += Math.sin(cycle) * 0.62;
-  camera.position.y += (1 - Math.cos(cycle)) * 0.18;
-  camera.lookAt(cameraTarget);
 }

@@ -1,7 +1,8 @@
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Card } from "@/components/ui/card";
-import { combinedPlan, demoPlanComparison, demoUnitCosts, demoVillages, newInstallationsPlan } from "@/data/demo-scenario";
+import { combinedPlan, demoBudget, demoInventory, demoPlanComparison, demoUnitCosts, demoVillages, newInstallationsPlan } from "@/data/demo-scenario";
+import { waterSdg } from "@/data/sdg-alignment";
 
 const plans = [newInstallationsPlan, combinedPlan];
 
@@ -11,11 +12,13 @@ export function CaseStudySection() {
       <Container className="landing-section-inner">
         <SectionHeading
           id="case-study-title"
-          eyebrow="Fictional demo scenario"
+          eyebrow="Illustrative water-programme case study"
           title="Same Challenge. Smarter Investment."
-          description="Five villages, 800 households, and a BDT 500,000 budget. The example starts with 33 water points, of which 24 are functional and nine are broken."
+          description={`A fictional case study for secondary SDG Target ${waterSdg.target}, covering ${demoInventory.villages} villages and ${demoInventory.households} households with an illustrative budget of ${demoBudget}.`}
         />
         <p className="type-body text-tone-secondary">
+          The sample starts with {demoInventory.total} water points, {demoInventory.functional} functional and {demoInventory.broken} broken, for {demoInventory.functionalShare} asset functionality.
+          {" "}
           The example assumes {demoUnitCosts.installation} per new water point and {demoUnitCosts.repair} per repair.
         </p>
         <div className="plan-grid">
