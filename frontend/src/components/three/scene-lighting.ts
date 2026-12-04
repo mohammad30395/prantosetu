@@ -9,7 +9,7 @@ export function addLighting(scene: Scene, small: boolean) {
     side: BackSide,
     depthWrite: false,
     uniforms: {
-      skyTop: { value: new Color(0x7eaebf) },
+      skyTop: { value: new Color(0x84b6ca) },
       horizon: { value: new Color(0xc3d6c6) },
       sunlight: { value: new Color(0xffe6a8) },
       direction: { value: new Vector3(-0.58, 0.32, 0.64).normalize() },
@@ -39,8 +39,8 @@ export function addLighting(scene: Scene, small: boolean) {
   sky.frustumCulled = false;
   scene.add(sky);
 
-  const ambient = new HemisphereLight(0xc7dce3, 0x797151, 1.65);
-  const sun = new DirectionalLight(0xffe1ac, 2.75);
+  const ambient = new HemisphereLight(0xcddfe4, 0x797151, 1.72);
+  const sun = new DirectionalLight(0xffdda6, 2.79);
   sun.position.set(-29, 40, 18);
   sun.target.position.set(5, 0, -10);
   sun.castShadow = true;

@@ -6,7 +6,7 @@ export function HeroVisual() {
   return (
     <section className="hero-visual" id="prototype" aria-labelledby="prototype-title" tabIndex={-1}>
       <div className="hero-scene-stage">
-        <h2 className="hero-visual-title type-eyebrow" id="prototype-title">Integrated Community Development Ecosystem</h2>
+        <h2 className="sr-only" id="prototype-title">Integrated Community Development Ecosystem</h2>
         <HeroScene />
       </div>
 

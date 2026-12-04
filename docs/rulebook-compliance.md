@@ -37,6 +37,8 @@ U02 expands the fictional scene with a hand-operated tube well, solar-roof house
 
 U03 adds a predetermined five-stage animation and temporary HTML caption. The moving connections depict illustrative programme support, and the pump, solar light, and sewing machine are decorative. The closing caption identifies Target 1.4 contributions as proposed. The water and borrower records remain fictional. The renderer runs entirely in the browser and performs no allocation, lending, or measurement of community outcomes. This implementation uses the existing presentation-only scope above. [U03 animation and verification](hero-3d-scene.md#u03-community-development-story)
 
+U04 adds three explanatory HTML cards, decorative leaders to fixed scene anchors, and an intended-impact sequence. Their emphasis and pulses read the existing presentation clock. The labels describe proposed services and outcomes. The water-programme records remain a separate fictional disclosure. No overlay reads operational records or performs allocation, lending, or measurement. [U04 scene integration](hero-3d-scene.md#u04-reference-aligned-hero)
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.

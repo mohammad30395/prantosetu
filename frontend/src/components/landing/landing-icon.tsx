@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 const icons = {
+  pin: <><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.3" /></>,
   target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3" /></>,
   layers: <><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></>,
   leaf: <><path d="M20 4c-6 0-14 2-14 10a4 4 0 0 0 4 4c8 0 10-8 10-14Z" /><path d="M4 20 14 10" /></>,

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { HeroImpactCycle, HeroModuleCards } from "@/components/landing/hero-overlays";
 import type { mountRuralWaterScene } from "@/components/three/rural-water-renderer";
 import { storyStages, storySummary } from "@/components/three/story-config";
 
@@ -92,39 +93,44 @@ export function HeroScene() {
   const chapter = state === "live" ? storyStages[stageIndex] : undefined;
 
   return (
-    <>
-      <div className="hero-scene" ref={surfaceRef} data-scene-state={state}>
-        <Image
-          src={useSvg ? "/illustrations/rural-water-ecosystem.svg" : poster}
-          alt={showingSvg
-            ? "Water-programme illustration of a rural Bangladeshi village and shared hand-operated tube wells."
-            : "Fictional rural Bangladeshi village with a hand-operated tube well, a solar-roof house, a tailoring workshop, and a village shop linked by footpaths."}
-          width={1200}
-          height={960}
-          loading="eager"
-          fetchPriority="high"
-          unoptimized
-          onError={() => setUseSvg(true)}
-        />
-      </div>
-
-      <div className="hero-story-caption" data-story-stage={chapter ? stageIndex + 1 : undefined}>
-        <div className="hero-story-copy" aria-hidden={chapter ? true : undefined}>
-          <p className="hero-story-title">Community development story</p>
-          <p>{storySummary}</p>
+    <div className="hero-composition" data-story-stage={chapter ? stageIndex + 1 : undefined}>
+      <div className="hero-art">
+        <div className="hero-scene" ref={surfaceRef} data-scene-state={state}>
+          <Image
+            src={useSvg ? "/illustrations/rural-water-ecosystem.svg" : poster}
+            alt={showingSvg
+              ? "Water-programme illustration of a rural Bangladeshi village and shared hand-operated tube wells."
+              : "Fictional rural Bangladeshi village with a hand-operated tube well, a solar-roof house, a tailoring workshop, and a village shop linked by footpaths."}
+            width={1200}
+            height={960}
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            onError={() => setUseSvg(true)}
+          />
         </div>
-        {chapter && <div className="hero-story-copy">
-          <p className="hero-story-step">
-            <span className="sr-only">Stage </span>{String(stageIndex + 1).padStart(2, "0")}
-            <span aria-hidden="true"> / </span><span className="sr-only"> of </span>05
-          </p>
-          <p className="hero-story-title">{chapter.title}</p>
-          <p>{chapter.description}</p>
-        </div>}
+        <HeroModuleCards />
+        <HeroImpactCycle />
       </div>
 
-      <div className="hero-guide" id="prototype-guide" tabIndex={-1}>
-        <div>
+      <div className="hero-story-panel" id="prototype-guide" tabIndex={-1}>
+        <div className="hero-story-caption">
+          <div className="hero-story-copy" aria-hidden={chapter ? true : undefined}>
+            <p className="hero-story-title">Community development story</p>
+            <p>{storySummary}</p>
+          </div>
+          {chapter && <div className="hero-story-copy">
+            <div className="hero-story-heading">
+              <p className="hero-story-step">
+                <span className="sr-only">Stage </span>{String(stageIndex + 1).padStart(2, "0")}
+                <span aria-hidden="true"> / </span><span className="sr-only"> of </span>05
+              </p>
+              <p className="hero-story-title">{chapter.title}</p>
+            </div>
+            <p>{chapter.description}</p>
+          </div>}
+        </div>
+        <div className="hero-guide">
           <p className="hero-guide-label">{showingSvg ? "Fictional water programme · AI-generated SVG illustration" : "Fictional village · AI-assisted 3D illustration"}</p>
           <p>Illustrative programme workflow and intended community outcomes.</p>
         </div>
@@ -140,6 +146,6 @@ export function HeroScene() {
           {paused ? "Resume animation" : "Pause animation"}
         </button>
       </div>
-    </>
+    </div>
   );
 }

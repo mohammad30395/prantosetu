@@ -3,6 +3,7 @@ import {
   PerspectiveCamera, Scene, Sprite, SRGBColorSpace, Texture, WebGLRenderer,
 } from "three";
 import { createEnvironment } from "./create-environment";
+import { createHeroOverlayRenderer } from "./hero-overlay-renderer";
 import { createStoryCamera } from "./story-camera";
 import { createStoryTimeline } from "./story-timeline";
 
@@ -60,6 +61,7 @@ export function mountRuralWaterScene(
 
   canvas.setAttribute("aria-hidden", "true");
   surface.append(canvas);
+  const overlays = createHeroOverlayRenderer(surface, environment.scene);
   let visible = false;
   let paused = false;
   let lost = false;
@@ -121,6 +123,7 @@ export function mountRuralWaterScene(
         else destroy();
         return;
       }
+      overlays?.draw(story, camera);
 
       if (measuredFrames < 2) {
         canvas.dataset.drawCalls = String(renderer.info.render.calls);
@@ -195,6 +198,7 @@ export function mountRuralWaterScene(
     stop();
     intersection.disconnect();
     resize.disconnect();
+    overlays?.destroy();
     document.removeEventListener("visibilitychange", syncVisibility);
     canvas.removeEventListener("webglcontextlost", onLoss);
     canvas.removeEventListener("webglcontextrestored", onRestore);

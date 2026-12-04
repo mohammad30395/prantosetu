@@ -24,4 +24,6 @@ export const storyStages = [
 export const stageSeconds = 4;
 export const storyDuration = storyStages.length * stageSeconds;
 
+export const moduleAnchors = ["ResourceAllocationAnchor", "SolarAssetAnchor", "MicroenterpriseAnchor"] as const;
+
 export const storySummary = "Identify needs, share resources fairly, maintain assets, and support livelihoods with microcredit. Intended contributions toward SDG Target 1.4.";

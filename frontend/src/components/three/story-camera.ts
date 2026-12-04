@@ -3,8 +3,8 @@ import { storyDuration } from "./story-config";
 import { easeBetween } from "./story-timeline";
 
 const sceneAspect = 1200 / 960;
-const eye = new Vector3(10.5, 11, 29.5);
-const target = new Vector3(8.1, 1.6, -3.8);
+const eye = new Vector3(10.15, 10.8, 28.25);
+const target = new Vector3(8.1, 1.22, -3.45);
 
 const poses = [
   { time: 0, eye: [0, 0, 0], target: [0, 0, 0] },
