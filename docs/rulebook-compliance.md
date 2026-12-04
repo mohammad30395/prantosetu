@@ -33,6 +33,8 @@ The PrantoSetu rebrand adds a presentation-only microcredit preview with preset 
 
 U01 reflects DU_Synapse's registered primary SDG Target 1.4 and preserves Target 6.1 as the secondary water-programme alignment. It updates static content and proposed pilot measures. The existing illustrative water scene, fictional records, and lending preview stay within the documented Round 1 scope. The wider 3D scene and storyboard are planning documents at this stage. [Frontend V2 roadmap](frontend-v2-update-plan.md)
 
+U02 expands the fictional scene with a hand-operated tube well, solar-roof house, tailoring workshop, and village shop. The characters, ambient movement, and water are decorative. Water inventory totals still describe only the fictional water-programme scenario. The new village assets present possible use cases, with no live records, financial actions, energy calculations, or SDG results. The 20-second story and module overlays remain future presentation milestones. [U02 scene, provenance, and verification](hero-3d-scene.md#u02-integrated-community-development-ecosystem)
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.

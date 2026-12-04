@@ -264,7 +264,8 @@
   block-size: 1rem;
 }
 
-.hero-visual {
+.hero-visual,
+.hero-scene-stage {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -273,10 +274,30 @@
   gap: 0.875rem;
 }
 
+.hero-water-details {
+  min-inline-size: 0;
+}
+
+.hero-water-details summary {
+  inline-size: fit-content;
+  padding: 0.46rem 0.7rem;
+  border: 1px solid var(--tone-control-border);
+  border-radius: var(--radius-control);
+  background: var(--tone-canvas);
+  color: var(--tone-primary);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hero-water-details[open] summary {
+  margin-block-end: 0.75rem;
+}
+
 .hero-scene {
   position: relative;
   z-index: -1;
-  aspect-ratio: 1000 / 620;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--tone-surface);
@@ -608,18 +629,25 @@
 
   .hero-visual {
     align-content: stretch;
-    grid-template-rows: max-content 1fr max-content;
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: 0.75rem;
     margin-inline-end: calc(-1 * max(var(--layout-gutter), (100vw - var(--layout-max)) / 2));
     padding: 1.65rem max(1.35rem, var(--layout-gutter) * 0.38) 2.4rem 1rem;
   }
 
+  .hero-scene-stage {
+    min-block-size: 29rem;
+    align-content: stretch;
+    grid-template-rows: max-content 1fr max-content;
+    isolation: auto;
+  }
+
   .hero-scene {
     position: absolute;
-    inset: 0 0 0 -13%;
+    inset: -1.65rem calc(-1 * max(1.35rem, var(--layout-gutter) * 0.38)) -5.55rem -13%;
     aspect-ratio: auto;
     border-radius: 0;
-    mask-image: linear-gradient(90deg, transparent 0 9%, #000 31%);
+    mask-image: linear-gradient(90deg, transparent 0 4%, #000 21%);
   }
 
   .hero-scene::after {
@@ -629,36 +657,11 @@
     content: "";
   }
 
-  .hero-cards {
-    grid-row: 2;
-    grid-template-rows: repeat(2, minmax(min-content, 1fr));
-    gap: 0.95rem 1rem;
-  }
-
   .hero-information-card {
     --space-card: clamp(0.7rem, 1.15vw, 1rem);
-    inline-size: min(100%, 13.5rem);
     border-color: #709b88;
     background: rgb(2 35 36 / 91%);
     backdrop-filter: blur(6px);
-  }
-
-  .hero-card--functionality {
-    place-self: start start;
-    margin-block-start: 2rem;
-  }
-
-  .hero-card--inventory {
-    place-self: start end;
-  }
-
-  .hero-card--passport {
-    place-self: end start;
-    margin-block-end: 1.5rem;
-  }
-
-  .hero-card--plan {
-    place-self: end end;
   }
 
   .hero-guide {
@@ -678,12 +681,6 @@
   }
 }
 
-@media (min-width: 72rem) {
-  .hero-card--functionality {
-    margin-inline-start: clamp(1rem, 4.5vw, 5.5rem);
-  }
-}
-
 .hero-scene canvas {
   position: absolute;
   inset: 0;
@@ -697,25 +694,6 @@
   opacity: 1;
 }
 
-
-.hero-marker-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-block-start: 0.28rem;
-}
-
-.hero-marker-legend .status-badge {
-  padding: 0.12rem 0.32rem;
-  gap: 0.23rem;
-  font-size: 0.69rem;
-  white-space: nowrap;
-}
-
-.hero-marker-legend .badge-dot {
-  inline-size: 0.32rem;
-  block-size: 0.32rem;
-}
 
 .hero-scene-toggle {
   min-inline-size: 7.6rem;

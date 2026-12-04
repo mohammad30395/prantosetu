@@ -1,109 +1,134 @@
 import {
-  BoxGeometry, type BufferGeometry, CylinderGeometry, Group, InstancedMesh,
-  type Material, type Matrix4, Mesh, MeshStandardMaterial, TorusGeometry,
+  CatmullRomCurve3, CylinderGeometry, Group, LatheGeometry, Mesh, MeshStandardMaterial, SphereGeometry, TorusGeometry,
+  TubeGeometry, Vector2, Vector3,
 } from "three";
 import { groundHeight, waterSites } from "./scene-config";
 import { createWaterFlow } from "./create-water-flow";
+import { mountProps, propMeshes } from "./scene-props";
 
-const metalColor = 0x538078;
+const enamel = 0x32675b;
+const castIron = 0x284c43;
+const machined = 0x97a498;
+const pivotAxis = new Vector3(0, 0, 1);
+const vertical = new Vector3(0, 1, 0);
 
 export function createWaterPumps(parent: Group) {
-  const enamel = new MeshStandardMaterial({ color: metalColor, metalness: 0.47, roughness: 0.53 });
-  const trim = new MeshStandardMaterial({ color: 0x315750, metalness: 0.53, roughness: 0.48 });
-  const galvanized = new MeshStandardMaterial({ color: 0xa4aaa0, metalness: 0.46, roughness: 0.37 });
-  const concrete = new MeshStandardMaterial({ color: 0xb4a68b, roughness: 0.89 });
-  const damp = new MeshStandardMaterial({ color: 0x838d7c, roughness: 0.62 });
-  const potMaterial = new MeshStandardMaterial({
-    color: 0xa9b5a8, metalness: 0.45, roughness: 0.37,
-  });
-  const dark = new MeshStandardMaterial({ color: 0x415b50, roughness: 0.55 });
-  const box = new BoxGeometry(1, 1, 1);
-  const cylinder = new CylinderGeometry(0.5, 0.5, 1, 20);
+  const site = waterSites[0];
+  const well = new Group();
+  well.name = "CommunityTubeWell";
+  well.position.set(site.x, groundHeight(site.x, site.z) - 0.045, site.z);
+  well.rotation.y = -0.19;
+  well.scale.setScalar(1.51);
+  parent.add(well);
 
-  function place(group: Group, material: MeshStandardMaterial, x: number, y: number, z: number,
-    sx: number, sy: number, sz: number, shape: BufferGeometry = cylinder, zRotation = 0) {
-    const mesh = new Mesh(shape, material);
-    mesh.position.set(x, y, z);
-    mesh.scale.set(sx, sy, sz);
-    mesh.rotation.z = zRotation;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    group.add(mesh);
-    return mesh;
+  const parts = propMeshes();
+  const { wood, tin, round } = parts;
+  round.add(0.11, 0.045, 0.04, 2.66, 0.17, 2.47, 0xb6a78b);
+  round.add(0.11, 0.133, 0.04, 2.48, 0.04, 2.31, 0x9a987f);
+  wood.add(0.31, 0.137, 1.02, 0.22, 0.023, 0.49, 0x655e4e, -0.13);
+  for (let index = 0; index < 4; index++) {
+    wood.add(0.24 + index * 0.044, 0.153, 1.034, 0.015, 0.012, 0.34, 0x9b9d8d);
   }
-
-  function pot(group: Group, x: number, z: number, size: number) {
-    const vessel = new CylinderGeometry(0.28 * size, 0.18 * size, 0.32 * size, 18);
-    const lip = new TorusGeometry(0.198 * size, 0.027 * size, 7, 18);
-    place(group, potMaterial, x, 0.31 * size + 0.065, z, 1, 1, 1, vessel);
-    place(group, dark, x, 0.48 * size + 0.061, z, 0.36 * size, 0.023, 0.36 * size);
-    const opening = new Mesh(lip, galvanized);
-    opening.position.set(x, 0.48 * size + 0.07, z);
-    opening.rotation.x = -Math.PI / 2;
-    group.add(opening);
+  round.add(0, 0.184, 0, 0.53, 0.072, 0.53, castIron);
+  round.add(0, 0.63, 0, 0.284, 0.87, 0.284, enamel);
+  round.add(0, 0.94, 0, 0.38, 0.114, 0.38, castIron);
+  round.add(0, 1.075, 0, 0.34, 0.19, 0.34, enamel);
+  round.add(0, 1.178, 0, 0.39, 0.049, 0.39, castIron);
+  round.add(0, 1.205, 0, 0.121, 0.037, 0.121, machined);
+  round.add(0, 0.39, 0, 0.297, 0.035, 0.297, 0x45756a);
+  for (const x of [-0.15, 0.15]) {
+    for (const z of [-0.15, 0.15]) round.add(x, 0.234, z, 0.057, 0.042, 0.057, machined);
   }
-
-  let lever: Group | undefined;
-  let waterFlow: ReturnType<typeof createWaterFlow> | undefined;
-  const duplicateParts = new Map<BufferGeometry, Map<Material, Matrix4[]>>();
-  waterSites.forEach(({ x, z }, index) => {
-    const primary = index === 0;
-    const well = new Group();
-    const scale = primary ? 1.94 : 0.72;
-    well.position.set(x, groundHeight(x, z) - 0.01, z);
-    well.rotation.y = primary ? -0.16 : 0.32 * index;
-    well.scale.setScalar(scale);
-
-    place(well, concrete, 0.29, 0.033, 0.09, 3.04, 0.24, 2.88);
-    place(well, damp, 0.3, 0.161, 0.09, 2.48, 0.034, 2.36);
-    place(well, trim, 0, 0.229, 0, 0.76, 0.14, 0.62, box);
-    place(well, enamel, 0, 1.14, 0, 0.34, 1.77, 0.34);
-    place(well, galvanized, 0.004, 0.62, 0.006, 0.36, 0.075, 0.36);
-    place(well, trim, 0, 1.97, 0, 0.39, 0.2, 0.39);
-    place(well, galvanized, 0, 2.067, 0, 0.39, 0.059, 0.39);
-    place(well, enamel, 0.41, 1.58, 0, 0.18, 0.6, 0.17, cylinder, Math.PI / 2);
-    place(well, enamel, 0.69, 1.51, 0, 0.185, 0.19, 0.18);
-    place(well, galvanized, 0.69, 1.403, 0, 0.201, 0.055, 0.198);
-
-    const handle = new Group();
-    handle.position.set(-0.028, 2.12, 0);
-    well.add(handle);
-    place(well, galvanized, -0.028, 2.12, 0, 0.18, 0.19, 0.2, box);
-    place(handle, trim, -0.51, 0.027, 0, 1.09, 0.088, 0.1, box);
-    place(handle, enamel, -1.016, -0.089, 0, 0.29, 0.1, 0.106, box, 0.51);
-    place(handle, galvanized, 0.065, 0, 0, 0.12, 0.14, 0.14);
-
-    if (primary) {
-      parent.add(well);
-      lever = handle;
-      pot(well, 0.68, -0.005, 0.88);
-      pot(well, 1.052, 0.525, 0.66);
-      waterFlow = createWaterFlow(well);
-    } else {
-      well.updateMatrixWorld(true);
-      well.traverse((object) => {
-        if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
-        let grouped = duplicateParts.get(object.geometry);
-        if (!grouped) duplicateParts.set(object.geometry, grouped = new Map());
-        const matrices = grouped.get(object.material) ?? [];
-        matrices.push(object.matrixWorld);
-        grouped.set(object.material, matrices);
-      });
-    }
-  });
-
-  for (const [geometry, grouped] of duplicateParts) {
-    for (const [material, matrices] of grouped) {
-      const parts = new InstancedMesh(geometry, material, matrices.length);
-      matrices.forEach((matrix, index) => parts.setMatrixAt(index, matrix));
-      parts.receiveShadow = true;
-      parts.castShadow = true;
-      parent.add(parts);
-    }
+  for (const z of [-0.072, 0.072]) {
+    tin.add(-0.184, 1.21, z, 0.105, 0.32, 0.045, castIron, 0, 0, 0.62);
+    round.add(-0.276, 1.346, z, 0.124, 0.048, 0.124, castIron, 0, Math.PI / 2);
   }
+  round.add(-0.276, 1.346, 0, 0.071, 0.229, 0.071, machined, 0, Math.PI / 2);
+  round.add(0.151, 0.987, 0, 0.168, 0.135, 0.168, castIron, 0, 0, Math.PI / 2);
+  mountProps(well, parts);
 
-  return (seconds: number, emphasis: number) => {
-    if (lever) lever.rotation.z = (0.028 + 0.06 * emphasis) * Math.sin(seconds * Math.PI * 2 * 0.64);
-    waterFlow?.(seconds, emphasis);
+  const paintedMetal = new MeshStandardMaterial({ color: enamel, metalness: 0.39, roughness: 0.48 });
+  const bareMetal = new MeshStandardMaterial({ color: machined, metalness: 0.43, roughness: 0.43 });
+
+  const outlet = new Group();
+  outlet.name = "PumpWaterOutlet";
+  outlet.position.set(0.575, 0.798, 0);
+  const spoutPath = new CatmullRomCurve3([
+    new Vector3(0.15, 0.985, 0), new Vector3(0.34, 0.985, 0),
+    new Vector3(0.53, 0.957, 0), new Vector3(0.575, 0.878, 0), outlet.position.clone(),
+  ]);
+  const spout = new Mesh(new TubeGeometry(spoutPath, 12, 0.066, 10, false), paintedMetal);
+  spout.castShadow = true;
+  spout.receiveShadow = true;
+  well.add(spout, outlet);
+  const outletRim = new Mesh(new TorusGeometry(0.054, 0.016, 7, 16), bareMetal);
+  outletRim.rotation.x = Math.PI / 2;
+  outlet.add(outletRim);
+
+  const vessel = new Mesh(new LatheGeometry([
+    [0, 0], [0.13, 0], [0.197, 0.055], [0.217, 0.13], [0.195, 0.23], [0.136, 0.286],
+    [0.125, 0.32], [0.143, 0.324], [0.143, 0.342], [0.104, 0.342],
+    [0.109, 0.305], [0.125, 0.273], [0.175, 0.213], [0.187, 0.117], [0.153, 0.047], [0, 0.031],
+  ].map(([x, y]) => new Vector2(x, y)), 24), bareMetal);
+  vessel.position.set(outlet.position.x + 0.016, 0.153, 0);
+  vessel.name = "WaterCollectionVessel";
+  vessel.castShadow = true;
+  vessel.receiveShadow = true;
+  well.add(vessel);
+  const animateWater = createWaterFlow(outlet, outlet.position.y - vessel.position.y - 0.27);
+
+  const pivot = new Group();
+  pivot.name = "PumpHandlePivot";
+  pivot.position.set(-0.276, 1.346, 0);
+  const handle = new Group();
+  handle.name = "PumpOperatingHandle";
+  well.add(pivot);
+  pivot.add(handle);
+  const handlePath = new CatmullRomCurve3([
+    new Vector3(0.278, 0.064, 0), new Vector3(0, 0, 0), new Vector3(-0.36, -0.08, 0),
+    new Vector3(-0.76, -0.245, 0), new Vector3(-1.08, -0.285, 0), new Vector3(-1.29, -0.258, 0),
+  ]);
+  const lever = new Mesh(new TubeGeometry(handlePath, 18, 0.041, 8, false), paintedMetal);
+  lever.castShadow = true;
+  lever.receiveShadow = true;
+  handle.add(lever);
+  const gripEnd = new Mesh(new SphereGeometry(0.044, 10, 7), paintedMetal);
+  gripEnd.position.copy(handlePath.getPoint(1));
+  gripEnd.scale.set(1.55, 1, 1);
+  handle.add(gripEnd);
+  const linkage = new Mesh(new CylinderGeometry(0.031, 0.031, 1, 10), bareMetal);
+  linkage.name = "PumpPistonLinkage";
+  linkage.castShadow = true;
+  well.add(linkage);
+  const pin = new Mesh(new CylinderGeometry(0.053, 0.053, 0.111, 12), bareMetal);
+  const handleJoint = new Vector3(0.278, 0.064, 0);
+  pin.position.copy(handleJoint);
+  pin.rotation.x = Math.PI / 2;
+  handle.add(pin);
+
+  const remote = propMeshes();
+  for (const { x, z } of waterSites.slice(1)) {
+    const height = groundHeight(x, z);
+    remote.round.add(x, height + 0.035, z, 1.36, 0.13, 1.36, 0xa59d84);
+    remote.round.add(x, height + 0.61, z, 0.18, 1.11, 0.18, enamel);
+    remote.round.add(x, height + 1.15, z, 0.23, 0.16, 0.23, castIron);
+    remote.tin.add(x - 0.35, height + 1.235, z, 0.75, 0.052, 0.058, enamel, 0, 0, 0.12);
+    remote.tin.add(x + 0.182, height + 0.89, z, 0.32, 0.069, 0.078, enamel);
+  }
+  mountProps(parent, remote);
+
+  const upper = new Vector3();
+  const lower = new Vector3();
+  const direction = new Vector3();
+  return (seconds: number) => {
+    const angle = 0.051 * Math.sin(seconds * Math.PI * 2 * 0.42);
+    handle.rotation.z = angle;
+    upper.copy(handleJoint).applyAxisAngle(pivotAxis, angle).add(pivot.position);
+    lower.set(0, 1.141 + upper.y - 1.41, 0);
+    direction.copy(upper).sub(lower);
+    linkage.position.copy(lower).lerp(upper, 0.5);
+    linkage.scale.y = direction.length();
+    linkage.quaternion.setFromUnitVectors(vertical, direction.normalize());
+    animateWater(seconds);
   };
 }

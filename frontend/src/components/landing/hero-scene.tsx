@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { StatusBadge } from "@/components/ui/status-badge";
 import type { mountRuralWaterScene } from "@/components/three/rural-water-renderer";
 
-const poster = "/illustrations/rural-water-poster.webp";
+const poster = "/illustrations/community-ecosystem-poster.webp";
 type SceneState = "poster" | "live" | "fallback";
 type RendererHandle = ReturnType<typeof mountRuralWaterScene>;
 
@@ -84,14 +83,18 @@ export function HeroScene() {
     };
   }, []);
 
+  const showingSvg = useSvg && state !== "live";
+
   return (
     <>
       <div className="hero-scene" ref={surfaceRef} data-scene-state={state}>
         <Image
           src={useSvg ? "/illustrations/rural-water-ecosystem.svg" : poster}
-          alt="Illustration of a rural Bangladeshi village with tin-roof homes, fields, and shared hand-operated tube wells."
-          width={1000}
-          height={620}
+          alt={showingSvg
+            ? "Water-programme illustration of a rural Bangladeshi village and shared hand-operated tube wells."
+            : "Fictional rural Bangladeshi village with a hand-operated tube well, a solar-roof house, a tailoring workshop, and a village shop linked by footpaths."}
+          width={1200}
+          height={960}
           loading="eager"
           fetchPriority="high"
           unoptimized
@@ -101,13 +104,7 @@ export function HeroScene() {
 
       <div className="hero-guide" id="prototype-guide" tabIndex={-1}>
         <div>
-          <p className="hero-guide-label">Fictional demo data <span aria-hidden="true">·</span> {useSvg ? "AI-generated SVG illustration" : "AI-assisted 3D illustration"}</p>
-          <p>Compare the inventory, an example asset passport, and a preset intervention plan.</p>
-          <ul className="hero-marker-legend" aria-label="Illustrative water-point markers">
-            <li><StatusBadge status="functional" /></li>
-            <li><StatusBadge status="inspection-required" /></li>
-            <li><StatusBadge status="broken" /></li>
-          </ul>
+          <p className="hero-guide-label">{showingSvg ? "Fictional water programme · AI-generated SVG illustration" : "Fictional village · AI-assisted 3D illustration"}</p>
         </div>
         <button
           className="hero-scene-toggle"

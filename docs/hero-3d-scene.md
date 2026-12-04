@@ -1,4 +1,31 @@
-# Connected Rural Water Ecosystem
+# PrantoSetu 3D scene
+
+## U02 Integrated Community Development Ecosystem
+
+The hero shows one fictional rural Bangladeshi village. A foreground hand pump, a midground solar-roof home, a tailoring workbench on the left, and an open village shop on the right connect through earthen paths. The surrounding houses, crops, palms, and pond reuse the F04 environment. A lower three-quarter camera, warmer directional key, cool fill, and distance haze separate the sites. Three simplified fictional figures depict a water collector, tailor, and shopkeeper.
+
+The pump has a flanged and bolted vertical metal cylinder, upper head, bracket and fixed axle, curved operating lever, and linked piston rod. The side spout bends downward over a hollow vessel beside a drainage channel in the concrete pad. Both the stream and falling drops originate at the open spout rim. The photovoltaic modules follow the tin roof pitch on mounting feet and rails and have individually shaded cell grids, metal frames, and a separate porch light. The workshop has a table, fabric, and modeled machine base, curved arm, needle housing, axle, and handwheel. The open-front shop has shelves, unbranded goods, and a wooden counter.
+
+- `create-environment.ts` assembles the reused terrain, houses, vegetation, and lighting with the new solar, tailoring, shop, and figure modules. `scene-props.ts` batches repeated timber, tin, containers, and figure parts by geometry and material.
+- `PumpHandlePivot`, `PumpOperatingHandle`, `PumpPistonLinkage`, `PumpWaterOutlet`, `RooftopSolarArray`, `SolarHousePorchLight`, `TailoringWorkshop`, `SewingMachineHandwheel`, and `VillageMicroenterprise` are named nodes. `CommunitySupportAnchors` groups the five visual anchor points for U03.
+- The existing renderer owns one frame loop, DPR limits, cached shadows, resize and visibility handling, teardown, and context recovery. U02 keeps the slow camera drift, subtle connected pump motion, and decorative falling water. The new sequence and module overlays still belong to U03 and U04.
+- `community-ecosystem-poster.webp` is a 1200 × 960 browser render of the new scene at its initial camera and time. It shares the hero's scene slot and remains underneath the WebGL canvas. The original SVG emergency graphic is explicitly labeled as a fictional water-programme illustration when the new poster fails.
+
+Codex assisted with the original procedural geometry and integration. The supplied design images guided the composition and corrected tube-well structure. The WebP and verification captures are browser renders from project geometry. The scene uses no external models or textures. The four data cards are available through the fictional water-programme disclosure and do not describe the solar, tailoring, or retail assets. [Round 1 scope](rulebook-compliance.md)
+
+### U02 browser measurements
+
+One cold Chrome context per width loaded the production static export over loopback on an Apple M3 with ANGLE Metal. The update rates sample 30 default-framebuffer submissions after startup. The 390 px viewport emulates touch and a device pixel ratio of 3 with the renderer's mobile cap. These samples describe the test machine. The older F04 measurements below used a separate run.
+
+| CSS viewport | Scene updates/s | First WebGL frame | Draw calls | Triangles | Subresource bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1440 × 900 | 60.2 | 443 ms | 54 | 217,359 | 1,298,350 |
+| 1920 × 1080 | 60.0 | 408 ms | 54 | 217,359 | 1,298,350 |
+| 390 × 844 | 35.5 | 313 ms | 54 | 213,799 | 1,298,350 |
+
+Sampling confirmed the new poster appeared before the first live frame. The test covered keyboard pause and resume, off-screen and hidden-document pausing, context loss and restoration, reduced motion, and the WebGL-disabled poster. Physical mobile throughput and hosted performance were outside the scope of U02.
+
+## F04 Connected Rural Water Ecosystem
 
 ## Visual design
 

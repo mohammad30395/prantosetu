@@ -1,8 +1,9 @@
-import { groundHeight } from "./scene-config";
+import { groundHeight, solarHouse } from "./scene-config";
 import type { MeshInstances, VillageBatches } from "./scene-meshes";
 
 export const houseSites = [
   { x: -7, z: -7, size: 0.96, yaw: -0.3, style: 0 },
+  solarHouse,
   { x: -17, z: -13, size: 0.88, yaw: 0.22, style: 1 },
   { x: 3, z: -18, size: 0.84, yaw: -0.17, style: 2 },
   { x: 18, z: -9, size: 0.92, yaw: 0.32, style: 1 },
@@ -18,6 +19,9 @@ export const houseSites = [
   { x: -18, z: -57, size: 0.8, yaw: 0.25, style: 2 },
   { x: -7, z: -62, size: 0.77, yaw: -0.13, style: 1 },
 ] as const;
+
+export const roofPitch = 0.43;
+export const roofFront = { y: 2.99, z: 1.007 };
 
 const palettes = [
   { wall: 0xb28b62, roof: 0x7c9293, rib: 0xa2ada7 },
@@ -57,12 +61,11 @@ export function createHouses({ building, roofing, trim }: VillageBatches) {
     place(trim, 2.48, 1.61, 0.08, 0.08, 0.74, 0.89, 0x594c34);
     place(trim, 2.53, 1.61, 0.08, 0.06, 0.56, 0.71, 0x3b4435);
 
-    const roofSlope = 0.43;
     place(building, 0, 2.74, 0, 4.96, 0.32, 1.65, palette.wall);
     for (const side of [-1, 1]) {
-      place(roofing, 0, 2.99, side * 1.007, 5.66, 0.115, 2.25, palette.roof, side * roofSlope);
+      place(roofing, 0, roofFront.y, side * roofFront.z, 5.66, 0.115, 2.25, palette.roof, side * roofPitch);
       for (let i = -11; i <= 11; i++) {
-        place(roofing, i * 0.241, 3.063, side * 1.007, 0.043, 0.048, 2.23, palette.rib, side * roofSlope);
+        place(roofing, i * 0.241, 3.063, side * roofFront.z, 0.043, 0.048, 2.23, palette.rib, side * roofPitch);
       }
       place(trim, 0, 2.56, side * 2.05, 5.65, 0.092, 0.075, 0x4b5f5a);
     }
