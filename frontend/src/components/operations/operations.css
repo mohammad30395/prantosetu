@@ -339,12 +339,12 @@ html:not([data-workspace-sidebar]) .operations-sidebar-toggle {
 
 @media (min-width: 60rem) {
   .operations-shell {
-    grid-template-columns: var(--workspace-sidebar-width, 13rem) minmax(0, 1fr);
+    grid-template-columns: 13rem minmax(0, 1fr);
     transition: grid-template-columns 220ms ease;
   }
 
   [data-workspace-sidebar="collapsed"] .operations-shell {
-    --workspace-sidebar-width: 4.5rem;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
   }
 
   [data-workspace-sidebar="collapsed"] .operations-nav {
