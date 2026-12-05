@@ -11,11 +11,13 @@
 
 PrantoSetu is an integrated NGO operations platform designed for programme managers, field officers, and microcredit teams serving underserved communities in Bangladesh. It brings equitable resource allocation, community asset management, and responsible microcredit into one workflow, with proposed AI-assisted decision support for staff review.
 
+Developed by Team DU_Synapse for Aethermind 2026.
+
 **[Open the Live Prototype](https://prantosetu.vercel.app/)**
 
 ## Project Status
 
-The current release is a static frontend prototype with integrated workflows, fictional programme records, and an interactive Three.js village. Operational records, secure staff access, and AI-assisted decision support are proposed for the authorized development phase. The demo runs with local data and presentation-only browser interactions.
+The current release is a static frontend prototype with an Operations Story Dashboard, a five-slide homepage showcase, fictional programme records, and an interactive Three.js village. Operational records, secure staff access, and AI-assisted decision support are proposed for the authorized development phase. The demo runs with local data and presentation-only browser interactions.
 
 ![Next.js](https://img.shields.io/badge/Next.js-App_Router-153c3c)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6)
@@ -27,7 +29,11 @@ The current release is a static frontend prototype with integrated workflows, fi
 
 ## The Problem
 
-NGO teams may track community needs, budgets, asset inspections, and loan records in disconnected places. Staff can struggle to see which communities are underserved, which assets need maintenance, and whether repair would avoid an unnecessary replacement. Fragmented borrower and loan records can make repayment follow-up difficult. These are problem hypotheses for field validation.
+NGO teams may track community needs, budgets, asset inspections, and loan records in disconnected places. Staff can struggle to see which communities are underserved, which assets need maintenance, and whether repair would avoid an unnecessary replacement. Fragmented borrower and loan records can make repayment follow-up difficult. PrantoSetu's hypothesis that an integrated workflow would improve these decisions still requires field validation with the intended NGO users.
+
+- **Access to safe water.** In the 2025 Bangladesh MICS, 39.4% of household members with water-quality information used an improved source on premises, available when needed, with no detectable E. coli and arsenic at or below Bangladesh's 50 ppb threshold. [BBS and UNICEF Bangladesh, Table WS.1.8, p. 297](https://www.unicef.org/bangladesh/media/13106/file/Bangladesh%202025%20MICS%20Survey%20Findings%20Report.pdf.pdf#page=297)
+- **Asset maintenance.** An April 2026 UNICEF procurement notice sought an operating and maintenance model for small piped water systems serving climate-vulnerable households in Bhola. The notice describes planned work and the need for water-quality monitoring. [UNICEF procurement notice](https://www.ungm.org/Public/Notice/296654)
+- **Digital reporting.** PKSF reports that its own digital transformation reduced manual reporting workdays by 85%. This is an organization-specific result. A PrantoSetu pilot would need to measure any change in staff workload independently. [PKSF 2025 annual report, p. 31](https://pksf.org.bd/wp-content/uploads/2026/01/PKSF-Annual-Report__2025.pdf#page=34) · [PKSF digital transformation](https://pksf.org.bd/digital-transformation/)
 
 ## Our Solution and Core Modules
 
@@ -42,6 +48,13 @@ PrantoSetu proposes a shared view from needs assessment through delivery and fie
 ## Current Implementation
 
 The responsive static export includes 12 routes. Figures and programme outcomes throughout the demo are fictional or illustrative.
+
+- **Operations Story Dashboard.** Review the illustrative water inventory and budget, an intervention timeline, the WP-003 field-visit preview, fictional loan statuses, and preset impact comparisons.
+- **Homepage showcase.** Explore five examples using the arrow buttons, slide selectors, keyboard, or touch. Each slide links to the corresponding prototype or proposal section. [Explore PrantoSetu in Action](https://prantosetu.vercel.app/#showcase)
+- **Light and Dark Mode.** The homepage and workspace follow the system theme until a visitor makes a choice. The browser remembers that choice and synchronizes it across tabs.
+- **Brand identity.** The community symbol appears across the site and repository. The browser tab uses the approved SVG at a refreshed URL, with a PNG available for older browsers.
+
+![Operations Story Dashboard in Dark Mode with the village illustration, programme metrics, and intervention panels](docs/media/operations-dashboard.webp)
 
 | Area | Routes |
 | --- | --- |
@@ -110,7 +123,7 @@ Under these assumptions, the combined plan spends **24% less** and adds or resto
 | Secondary | 10.2 | Social and economic inclusion |
 | Secondary | 12.5 | Repair, reuse, and waste prevention |
 
-A pilot would verify household access to basic services for **Indicator 1.4.1** and track service gaps and access to suitable credit. The water programme would separately assess use of safely managed drinking-water services for **Indicator 6.1.1**. Both are evidence requirements for proposed contributions. [SDG and pilot evidence](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
+A pilot would verify household access to basic services for **Indicator 1.4.1** and track service gaps and access to suitable credit. The water programme would separately assess use of safely managed drinking-water services for **Indicator 6.1.1**. Both are evidence requirements for proposed contributions. [SDG and pilot evidence](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures) · [UN indicator metadata](https://unstats.un.org/sdgs/metadata/)
 
 ## Business Model
 
@@ -165,7 +178,7 @@ The build writes the static site to `frontend/out/`, including `index.html`. Ser
 
 ## Development Roadmap
 
-- **Current release.** Responsive static interfaces, a five-stage 3D narrative, fictional demonstrations, and MIT-licensed source and documentation.
+- **Current release.** Responsive static interfaces, an operations dashboard and homepage showcase, a five-stage 3D narrative, fictional demonstrations, and MIT-licensed source and documentation.
 - **Proposed functional phase.** Services for secure staff access and persistent programme records, resource planning, explainable AI-assisted decision support, QR-linked asset workflows, and responsible microcredit administration. [Proposed architecture](docs/proposed-architecture.md)
 
 ## AI Assistance and Third-Party Tools
@@ -175,7 +188,7 @@ The build writes the static site to `frontend/out/`, including `index.html`. Ser
 | **ChatGPT** | Assisted with product planning and documentation drafts. |
 | **OpenAI Codex** | Assisted with frontend implementation, code review, debugging, documentation, SVG illustrations, and the original procedural Three.js geometry. |
 | **PrantoSetu logo** | The team approved the AI-generated Logo Concept 3. Codex reconstructed and refined it as SVG and integrated the artwork across the frontend and this README. The generator for the supplied concept is undocumented. |
-| **Visual assets** | A supplied AI-generated homepage concept guided the design. Its generator is undocumented. The live scene and its browser-rendered poster are labeled AI-assisted. The AI-generated SVG fallback, community schematic, asset illustration, and QR mock symbol carry nearby labels. |
+| **Visual assets** | A supplied AI-generated homepage concept guided the design. Its generator is undocumented. The live scene and its browser-rendered poster are labeled AI-assisted. The dashboard reuses that poster and the homepage showcase uses screenshots of the static demo. The AI-generated SVG fallback, community schematic, asset illustration, and QR mock symbol carry nearby labels. |
 | **Demo data** | The water and borrower records are local fictional examples. The prototype runs no AI inference and calls no external AI service. |
 | **Libraries and tooling** | Next.js, React, TypeScript, Tailwind CSS, Three.js, PostCSS, npm, ESLint, GitHub Actions, and Vercel support development and release. Playwright and Chromium support browser checks. Python served local builds, FontTools converted wordmark glyphs to paths, and Shields.io provides README badges. |
 | **Fonts** | Inter and Plus Jakarta Sans are self-hosted Fontsource distributions. Their [SIL Open Font License notices](frontend/public/fonts/) are bundled separately. |
@@ -192,4 +205,4 @@ Project by **DU_Synapse**. Code contributions are credited in the repository his
 
 ## License
 
-[MIT License](LICENSE). Copyright (c) 2026 The PrantoSetu Team.
+[MIT License](LICENSE). Copyright (c) 2026 DU_Synapse.

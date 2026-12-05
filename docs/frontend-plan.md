@@ -4,8 +4,8 @@
 
 | Route | Purpose | Status |
 | --- | --- | --- |
-| `/` | Three-module introduction, SDG hierarchy, integrated 3D village, and proposed workflow and capabilities | U05 integrated homepage |
-| `/dashboard` | NGO workspace preview with a fictional water inventory, planning budget, and microcredit entry | Static dashboard |
+| `/` | Three-module introduction, SDG hierarchy, integrated 3D village, and five-slide prototype showcase | Static homepage with U15 showcase |
+| `/dashboard` | Operations Story Dashboard with illustrative programme metrics, intervention timeline, borrower overview, and impact tracking | U13 static dashboard |
 | `/communities` | Fictional inventory and selectable village assessments | F07 static coverage screen |
 | `/assets` | Fictional inventory totals and sample asset records | F07 static registry |
 | `/assets/demo-003` | WP-003 digital asset passport and illustrative inspection history | F07 static passport |
@@ -19,7 +19,7 @@ The implemented screens use static, fictional content and presentation-only navi
 
 ## Visual direction
 
-The approved V2 reference guides the dark navigation, split hero, mint headline, SDG indicators, and ivory module introduction. The integrated Three.js village illustrates water, solar, tailoring, and retail use cases. The PrantoSetu wordmark retains the F02 droplet symbol and colors. [Design system](design-system.md) · [3D scene guide](hero-3d-scene.md) · [Frontend V2 roadmap](frontend-v2-update-plan.md)
+The approved V2 reference guides the dark navigation, split hero, mint headline, SDG indicators, and ivory module introduction. The integrated Three.js village illustrates water, solar, tailoring, and retail use cases. The current PrantoSetu identity uses the team-approved U09 Concept 3 community symbol and outlined wordmark. [Design system](design-system.md) · [3D scene guide](hero-3d-scene.md) · [Frontend V2 roadmap](frontend-v2-update-plan.md)
 
 ## Landing navigation
 
@@ -38,7 +38,7 @@ The mobile menu uses a native disclosure, with a client enhancement for Escape a
 
 `page.tsx` assembles the landing sections. `HeroVisual` contains the 3D village and fictional water-programme disclosure. `HeroScene` renders a static poster and initializes the browser-only renderer when motion preferences allow. HTML cards explain the modules, and a button controls the animation. The integrated workflow links to `#case-study` for the separate five-village example under secondary SDG Target 6.1.
 
-The dashboard navigation links to its overview, water points, villages, and planning sections. It appears beside the content on desktop and above it on smaller screens. Both charts have visible text values, and the planning panel links to the Planner and the homepage case study.
+The workspace has a desktop sidebar, a tablet grid, and a native navigation disclosure on mobile. The Operations Story Dashboard reuses the approved village poster, fictional water and loan fixtures, and existing prototype routes. Its charts include visible text values, and the planning panel links to the homepage case study. The homepage and workspace share one browser-local theme preference.
 
 The operations shell links the dashboard, community coverage, registry, Planner, Maintenance, and Impact Report. WP-003 opens from the registry, dashboard inspection example, and maintenance queue. The village map switches among preset details using native buttons. The registry uses a table on wider layouts and labeled rows on smaller screens.
 
