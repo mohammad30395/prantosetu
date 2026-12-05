@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/branding/brand-logo";
 import { LandingIcon } from "@/components/landing/landing-icon";
 import { PrototypeBadge } from "@/components/ui/prototype-badge";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import "./operations.css";
 
 const routes = [
@@ -32,7 +33,10 @@ export function OperationsShell({ current, isSubpage, title, description, sectio
         <Link href="/" prefetch={false} aria-label="PrantoSetu home">
           <BrandLogo variant="dark" size="md" decorative />
         </Link>
-        <Link className="operations-return" href="/" prefetch={false}>Project homepage</Link>
+        <div className="operations-header-actions">
+          <Link className="operations-return" href="/" prefetch={false}>Project homepage</Link>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="operations-shell">

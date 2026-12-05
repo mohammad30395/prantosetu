@@ -71,7 +71,7 @@
   color: var(--tone-accent);
 }
 
-.mobile-menu {
+.landing-header-inner > .theme-toggle {
   margin-inline-start: auto;
 }
 
@@ -781,6 +781,10 @@
 
   .mobile-menu {
     display: none;
+  }
+
+  .landing-header-inner > .theme-toggle {
+    margin-inline-start: 0;
   }
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { initializeTheme } from "@/components/ui/theme-preference";
 import { primarySdg, secondarySdgTargets } from "@/data/sdg-alignment";
 import "@/app/globals.css";
 
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
       <body className="flex min-h-svh flex-col bg-tone-canvas font-body text-tone-primary">
         {children}
       </body>

@@ -1,5 +1,6 @@
 :root,
 [data-surface="light"] {
+  color-scheme: light;
   --tone-canvas: var(--color-background);
   --tone-surface: #edf2ec;
   --tone-elevated: var(--color-text-light);
@@ -32,7 +33,9 @@
   --space-card: clamp(1.25rem, 3vw, 2rem);
 }
 
+:root[data-theme="dark"],
 [data-surface="dark"] {
+  color-scheme: dark;
   --tone-canvas: var(--color-hero);
   --tone-surface: var(--color-teal);
   --tone-elevated: #104441;
@@ -180,6 +183,17 @@
   background-color: var(--tone-disabled-bg);
   color: var(--tone-disabled);
   cursor: not-allowed;
+}
+
+.theme-toggle {
+  flex: none;
+  inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+}
+
+.theme-toggle:disabled {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
