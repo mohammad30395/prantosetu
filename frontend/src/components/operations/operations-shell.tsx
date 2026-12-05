@@ -21,13 +21,33 @@ type OperationsShellProps = {
   isSubpage?: boolean;
   title: string;
   description: string;
+  intro?: ReactNode;
   sectionNavigation?: ReactNode;
   children: ReactNode;
 };
 
-export function OperationsShell({ current, isSubpage, title, description, sectionNavigation, children }: OperationsShellProps) {
+export function OperationsShell({ current, isSubpage, title, description, intro, sectionNavigation, children }: OperationsShellProps) {
+  const pageNavigation = (
+    <nav aria-label="Operations pages">
+      <ul className="operations-page-links" role="list">
+        {routes.map(({ href, label, icon }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              prefetch={false}
+              aria-current={current === href && !isSubpage ? "page" : undefined}
+              data-parent-page={current === href && isSubpage ? "" : undefined}
+            >
+              <LandingIcon name={icon} /> {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
-    <div className="operations">
+    <div className={current === "/dashboard" ? "operations operations-dashboard" : "operations"}>
       <a className="operations-skip" href="#operations-main">Skip to {current === "/dashboard" ? "dashboard" : "content"}</a>
       <header className="operations-header bg-tone-canvas text-tone-primary" data-surface="dark">
         <Link href="/" prefetch={false} aria-label="PrantoSetu home">
@@ -42,32 +62,21 @@ export function OperationsShell({ current, isSubpage, title, description, sectio
       <div className="operations-shell">
         <aside className="operations-nav">
           <div className="operations-nav-inner">
-            <nav aria-label="Operations pages">
-              <ul className="operations-page-links" role="list">
-                {routes.map(({ href, label, icon }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      prefetch={false}
-                      aria-current={current === href && !isSubpage ? "page" : undefined}
-                      data-parent-page={current === href && isSubpage ? "" : undefined}
-                    >
-                      <LandingIcon name={icon} /> {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="operations-nav-wide">{pageNavigation}</div>
+            <details className="operations-nav-compact">
+              <summary><LandingIcon name="menu" /> Workspace navigation</summary>
+              {pageNavigation}
+            </details>
             {sectionNavigation}
           </div>
         </aside>
 
         <main id="operations-main" className="operations-main" tabIndex={-1}>
-          <div className="operations-intro">
+          {intro ?? <div className="operations-intro">
             <PrototypeBadge />
             <h1 className="type-h1">{title}</h1>
             <p className="type-body text-tone-secondary">{description}</p>
-          </div>
+          </div>}
           {children}
         </main>
       </div>
