@@ -33,9 +33,16 @@ function subscribe(onChange: () => void) {
     applyPreference(stored === "light" || stored === "dark" ? stored : null);
   }
 
-  followSystemPreference();
   media.addEventListener("change", followSystemPreference);
   window.addEventListener("storage", syncStoredPreference);
+  // A tab can miss a storage event between the pre-paint script and hydration.
+  try {
+    const saved = window.localStorage.getItem(themeStorageKey);
+    applyPreference(saved === "light" || saved === "dark" ? saved : null);
+  } catch {
+    followSystemPreference();
+  }
+
   return () => {
     observer.disconnect();
     media.removeEventListener("change", followSystemPreference);
