@@ -1,59 +1,159 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/public/branding/logo-dark.svg">
+  <img src="frontend/public/branding/logo-light.svg" alt="PrantoSetu" width="224" height="64">
+</picture>
+
 # PrantoSetu
 
-**An NGO Platform for Equitable Resource Allocation, Community Asset Management, and Microcredit**
+**Intelligent NGO Resource Management for Sustainable Community Development**
 
 *Every resource. Every community. Lasting impact.*
 
-PrantoSetu is team DU_Synapse's entry in **Industry and Enterprise Automation** at the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The primary alignment is **SDG 1, Target 1.4 (No Poverty)**. The proposed secondary targets are **6.1, 7.1, 8.3, 8.10, 10.2, and 12.5**, as classified on slide 6 of `PrantoSetu_Round_1_Pitch_Deck_Final.pdf`. The fictional water programme illustrates Target 6.1. [SDG alignment and proposed pilot measures](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
+PrantoSetu is an integrated NGO operations platform designed for programme managers, field officers, and microcredit teams serving underserved communities in Bangladesh. It brings equitable resource allocation, community asset management, and responsible microcredit into one workflow, with proposed AI-assisted decision support for staff review.
 
-The three proposed modules work together. Equitable Resource Allocation would help staff assess gaps and compare interventions. Community Asset Management would use digital passports, inspections, and maintenance histories for assets such as water points, solar systems, and sewing machines. Responsible Microcredit Programme Support would help staff track borrowers, loans, disbursements, installments, and repayments.
+**[Open the Live Prototype](https://prantosetu.vercel.app/)**
 
-The [project brief](docs/PrantoSetu_Project_Brief.pdf) explains the workflows, demo figures, proposed implementation, and business model.
+## Project Status
 
-[Live Round 1 prototype](https://prantosetu.vercel.app/) · [GitHub repository](https://github.com/mohammad30395/prantosetu)
+The current release is a static frontend prototype with integrated workflows, fictional programme records, and an interactive Three.js village. Operational records, secure staff access, and AI-assisted decision support are proposed for the authorized development phase. The demo runs with local data and presentation-only browser interactions.
 
-## Round 1 status
+![Next.js](https://img.shields.io/badge/Next.js-App_Router-153c3c)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6)
+![Three.js](https://img.shields.io/badge/Three.js-r187-153c3c)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-087e8b)
+![License: MIT](https://img.shields.io/badge/License-MIT-09654f)
+![Status: Static Prototype](https://img.shields.io/badge/Status-Static_Prototype-09654f)
+![Primary SDG Target 1.4](https://img.shields.io/badge/Primary_SDG-Target_1.4-c5192d)
 
-The Round 1 homepage presents a six-stage integrated NGO workflow and twelve proposed capabilities. It separates the fictional five-village water case study under secondary SDG Target 6.1 from the project's primary alignment with Target 1.4. The 20-second Three.js story depicts how NGOs could identify needs, coordinate resources, maintain assets, and support livelihoods through responsible microcredit. HTML module cards, a matching static poster, a full-story text summary, and keyboard-accessible playback controls accompany the scene. [Frontend plan](docs/frontend-plan.md) · [3D scene guide](docs/hero-3d-scene.md) · [Frontend V2 roadmap](docs/frontend-v2-update-plan.md)
+## The Problem
 
-The dashboard links to Community Coverage (`/communities/`), the Asset Registry (`/assets/`), and the WP-003 Digital Asset Passport (`/assets/demo-003/`). The community map shows five fictional villages and switches between preset summaries. The registry distinguishes the full fictional inventory from five sample records. The passport presents a fictional timeline, a QR placeholder, and a proposed field inspection.
+NGO teams may track community needs, budgets, asset inspections, and loan records in disconnected places. Staff can struggle to see which communities are underserved, which assets need maintenance, and whether repair would avoid an unnecessary replacement. Fragmented borrower and loan records can make repayment follow-up difficult. These are problem hypotheses for field validation.
 
-The Resource Allocation Planner (`/planner/`) compares the preset new-only and combined plans from the same fictional scenario. It shows assumed unit costs, budget and water-point totals, and field checks for the illustrative plans. The demo review uses temporary UI controls and retains a pending field-verification status.
+## Our Solution and Core Modules
 
-Maintenance & Interventions (`/maintenance/`) shows an illustrative inspection queue linked to the WP-003 passport. The Impact & Donor Report (`/impact/`) presents projected water-point totals, the combined plan budget, and the field evidence needed for the water programme's secondary SDG Target 6.1.
+PrantoSetu proposes a shared view from needs assessment through delivery and field verification. The prototype shows each module using preset examples.
 
-Microcredit (`/microcredit/`) extends the NGO workspace with a searchable fictional borrower directory. Each borrower has a unique ID and a profile with sample loan applications, balances, installment status, and transaction history. Disbursements and repayments have separate references. The preview uses preset loan records and a principal-only example. The [proposed architecture](docs/proposed-architecture.md#microcredit-build-phase-proposal) describes how a future staff workflow would issue loans and store transactions.
+| Module | Available in the prototype | Proposed capabilities |
+| --- | --- | --- |
+| **Equitable Resource Allocation** | Five-village needs overview, budget comparison, and a temporary staff review checklist | Map needs, compare equitable interventions within budget, and explain the evidence and trade-offs |
+| **Community Asset Management** | Asset registry, WP-003 Digital Asset Passport, fictional QR placeholder, and maintenance queue | Record asset condition and inspections, track the lifecycle, compare repair with replacement, and identify assets through QR links |
+| **Responsible Microcredit Programme Support** | Searchable fictional borrower directory, three profiles, and preset loan, installment, disbursement, and repayment histories | Maintain borrower and loan records, track disbursements and installments, and report on repayments |
 
-## Stack and repository
+## Current Implementation
 
-The frontend uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, ESLint, and npm. It uses self-hosted Inter and Plus Jakarta Sans fonts. GitHub Actions is configured to verify the frontend with the existing lockfile.
+The responsive static export includes 12 routes. Figures and programme outcomes throughout the demo are fictional or illustrative.
 
-| Path | Purpose |
+| Area | Routes |
 | --- | --- |
-| `frontend/` | Next.js project and npm lockfile |
-| `frontend/src/app/` | Root layout, homepage, dashboard, community coverage, and asset pages |
-| `frontend/src/components/` | Branding, layout, and reusable UI components |
-| `frontend/src/components/landing/` | Homepage navigation, hero, solution, workflow, case study, impact, pricing, and footer |
-| `frontend/src/components/operations/` | Shared operations shell, inventory breakdown, and interactive schematic |
-| `frontend/src/data/` | Preset fictional scenario and sample assets |
-| `frontend/src/components/three/` | Original scene geometry, lighting, animation and renderer lifecycle |
-| `frontend/public/branding/` | Proposed SVG logo variants and favicon |
-| `frontend/public/illustrations/` | Rendered scene poster and original F03 SVG fallback |
-| `frontend/public/fonts/` | Local font assets and their license notices |
-| `docs/` | Project, frontend, design, compliance, and architecture documentation |
-| `.github/workflows/frontend-ci.yml` | Frontend lint, type checking, and static build |
+| Landing page | [Home](https://prantosetu.vercel.app/) |
+| NGO workspace | [Dashboard](https://prantosetu.vercel.app/dashboard/), [Communities](https://prantosetu.vercel.app/communities/), [Asset Registry](https://prantosetu.vercel.app/assets/), [WP-003 passport](https://prantosetu.vercel.app/assets/demo-003/) |
+| Planning and reporting | [Planner](https://prantosetu.vercel.app/planner/), [Maintenance](https://prantosetu.vercel.app/maintenance/), [Impact Report](https://prantosetu.vercel.app/impact/) |
+| Microcredit | [Borrower directory](https://prantosetu.vercel.app/microcredit/), [MC-001](https://prantosetu.vercel.app/microcredit/MC-001/), [MC-002](https://prantosetu.vercel.app/microcredit/MC-002/), [MC-003](https://prantosetu.vercel.app/microcredit/MC-003/) |
 
-## Local setup and verification
+## Proposed AI Integration
 
-Use Node.js 24 or later with npm. CI uses Node.js 24.
+- **Community needs analysis.** Help staff interpret structured community records, identify service gaps, and review evidence of unmet needs.
+- **Explainable resource planning.** Help staff review the evidence, assumptions, constraints, and trade-offs behind proposed interventions.
+- **Asset maintenance decision support.** Help staff interpret inspection and maintenance records and review repair or replacement options.
+- **Programme information assistance.** Help authorized staff find and understand relevant asset, borrower, and programme records within their access permissions.
+
+NGO staff retain review and decision authority. Conventional optimization could evaluate plans against budgets and other constraints. Business rules and data processing would handle validation and recordkeeping. These are separate from AI assistance. Lending decisions remain with staff, and credit scoring and autonomous lending are outside the proposal.
+
+These AI capabilities are proposed for the authorized functional development phase. The current frontend does not execute AI models, call AI APIs, or generate operational recommendations.
+
+## Application Workflow
+
+1. **Assess Community Needs** by identifying service gaps, asset needs, and livelihood opportunities.
+2. **Plan Equitable Interventions** by comparing options within the programme budget.
+3. **Manage Community Assets** using passports, condition records, and maintenance histories.
+4. **Support Responsible Microcredit** through borrower, loan, installment, and repayment records.
+5. **Human Review and Programme Delivery** keep decisions and approval with NGO staff.
+6. **Monitor and Verify Community Impact** through household and field evidence.
+
+## Interactive 3D Community Ecosystem
+
+The fictional rural Bangladeshi village contains households, vegetation, a hand-operated tube well, a rooftop solar installation, a tailoring workshop, and a retail shop. Three module overlays connect to locations in the scene. The five stages of its predetermined 20-second story are shown below.
+
+| Time | Visual stage |
+| --- | --- |
+| 0–4 s | Identify Community Needs |
+| 4–8 s | Allocate Resources Equitably |
+| 8–12 s | Manage and Maintain Community Assets |
+| 12–16 s | Support Sustainable Livelihoods |
+| 16–20 s | Empower Communities |
+
+**Aid & Assets → Livelihoods → Resilient Communities** depicts intended impact. The animation uses fixed timing and scene geometry. It computes no programme outcomes. A matching poster appears before WebGL loads and serves as the reduced-motion and WebGL fallback. Playback can be paused and resumed. [Scene design and verification](docs/hero-3d-scene.md)
+
+## Illustrative Water Programme
+
+The fictional baseline covers five villages, 800 households, and 33 existing water points. Of those, 24 are functional and nine are broken, giving **72.7% asset functionality**. The preset budget is **BDT 500,000**, with assumed unit costs of **BDT 50,000** for installation and **BDT 10,000** for repair.
+
+| Fictional comparison | New installations only | Combined plan |
+| --- | ---: | ---: |
+| New installations | 10 | 6 |
+| Repairs | 0 | 8 |
+| Expenditure | BDT 500,000 | BDT 380,000 |
+| Budget remaining | BDT 0 | BDT 120,000 |
+| Additional functional water points | 10 | 14 |
+
+Under these assumptions, the combined plan spends **24% less** and adds or restores **40% more** functional points. The figures compare two preset plans. A field assessment would establish whether assets can be repaired and whether households have safe, reliable water access.
+
+## Sustainable Development Goal Alignment
+
+| Classification | Target | Proposed contribution |
+| --- | --- | --- |
+| **Primary · SDG 1, No Poverty** | **1.4** | Equitable access to basic services, economic resources, appropriate technology, and financial services including microfinance |
+| Secondary | 6.1 | Safe drinking-water access |
+| Secondary | 7.1 | Affordable, reliable and modern energy access, illustrated through solar |
+| Secondary | 8.3 | Livelihoods, productive activities, and small enterprises |
+| Secondary | 8.10 | Financial inclusion through responsible microcredit (indirect) |
+| Secondary | 10.2 | Social and economic inclusion |
+| Secondary | 12.5 | Repair, reuse, and waste prevention |
+
+A pilot would verify household access to basic services for **Indicator 1.4.1** and track service gaps and access to suitable credit. The water programme would separately assess use of safely managed drinking-water services for **Indicator 6.1.1**. Both are evidence requirements for proposed contributions. [SDG and pilot evidence](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
+
+## Business Model
+
+The proposed B2B model charges NGOs a monthly subscription, with onboarding, training, integrations, and managed monitoring available as potential add-ons. Beneficiaries would access aid without a platform fee. Pricing remains a hypothesis for customer validation.
+
+| Tier | Proposed price |
+| --- | --- |
+| Small NGO | BDT 3,000 per month |
+| Medium NGO | BDT 10,000 per month |
+| Large NGO | BDT 25,000 per month |
+| Enterprise / INGO | Custom contract |
+
+## Technology Stack and Repository Structure
+
+The frontend uses the Next.js App Router, React, TypeScript, HTML, CSS, Tailwind CSS, and Three.js. Local TypeScript fixtures supply demo data. npm manages dependencies, ESLint checks code, GitHub Actions verifies builds, and Vercel serves the static export.
+
+| Path | Contents |
+| --- | --- |
+| [`.github/workflows/`](.github/workflows/) | Frontend CI |
+| [`docs/`](docs/) | Project, architecture, frontend, verification, and compliance notes |
+| [`frontend/`](frontend/) | Next.js application and npm lockfile |
+| [`frontend/public/`](frontend/public/) | Local branding, illustrations, fonts, and font notices |
+| [`frontend/src/app/`](frontend/src/app/) | Application routes, layout, and styles |
+| [`frontend/src/components/`](frontend/src/components/) | Landing and operations UI, with the 3D scene in [`three/`](frontend/src/components/three/) |
+| [`frontend/src/data/`](frontend/src/data/) | Fictional records and SDG definitions |
+| [`README.md`](README.md) and [`LICENSE`](LICENSE) | Project overview and MIT license |
+
+## Getting Started
+
+Use Node.js 24 or later and npm. CI uses Node.js 24.
 
 ```sh
-cd frontend
+git clone https://github.com/mohammad30395/prantosetu.git
+cd prantosetu/frontend
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` for the development preview. To run the verification checks from `frontend/`:
+Open [localhost:3000](http://localhost:3000).
+
+## Build and Verification
+
+From `frontend/`, run the same checks as [Frontend CI](.github/workflows/frontend-ci.yml).
 
 ```sh
 npm run lint
@@ -61,28 +161,34 @@ npm run typecheck
 npm run build
 ```
 
-The production build writes an `index.html` for each route to `frontend/out/`. Serve the export with a static file server that supports directory indexes. With Python 3 installed, run the following from `frontend/` and open `http://127.0.0.1:4173`.
+The build writes the static site to `frontend/out/`, including `index.html`. Serve it using a static HTTP server with directory indexes. The project uses local browser verification for routes, responsive layouts, and scene playback. [Verification notes](docs/round1-submission-readiness.md)
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1 --directory out
-```
+## Development Roadmap
 
-The [Round 1 submission readiness report](docs/round1-submission-readiness.md) records the verified routes, accessibility and WebGL checks, local performance, and remaining submission requirements.
+- **Current release.** Responsive static interfaces, a five-stage 3D narrative, fictional demonstrations, and MIT-licensed source and documentation.
+- **Proposed functional phase.** Services for secure staff access and persistent programme records, resource planning, explainable AI-assisted decision support, QR-linked asset workflows, and responsible microcredit administration. [Proposed architecture](docs/proposed-architecture.md)
 
-## Competition compliance
+## AI Assistance and Third-Party Tools
 
-The preliminary mockup window is November 25 through December 5, 2026. Functional product work starts December 11, 2026 at noon Bangladesh time. The preliminary repository is limited to static frontend work and documentation. Backend, databases, APIs, authentication, AI/ML, operational asset management, live GIS, persistent application data, and allocation or budget optimization are outside the preliminary implementation scope. Competition submissions require a public repository created on or after November 25 and a publicly accessible prototype. See the [compliance notes](docs/rulebook-compliance.md).
+| Tool or asset | Use and provenance |
+| --- | --- |
+| **ChatGPT** | Assisted with product planning and documentation drafts. |
+| **OpenAI Codex** | Assisted with frontend implementation, code review, debugging, documentation, SVG illustrations, and the original procedural Three.js geometry. |
+| **Visual assets** | A supplied AI-generated homepage concept guided the design. Its generator is undocumented. The live scene and its browser-rendered poster are labeled AI-assisted. The AI-generated SVG fallback, community schematic, asset illustration, and QR mock symbol carry nearby labels. |
+| **Demo data** | The water and borrower records are local fictional examples. The prototype runs no AI inference and calls no external AI service. |
+| **Libraries and tooling** | Next.js, React, TypeScript, Tailwind CSS, Three.js, PostCSS, npm, ESLint, GitHub Actions, and Vercel support development and release. Playwright and Chromium support browser checks. Python served local builds, FontTools converted wordmark glyphs to paths, and Shields.io provides README badges. |
+| **Fonts** | Inter and Plus Jakarta Sans are self-hosted Fontsource distributions. Their [SIL Open Font License notices](frontend/public/fonts/) are bundled separately. |
 
-## AI and third-party tool disclosure
+[Scene provenance](docs/hero-3d-scene.md) · [Design and asset notes](docs/design-system.md)
 
-- ChatGPT supported project planning. OpenAI Codex assisted with repository setup, frontend and documentation authoring, original geometry for the 3D scene, the SVG assets, and local verification. The 3D scene and its browser-captured poster are disclosed as an **AI-assisted 3D illustration**. The F03 SVG is labeled **AI-generated SVG illustration** when used. PrantoSetu's Round 1 preview calls no AI service.
-- F07 labels its Codex-generated village schematic, tube-well illustration, and QR placeholder in the interface. Its sample asset records and timeline are fictional.
-- The supplied AI-generated homepage concept served as an external visual reference. The preview uses the approved fictional figures from the project brief. Asset functionality describes the condition of the sample inventory. Water quality is labeled unverified in the example passport.
-- Third-party tooling includes Next.js, React, TypeScript, ESLint, Tailwind CSS, PostCSS, npm, GitHub Actions, Python's static file server, and Playwright with Chromium for local verification. F04 adds the MIT-licensed Three.js `0.187.0` runtime and matching `@types/three` development definitions. FontTools converted the existing Plus Jakarta Sans wordmark glyphs to paths. The two local fonts came from Fontsource under the SIL Open Font License 1.1. See the [design system](docs/design-system.md) for attribution.
+## Competition Context
+
+DU_Synapse developed PrantoSetu for the **Industry and Enterprise Automation** track of the **Aethermind 2026 National Innovation Challenge**, organized by BRAC University Computer Club. The Round 1 release is the static frontend prototype, aligned primarily with SDG Target **1.4**. [Official rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf) · [Compliance notes](docs/rulebook-compliance.md)
+
+## Contributors
+
+Project by **DU_Synapse**. Code contributions are credited in the repository history. [GitHub contributors](https://github.com/mohammad30395/prantosetu/graphs/contributors)
 
 ## License
 
-This project is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
-
-The bundled fonts are covered by the separate SIL Open Font License notices in `frontend/public/fonts/`.
+[MIT License](LICENSE). Copyright (c) 2026 The PrantoSetu Team.

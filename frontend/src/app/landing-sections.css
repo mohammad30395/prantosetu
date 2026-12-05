@@ -301,12 +301,11 @@
 }
 
 .landing-footer {
-  padding-block: 2rem 1.25rem;
+  padding-block: 2rem;
 }
 
 .footer-main,
-.footer-links,
-.footer-disclosure {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -329,11 +328,6 @@
 
 .footer-links a:hover {
   color: var(--tone-accent);
-}
-
-.footer-disclosure {
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--tone-border);
 }
 
 @media (min-width: 38rem) {
