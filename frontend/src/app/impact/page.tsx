@@ -73,6 +73,10 @@ export default function Impact() {
             of water quality, availability, affordability, and accessibility. Indicator {waterSdg.indicator} concerns use
             of safely managed drinking-water services.
           </p>
+          <p className="type-body-sm text-tone-secondary">
+            A wider pilot under Target {primarySdg.target} would verify household access to basic services for Indicator {primarySdg.indicator}
+            {" "}and track remaining service gaps and access to suitable credit.
+          </p>
           <dl className="report-indicators">
             <div><dt>Water-point downtime and time to repair</dt><dd>Field records needed</dd></div>
             <div><dt>Water quality and service accessibility</dt><dd>Verification pending</dd></div>

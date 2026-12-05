@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { primarySdg, secondarySdgTargets } from "@/data/sdg-alignment";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "PrantoSetu | Round 1 Prototype",
-  description:
-    "PrantoSetu is a static preview of an NGO platform for equitable resource allocation, community asset management, and responsible microcredit in Bangladesh. Primary SDG Target 1.4, with Target 6.1 as a secondary water-programme alignment.",
+  description: `PrantoSetu is a static preview of an NGO platform for equitable resource allocation, community asset management, and responsible microcredit in Bangladesh. Primary SDG Target ${primarySdg.target}. Secondary targets ${secondarySdgTargets.map(({ target }) => target).join(", ")}.`,
   icons: { icon: { url: "/branding/favicon.svg", type: "image/svg+xml" } },
 };
 

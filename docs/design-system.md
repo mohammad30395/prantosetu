@@ -64,7 +64,7 @@ The Tailwind spacing unit is 4 px at the default root size. Use 4, 8, 12, 16, 24
 
 Start with one column. The U04 landing hero splits at 76 rem, with the scene below the hero copy at smaller widths. Let copy wrap and keep decorative effects clear of the text. Controls use a 10 px radius, cards use restrained radii, and status pills use a full radius. Card elevation uses a single low-opacity shadow. Buttons transition background color in 160 ms and honor reduced motion.
 
-In the hero, use a mint fill and dark text for primary SDG Target 1.4, an outlined chip for secondary Target 6.1, and muted chips for the potential targets. Keep the target numbers legible and provide text descriptions for screen readers. The indicators are static labels.
+In the hero, use a mint fill and dark text for primary SDG Target 1.4. Display the six secondary targets as matching compact chips under a shared label. Let the chips wrap and provide a description for each target for screen readers. The indicators are static labels.
 
 The three module overlays use compact dark teal surfaces, mint-tinted borders, white headings, and restrained blur on wide screens. Their text and the impact labels are HTML. Below the split breakpoint, the cards are ordinary responsive grid items and the leader lines are hidden. Keep the compact step strip and pause control clear of the scene and impact nodes. The impact sequence uses directional paths and restrained mint pulses. Keep the outline control visible and disabled when playback is unavailable. [U04 scene integration](hero-3d-scene.md#u04-reference-aligned-hero)
 

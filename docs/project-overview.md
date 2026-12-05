@@ -22,10 +22,11 @@ The NGO workspace also previews a microcredit programme for individuals in the f
 
 **Primary · SDG 1, Target 1.4 (No Poverty).** The project proposes to improve equitable access to basic services, economic resources, appropriate technology, and financial services including microfinance, with particular attention to poor and vulnerable populations. Resource allocation would address essential-service gaps. Asset management would help keep essential infrastructure reliable over its service life. Responsible microcredit would support access to livelihood finance and economic opportunities. Indicator 1.4.1 concerns the population living in households with access to basic services. [UN Goal 1](https://sdgs.un.org/goals/goal1)
 
-**Secondary · SDG 6, Target 6.1 (Clean Water and Sanitation).** The water programme would assess access to safe, affordable drinking water. Indicator 6.1.1 concerns the population using safely managed drinking-water services. Pilot field verification would cover water quality, availability, accessibility, and affordability. [UN Goal 6](https://sdgs.un.org/goals/goal6)
+Slide 6 of `PrantoSetu_Round_1_Pitch_Deck_Final.pdf` groups these six targets as secondary. The water programme would assess water quality, availability, accessibility, and affordability under Target 6.1. Indicator 6.1.1 concerns the population using safely managed drinking-water services. [UN Goal 6](https://sdgs.un.org/goals/goal6)
 
-| Additional target | Potential programme contribution |
+| Secondary target | Proposed programme contribution |
 | --- | --- |
+| 6.1 | Safe drinking-water access |
 | 7.1 | Access to affordable, reliable and modern energy services, such as through maintained solar systems |
 | 8.3 | Productive activities, entrepreneurship and livelihood development |
 | 8.10 | Indirect support for financial-service access through responsible microfinance |
@@ -35,9 +36,9 @@ The NGO workspace also previews a microcredit programme for individuals in the f
 | Pilot measurement area | Proposed evidence |
 | --- | --- |
 | Service gaps and reach | Households with identified basic-service gaps, underserved communities reached, and participation of vulnerable groups |
-| Verified service access | Household and field verification that essential services are accessible and available |
+| Verified service access | Household and field verification of access to basic services for Indicator 1.4.1 |
 | Asset performance | Functional assets by category, downtime, repair expenditure, and verification of restored service |
-| Responsible microcredit | Programme participation, loan and disbursement records, installments, and repayments |
+| Responsible microcredit | Access to suitable credit, programme participation, loan records, installments, and repayments |
 
 These are proposed project-level pilot measures. They establish no measured SDG outcomes, national poverty reduction, or UN endorsement.
 

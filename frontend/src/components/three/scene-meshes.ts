@@ -5,6 +5,26 @@ import {
 
 type Instance = { matrix: Matrix4; color: Color };
 
+export const palmTrunkSize = { height: 6.6, lean: 0.68 } as const;
+
+function createPalmTrunkGeometry() {
+  const { height, lean } = palmTrunkSize;
+  const geometry = new CylinderGeometry(0.12, 0.21, height, 7, 5);
+  geometry.translate(0, height / 2, 0);
+  const { position, normal } = geometry.attributes;
+  const direction = new Vector3();
+  for (let index = 0; index < position.count; index++) {
+    const t = position.getY(index) / height;
+    position.setX(index, position.getX(index) + lean * t * t);
+    // Apply the inverse transpose of the bend to keep side normals continuous across the cylinder seam.
+    direction.fromBufferAttribute(normal, index);
+    direction.y -= direction.x * 2 * lean * t / height;
+    direction.normalize();
+    normal.setXYZ(index, direction.x, direction.y, direction.z);
+  }
+  return geometry;
+}
+
 export class MeshInstances {
   private readonly instances: Instance[] = [];
   private readonly position = new Vector3();
@@ -57,6 +77,7 @@ export function buildVillageBatches() {
     roofing: new MeshInstances(new BoxGeometry(1, 1, 1), metal),
     trim: new MeshInstances(new BoxGeometry(1, 1, 1), matte, false),
     trunks: new MeshInstances(new CylinderGeometry(0.32, 0.5, 1, 7), matte),
+    palmTrunks: new MeshInstances(createPalmTrunkGeometry(), matte),
     foliage: new MeshInstances(crown, matte),
   };
 }

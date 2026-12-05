@@ -2,7 +2,7 @@
 
 DU_Synapse approved Homepage Design V2.0, supplied as `Unknown-4.png`, and the [updated project brief](PrantoSetu_Project_Brief.pdf) for Aethermind 2026. The corrected image guides the deep teal and mint hero, ivory module introduction, three HTML overlays, and intended-outcome sequence. The supplied U03 screenshot served as the implementation baseline for U04. The website uses original AI-assisted Three.js geometry, a browser-rendered poster, and a labeled SVG water-programme fallback. Codex assisted with frontend, scene, and documentation edits. Existing MIT and third-party notices apply as documented.
 
-The homepage brings together Equitable Resource Allocation, Community Asset Management, and Responsible Microcredit Programme Support. SDG Target 1.4 is primary, Target 6.1 and its Indicator 6.1.1 apply to the water programme, and Targets 7.1, 8.3, 8.10, 10.2, and 12.5 are potential contributions. U03 retains the twelve static routes, fictional water and borrower records, local fonts, branding, navigation, and motion controls. The village scene now plays a predetermined 20-second story. [SDG alignment and pilot evidence](project-overview.md#sdg-alignment-and-proposed-pilot-measures)
+The homepage brings together Equitable Resource Allocation, Community Asset Management, and Responsible Microcredit Programme Support. The final Round 1 pitch deck (slide 6) lists SDG Target 1.4 as primary and Targets 6.1, 7.1, 8.3, 8.10, 10.2, and 12.5 as secondary proposed contributions. Indicator 1.4.1 guides the basic-service access pilot, and Indicator 6.1.1 applies to the water programme. The prototype retains twelve static routes, fictional records, local fonts, and a predetermined 20-second story. [SDG alignment and pilot evidence](project-overview.md#sdg-alignment-and-proposed-pilot-measures)
 
 | Milestone | Scope |
 | --- | --- |
@@ -12,7 +12,8 @@ The homepage brings together Equitable Resource Allocation, Community Asset Mana
 | U04 · Homepage Visual Integration | Integrated the three module cards, projected leaders, compact playback strip, intended-impact sequence, and static fallbacks |
 | U05 · Remaining Frontend Consistency | Aligned the homepage workflow, proposed features, impact copy, and sample pages with the three modules and SDG Target 1.4 |
 | U06 · Final Quality and Compliance Audit | Verified the static export, 12 routes, accessibility, scene playback, disclosures, and Round 1 scope. [Readiness report](round1-submission-readiness.md) |
-| U07 · Merge and Production Deployment | Review and publish the verified static export with authorization |
+| U07 · Merge and Production Deployment | Merged U01–U06 and deployed the static export. [GitHub PR #3](https://github.com/mohammad30395/prantosetu/pull/3) |
+| U06R · Tree Geometry and SDG Alignment | Corrected instanced vegetation, rendered a matching poster, and aligned the frontend with the final pitch deck. [Scene correction](hero-3d-scene.md#u06r-tree-geometry) |
 
 ## Connected Community Development Ecosystem
 

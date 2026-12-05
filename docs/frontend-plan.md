@@ -31,7 +31,7 @@ The approved V2 reference guides the dark navigation, split hero, mint headline,
 | Solution | `#solution` | The three proposed modules |
 | How It Works | `#how-it-works` | Six-stage proposed workflow and hero CTA target |
 | Features | `#features` | Twelve proposed capabilities across allocation, assets, microcredit, and reporting |
-| Impact | `#impact` | Primary Target 1.4, secondary Target 6.1, and proposed pilot measures |
+| Impact | `#impact` | Primary Target 1.4, six secondary targets, and proposed pilot measures |
 | Pricing | `#pricing` | B2B pricing hypotheses |
 
 The mobile menu uses a native disclosure, with a client enhancement for Escape and link selection. At 76 rem the hero splits and floats three cards over the scene. Smaller layouts place the scene and module cards in flow below the hero text.
