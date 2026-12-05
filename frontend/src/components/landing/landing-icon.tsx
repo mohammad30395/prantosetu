@@ -10,6 +10,7 @@ const icons = {
   coins: <><ellipse cx="15" cy="6" rx="6" ry="2.5" /><path d="M9 6v3m12-3v4c0 1.4-2.7 2.5-6 2.5M21 10v4c0 1.4-2.7 2.5-6 2.5" /><ellipse cx="8" cy="13" rx="6" ry="2.5" /><path d="M2 13v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4" /></>,
   water: <path d="M12 2.9c-2.5 4.2-6.3 8-6.3 11.8a6.3 6.3 0 0 0 12.6 0c0-3.8-3.8-7.6-6.3-11.8Zm-3.3 12a3.3 3.3 0 0 0 2 3.1" />,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>,
+  moon: <path d="M20.8 14.6A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.4Z" />,
   chart: <path d="M4 20V12h3v8m3 0V8h3v12m3 0V4h3v16" />,
   clipboard: <><rect x="5" y="5" width="14" height="16" rx="2" /><path d="M9 3h6v4H9zm0 9h6m-6 4h6" /></>,
   arrow: <path d="M4 12h15m-5-5 5 5-5 5" />,

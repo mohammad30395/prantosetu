@@ -2,6 +2,7 @@ import { BrandLogo } from "@/components/branding/brand-logo";
 import { MobileNavigation } from "@/components/landing/mobile-navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const landingLinks = [
   { href: "#home", label: "Home" },
@@ -37,6 +38,7 @@ export function LandingHeader() {
           <Button as="a" href="/dashboard" size="sm">Explore Prototype</Button>
         </nav>
 
+        <ThemeToggle />
         <MobileNavigation>
           <LandingLinks />
           <Button as="a" href="/dashboard" size="md">Explore Prototype</Button>
