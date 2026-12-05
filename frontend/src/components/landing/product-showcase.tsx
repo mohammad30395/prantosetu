@@ -115,7 +115,7 @@ export function ProductShowcase() {
               <figure className="showcase-art">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={image ? `/illustrations/showcase/${image}.jpg` : "/illustrations/community-ecosystem-poster.webp"}
+                  src={image ? `/illustrations/showcase/${image}.webp` : "/illustrations/community-ecosystem-poster.webp"}
                   alt=""
                   loading="lazy"
                   decoding="async"

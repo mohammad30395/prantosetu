@@ -116,14 +116,17 @@
 }
 
 .showcase-arrows[hidden],
-.showcase-pagination[hidden] { display: none; }
+.showcase-pagination[hidden] {
+  display: flex;
+  visibility: hidden;
+}
 
 .showcase-selectors { gap: 0; }
 
 .showcase-selectors button {
   display: grid;
-  inline-size: 2.55rem;
-  block-size: 2.55rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   place-items: center;
   cursor: pointer;
 }
