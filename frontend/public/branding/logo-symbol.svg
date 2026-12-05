@@ -1,8 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PrantoSetu symbol">
-  <metadata>AI-assisted proposed brand artwork for PrantoSetu.</metadata>
-  <g fill="none" stroke="#4BE9AC" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke-width="3.8" d="M32 6c-5 9.4-19 21.3-19 33.3a19 19 0 0 0 38 0C51 27.3 37 15.4 32 6Z"/>
-    <path stroke-width="3.2" d="M25.1 44.2a9.7 9.7 0 0 1 12.8-13.9M38.9 34.4a9.7 9.7 0 0 1-12.8 13.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="248 85 414 414" role="img" aria-label="PrantoSetu">
+  <metadata>PrantoSetu Logo Concept 3. Codex-assisted SVG reconstruction from a team-approved AI-generated design reference.</metadata>
+  <g fill="#49B552">
+    <circle cx="453" cy="124" r="30"/>
+    <path d="M284 223c26-47 73-83 128-82 9 15 24 24 41 24 24 0 44-20 43-48 55 6 105 41 131 95-30-34-62-53-100-61 14 38 18 77 4 112-67-77-161-108-247-40Z"/>
+    <path d="M361 373c55 0 108 42 112 116l-73-68 55 72c-69 10-117-47-94-120ZM467 419c20-27 52-46 92-45-7 49-33 86-73 104-3-21-8-41-19-59Z"/>
   </g>
-  <circle cx="32" cy="39.3" r="2.7" fill="#4BE9AC"/>
+  <g fill="#F98E2B">
+    <circle cx="330" cy="251" r="30"/>
+    <path d="M279 233c-46 91-14 199 89 249-29-32-38-71-20-124 18-49 58-92 116-124-63 4-114 55-164 72-14-20-22-45-21-73Z"/>
+  </g>
+  <g fill="#1CA6C6">
+    <circle cx="584" cy="243" r="30"/>
+    <path d="M627 212c55 102 11 238-121 272 51-38 81-88 64-140-12-36-37-63-60-82 32 4 61 23 88 23 21 0 31-33 29-73Z"/>
+  </g>
+  <g class="house" fill="#0E5A3C">
+    <path d="m404 317 65-53 65 53" fill="none" stroke="#0E5A3C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M450 314h11q5 0 5 5v11q0 5-5 5h-11q-5 0-5-5v-11q0-5 5-5Z
+      M478 314h10q5 0 5 5v11q0 5-5 5h-10q-5 0-5-5v-11q0-5 5-5Z
+      M450 342h11q5 0 5 5v10q0 5-5 5h-11q-5 0-5-5v-10q0-5 5-5Z
+      M478 342h10q5 0 5 5v10q0 5-5 5h-10q-5 0-5-5v-10q0-5 5-5Z"/>
+  </g>
 </svg>
