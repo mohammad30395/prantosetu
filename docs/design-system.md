@@ -70,7 +70,11 @@ The three module overlays use compact dark teal surfaces, mint-tinted borders, w
 
 The site follows the browser color scheme until the visitor chooses a theme. The preference applies before paint, is synchronized across tabs, and affects the dashboard and shared token surfaces. Surfaces with an explicit `data-surface="dark"` retain their dark palette for the village hero and brand headers.
 
-The Operations Story Dashboard uses crops from the approved village poster as decorative module imagery and maintains a text equivalent for each chart. The homepage showcase uses static local screenshots and native horizontal scrolling. Keyboard and touch navigation remain available, and reduced motion removes smooth scrolling.
+All operations routes use the canvas token for the page, the elevated token for the sidebar and cards, and the surface token for inset controls and table headers. Active routes use the soft accent fill and inset marker. Asset and borrower detail pages highlight their parent route. At 60 rem and wider, the header menu button toggles a persistent browser-local desktop sidebar preference. On narrower screens it controls an inline menu with Escape dismissal and focus return. Without JavaScript the navigation links remain visible.
+
+The Operations Story Dashboard uses crops from the approved village poster as decorative module imagery. The loan-status donut pairs status colors with visible names and counts. The cumulative microcredit plot uses solid and dashed series and a native disclosure for its date and value table. Preset resource allocation bars use separate budget and water-point scales. The charts use fictional fixtures and render in the static HTML.
+
+The homepage showcase uses static local screenshots and native horizontal scrolling. Keyboard and touch navigation remain available, and reduced motion removes smooth scrolling and the workspace sidebar transition.
 
 ## Components
 

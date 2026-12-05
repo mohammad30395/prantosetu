@@ -49,12 +49,13 @@ PrantoSetu proposes a shared view from needs assessment through delivery and fie
 
 The responsive static export includes 12 routes. Figures and programme outcomes throughout the demo are fictional or illustrative.
 
-- **Operations Story Dashboard.** Review the illustrative water inventory and budget, an intervention timeline, the WP-003 field-visit preview, fictional loan statuses, and preset impact comparisons.
+- **Operations Story Dashboard.** Review the illustrative water inventory, intervention timeline, and WP-003 field-visit preview. Charts show the fictional loan-status mix, dated cumulative microcredit activity, and separate comparisons of preset spending and additional functional water points.
+- **Workspace navigation.** Use the header button to switch between the full desktop sidebar and an icon rail. The browser remembers the desktop preference. On tablet and mobile, the same button opens a compact menu.
 - **Homepage showcase.** Explore five examples using the arrow buttons, slide selectors, keyboard, or touch. Each slide links to the corresponding prototype or proposal section. [Explore PrantoSetu in Action](https://prantosetu.vercel.app/#showcase)
-- **Light and Dark Mode.** The homepage and workspace follow the system theme until a visitor makes a choice. The browser remembers that choice and synchronizes it across tabs.
+- **Light and Dark Mode.** The homepage and workspace follow the system theme until a visitor makes a choice. The browser remembers that choice and synchronizes it across tabs. All workspace routes share the same canvas and sidebar palette.
 - **Brand identity.** The community symbol appears across the site and repository. The browser tab uses the approved SVG at a refreshed URL, with a PNG available for older browsers.
 
-![Operations Story Dashboard in Dark Mode with the village illustration, programme metrics, and intervention panels](docs/media/operations-dashboard.webp)
+![Operations Story Dashboard in Dark Mode with the fictional loan-status donut and cumulative microcredit activity chart](docs/media/workspace-charts.webp)
 
 | Area | Routes |
 | --- | --- |
