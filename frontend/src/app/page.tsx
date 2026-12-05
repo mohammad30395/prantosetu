@@ -7,6 +7,7 @@ import { ImpactSection } from "@/components/landing/impact-section";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { PricingSection } from "@/components/landing/pricing-section";
+import { ProductShowcase } from "@/components/landing/product-showcase";
 import { SolutionSection } from "@/components/landing/solution-section";
 import { WorkflowSection } from "@/components/landing/workflow-section";
 
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <SolutionSection />
+        <ProductShowcase />
         <ChallengeSection />
         <WorkflowSection />
         <FeaturesSection />

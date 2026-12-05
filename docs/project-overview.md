@@ -1,10 +1,12 @@
 # Project overview
 
-PrantoSetu is a proposed platform for NGOs in Bangladesh to allocate resources equitably, manage community assets, and support responsible microcredit programmes. Team DU_Synapse is entering Aethermind 2026 under Industry and Enterprise Automation with SDG Target 1.4 as its primary target. The rural drinking-water scenario illustrates one programme within the wider platform. [Updated project brief](PrantoSetu_Project_Brief.pdf)
+PrantoSetu is a proposed platform for NGOs in Bangladesh to allocate resources equitably, manage community assets, and support responsible microcredit programmes. Team DU_Synapse is entering Aethermind 2026 under Industry and Enterprise Automation with SDG Target 1.4 as its primary target. The rural drinking-water scenario illustrates one programme within the wider platform. [Historical project brief](PrantoSetu_Project_Brief.pdf)
 
 ## Problem and users
 
 An NGO needs to understand which communities face service gaps and whether existing assets can be restored. Needs assessments, asset records, inspection notes, and repair histories can be held separately. That makes it harder to compare restoring assets with providing new ones and to explain who benefits from each option.
+
+Bangladesh sector sources establish the wider context for water access, sustainable maintenance, and digital reporting. A pilot still needs to test PrantoSetu's specific workflow and adoption assumptions. [Bangladesh evidence and problem hypotheses](../README.md#the-problem)
 
 NGO programme managers and resource planners would compare needs and interventions. Field officers and maintenance teams would record inspections and follow-up work. Microcredit staff would manage borrower records and loan activity. Programme leadership could review the rationale for prioritization and use it in reporting.
 
@@ -22,7 +24,7 @@ The NGO workspace also previews a microcredit programme for individuals in the f
 
 **Primary · SDG 1, Target 1.4 (No Poverty).** The project proposes to improve equitable access to basic services, economic resources, appropriate technology, and financial services including microfinance, with particular attention to poor and vulnerable populations. Resource allocation would address essential-service gaps. Asset management would help keep essential infrastructure reliable over its service life. Responsible microcredit would support access to livelihood finance and economic opportunities. Indicator 1.4.1 concerns the population living in households with access to basic services. [UN Goal 1](https://sdgs.un.org/goals/goal1)
 
-Slide 6 of `PrantoSetu_Round_1_Pitch_Deck_Final.pdf` groups these six targets as secondary. The water programme would assess water quality, availability, accessibility, and affordability under Target 6.1. Indicator 6.1.1 concerns the population using safely managed drinking-water services. [UN Goal 6](https://sdgs.un.org/goals/goal6)
+Slide 6 of `PrantoSetu_Round_1_Pitch_Deck_Final.pdf` groups these six targets as secondary. Page 7 of the earlier project brief uses a superseded grouping. The water programme would assess water quality, availability, accessibility, and affordability under Target 6.1. Indicator 6.1.1 concerns the population using safely managed drinking-water services. [UN Goal 6](https://sdgs.un.org/goals/goal6)
 
 | Secondary target | Proposed programme contribution |
 | --- | --- |

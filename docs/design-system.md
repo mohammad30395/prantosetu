@@ -12,7 +12,7 @@ The team unanimously selected the supplied AI-generated Logo Concept 3. Codex re
 | `logo-light.svg`, `logo-dark.svg` | Horizontal UI and README lockups with deep green or white Pranto and growth green Setu |
 | `logo-symbol.svg` | Standalone full-color mark for light surfaces |
 | `logo-monochrome-light.svg`, `logo-monochrome-dark.svg` | Deep green or white marks for single-color use |
-| `favicon.svg` | Small-scale circular mark with theme-aware house details |
+| `favicon.svg`, `favicon-48.png` | Approved small-scale circular mark. The root Next.js metadata uses a versioned SVG URL and a PNG fallback for browsers with limited SVG icon support. |
 
 Use `BrandLogo` at `sm`, `md`, or `lg` for nominal heights of 28, 36, or 48 px. Preserve the aspect ratio and allow clear space around the shape. Choose the variant for the underlying surface. The component supplies “PrantoSetu” as its accessible name. Use `decorative` when adjacent content already conveys the identity.
 
@@ -67,6 +67,10 @@ Start with one column. The U04 landing hero splits at 76 rem, with the scene bel
 In the hero, use a mint fill and dark text for primary SDG Target 1.4. Display the six secondary targets as matching compact chips under a shared label. Let the chips wrap and provide a description for each target for screen readers. The indicators are static labels.
 
 The three module overlays use compact dark teal surfaces, mint-tinted borders, white headings, and restrained blur on wide screens. Their text and the impact labels are HTML. Below the split breakpoint, the cards are ordinary responsive grid items and the leader lines are hidden. Keep the compact step strip and pause control clear of the scene and impact nodes. The impact sequence uses directional paths and restrained mint pulses. Keep the outline control visible and disabled when playback is unavailable. [U04 scene integration](hero-3d-scene.md#u04-reference-aligned-hero)
+
+The site follows the browser color scheme until the visitor chooses a theme. The preference applies before paint, is synchronized across tabs, and affects the dashboard and shared token surfaces. Surfaces with an explicit `data-surface="dark"` retain their dark palette for the village hero and brand headers.
+
+The Operations Story Dashboard uses crops from the approved village poster as decorative module imagery and maintains a text equivalent for each chart. The homepage showcase uses static local screenshots and native horizontal scrolling. Keyboard and touch navigation remain available, and reduced motion removes smooth scrolling.
 
 ## Components
 

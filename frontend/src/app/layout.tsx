@@ -7,7 +7,12 @@ import "@/app/globals.css";
 export const metadata: Metadata = {
   title: "PrantoSetu | Round 1 Prototype",
   description: `PrantoSetu is a static preview of an NGO platform for equitable resource allocation, community asset management, and responsible microcredit in Bangladesh. Primary SDG Target ${primarySdg.target}. Secondary targets ${secondarySdgTargets.map(({ target }) => target).join(", ")}.`,
-  icons: { icon: { url: "/branding/favicon.svg", type: "image/svg+xml" } },
+  icons: {
+    icon: [
+      { url: "/branding/favicon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/branding/favicon.svg?v=concept-3", type: "image/svg+xml", sizes: "any" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

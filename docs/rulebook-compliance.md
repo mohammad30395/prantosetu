@@ -6,7 +6,8 @@ This document records the current prototype and earlier milestones under the Aet
 | --- | --- |
 | November 25, 2026 | Earliest eligible GitHub repository creation date and start of the preliminary mockup window |
 | December 4, 2026 | Team registration deadline |
-| December 5, 2026 | Preliminary submission deadline and end of the mockup window |
+| December 5, 2026 | Original preliminary submission deadline and end of the static mockup window in the published rulebook |
+| December 6, 2026, 11:59 a.m. | Extended preliminary submission deadline on the organizer site |
 | December 11, 2026, 12:00 p.m. | Official product build begins |
 | December 20, 2026, 11:59 p.m. | Core product build ends |
 | December 21, 2026, 2:00 p.m. | Demo Day code freeze |
@@ -43,23 +44,25 @@ U06R repairs decorative tree geometry and aligns the static text with slide 6 of
 
 ## Licensing and disclosure
 
-The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.
+The competition requires public code under an open-source license. The team-authorized [MIT License](../LICENSE) uses `Copyright (c) 2026 DU_Synapse`. The two bundled fonts have separate SIL Open Font License notices.
 
 The [README](../README.md) records assistance from ChatGPT and Codex and the use of Three.js and other tools. The homepage displays **AI-assisted 3D illustration** beside the fictional data and labels the original SVG fallback when displayed. The supplied AI-generated design concept is an external visual reference. Project documentation distinguishes planned features from the static preview.
 
 ## Current release
 
-Vercel serves the [public static prototype](https://prantosetu.vercel.app/) from `main`. The [GitHub repository](https://github.com/mohammad30395/prantosetu) was renamed in place, retains its original creation date, and is private. The [U05–U06 readiness report](round1-submission-readiness.md) records the locally verified V2 export and the four submission links and their status.
+Vercel serves the public static prototype from `main`. GitHub reports the renamed repository as public, recognizes the MIT license, and retains the original eligible creation date. The frontend updates cover browser-local theme preferences, an Operations Story Dashboard, and manual showcase navigation with fictional inputs. [Production prototype](https://prantosetu.vercel.app/) · [GitHub repository](https://github.com/mohammad30395/prantosetu) · [Readiness record](round1-submission-readiness.md)
+
+The organizer site and the organizer email shown by the team confirm a 12-hour extension to **December 6, 2026, at 11:59 a.m. Bangladesh time**. The published §5.3 exemption still names December 5 as the last day of the original static mockup window. The team reports that its entry was already locked. The owner authorized the repository and production updates and accepted the unresolved competition question. Independent confirmation that the extension allowed further development or publication for an already locked submission was unavailable. Public accessibility of the release does not verify portal acceptance. [Organizer site](https://aethermind.bracucc.org/) · [Rulebook §5.3](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf#page=13)
 
 ## F10 submission readiness
 
-The [local verification](frontend-plan.md#f10-integration-and-quality-assurance) confirmed eight exported pages and zero external resource requests in the route check. The source review covered browser-only interactions, fixed fictional records, and the absence of backend routes, database schemas, persistence, API integrations, authentication, AI/ML, and optimization implementation. The history review found zero matches for the sampled API token and private key signatures. Asset review confirmed the bundled font notices and the documented AI disclosures for the homepage scene, village schematic, asset artwork, and QR placeholder.
+The F10 findings below are historical. The [local verification](frontend-plan.md#f10-integration-and-quality-assurance) confirmed eight exported pages and zero external resource requests in the route check. The source review covered browser-only interactions, fixed fictional records, and the absence of backend routes, database schemas, persistence, API integrations, authentication, AI/ML, and optimization implementation. The history review found zero matches for the sampled API token and private key signatures. Asset review confirmed the bundled font notices and the documented AI disclosures for the homepage scene, village schematic, asset artwork, and QR placeholder.
 
 | Round 1 requirement | F10 finding |
 | --- | --- |
-| Public code and open-source license | GitHub is private. MIT copyright attribution and authorization are pending. |
+| Public code and open-source license | At F10, GitHub was private and MIT copyright attribution and authorization were pending. |
 | Public static prototype | During F10, the [Vercel homepage](https://aid360-ai.vercel.app/) served an earlier version. `/dashboard/`, `/maintenance/`, and `/impact/` returned HTTP 404. |
 | Google Drive pitch PDF and YouTube pitch | Final public or unlisted links await verification. |
 | Registration and submission confirmation | Awaiting confirmation. |
 
-The [organizer's Round 1 page](https://aethermind.bracucc.org/) lists the December 5 deadline and four required links.
+The four required links in the original rulebook were the deck, video, public repository, and deployed static prototype. The current deadline is recorded above.
