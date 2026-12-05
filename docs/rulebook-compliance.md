@@ -39,6 +39,8 @@ U03 adds a predetermined five-stage animation and temporary HTML caption. The mo
 
 U04 adds three explanatory HTML cards, decorative leaders to fixed scene anchors, and an intended-impact sequence. Their emphasis and pulses read the existing presentation clock. The labels describe proposed services and outcomes. The water-programme records remain a separate fictional disclosure. No overlay reads operational records or performs allocation, lending, or measurement. [U04 scene integration](hero-3d-scene.md#u04-reference-aligned-hero)
 
+U06R repairs decorative tree geometry and aligns the static text with slide 6 of the final Round 1 pitch deck. Target 1.4 is primary. Targets 6.1, 7.1, 8.3, 8.10, 10.2, and 12.5 are secondary proposed contributions. Indicator 1.4.1 and the water-specific Indicator 6.1.1 identify pilot evidence requirements. The organizer clarification above continues to describe the scope of the browser-only scene.
+
 ## Licensing and disclosure
 
 The competition requires public code under an open-source license. The copyright holders authorized the [MIT License](../LICENSE) under `Copyright (c) 2026 The PrantoSetu Team`. The two bundled fonts have separate SIL Open Font License notices.

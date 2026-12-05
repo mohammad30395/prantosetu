@@ -1,5 +1,15 @@
 # PrantoSetu 3D scene
 
+## U06R Tree geometry
+
+The original palm trunk was assembled from three cylinders. Their centers advanced in equal steps while their tilt changed at each step, so adjacent endpoints missed each other by as much as 0.458 scene units sideways. The gaps were present in the opening render before any camera movement. The frond geometry also began away from its origin, above an independently placed trunk. Broadleaf foliage used offset clusters supported by a single trunk, leaving some clusters without visible branches.
+
+The 14 palms and coconut-like trees now share one instanced, continuous tapered trunk geometry. Its bent rings share faces along the full trunk, and each of the 154 frond stems starts inside its crown. The 53 broadleaf trees use the existing tapered cylinder batch for their trunks and 689 branches. Each branch starts on the trunk centerline and ends inside its foliage cluster. All base rings sit below the rendered terrain at the original tree locations. Geometry checks found at least 0.113 scene units of grounding at every base cap. The story animates the camera and programme effects, and the existing vegetation transforms stay fixed through all five stages.
+
+The 1200 × 960 WebP at `frontend/public/illustrations/community-ecosystem-poster.webp` was recaptured from the production renderer's first frame. Its source pixels match the opening live scene before WebP encoding. It serves the startup, reduced-motion, and WebGL fallback states. The legacy water-only illustration uses its own SVG geometry and disclosure.
+
+The static export served 12 routes and 34 internal destinations. Chrome verified stable poster-to-live layout at 320, 390, 768, 1440, and 1920 CSS px, along with playback controls, visibility pausing, context recovery, reduced motion, and the JavaScript-disabled view. A recorded loop advanced through all five stages in 19.92 seconds. Representative Apple M3 measurements were 60.1 updates/s at 1440 px and 35.5 updates/s at emulated 390 px, with 57 startup draw calls and 1.32 MB of cold subresources. An interleaved four-sample comparison against a fresh U07 static export measured desktop first-frame medians of 376 ms before and 392 ms after. Three emulated mobile rechecks had a median of 350 ms. Physical mobile performance was outside the verification.
+
 ## U04 Reference-aligned hero
 
 Three HTML cards sit over the right-hand village on wide screens. Resource Allocation links to the community-support anchor, Asset Management to the rooftop solar anchor, and Microcredit to the shop. A compact story strip sits below Aid & Assets, Livelihoods, and Resilient Communities. The sequence illustrates intended outcomes toward Target 1.4. The fictional water-programme details remain in a separate disclosure.

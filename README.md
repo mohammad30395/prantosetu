@@ -4,7 +4,7 @@
 
 *Every resource. Every community. Lasting impact.*
 
-PrantoSetu is team DU_Synapse's entry in **Industry and Enterprise Automation** at the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The platform's primary alignment is **SDG 1, Target 1.4 (No Poverty)**. The illustrative rural drinking-water programme contributes to the secondary alignment with **SDG 6, Target 6.1 (Clean Water and Sanitation)**. [SDG alignment and proposed pilot measures](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
+PrantoSetu is team DU_Synapse's entry in **Industry and Enterprise Automation** at the Aethermind 2026 National Innovation Challenge organized by BRAC University Computer Club. The primary alignment is **SDG 1, Target 1.4 (No Poverty)**. The proposed secondary targets are **6.1, 7.1, 8.3, 8.10, 10.2, and 12.5**, as classified on slide 6 of `PrantoSetu_Round_1_Pitch_Deck_Final.pdf`. The fictional water programme illustrates Target 6.1. [SDG alignment and proposed pilot measures](docs/project-overview.md#sdg-alignment-and-proposed-pilot-measures)
 
 The three proposed modules work together. Equitable Resource Allocation would help staff assess gaps and compare interventions. Community Asset Management would use digital passports, inspections, and maintenance histories for assets such as water points, solar systems, and sewing machines. Responsible Microcredit Programme Support would help staff track borrowers, loans, disbursements, installments, and repayments.
 

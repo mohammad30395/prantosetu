@@ -1,9 +1,9 @@
 import {
-  BufferGeometry, CatmullRomCurve3, DoubleSide, Float32BufferAttribute, Group, MeshStandardMaterial,
+  BufferGeometry, CatmullRomCurve3, DoubleSide, Float32BufferAttribute, Group, MeshStandardMaterial, Vector3,
 } from "three";
 import { fields, groundHeight, pondDistance, seededRandom, shopSite, waterSites, workshopSite } from "./scene-config";
 import { houseSites } from "./create-houses";
-import { MeshInstances, type VillageBatches } from "./scene-meshes";
+import { MeshInstances, palmTrunkSize, type VillageBatches } from "./scene-meshes";
 
 const leafColors = [0x34532b, 0x537236, 0x4b6931, 0x69833b, 0x6d8a3f, 0x3e6336];
 const forestRows = [
@@ -27,6 +27,9 @@ function frondGeometry() {
     const t = z / 3.7;
     return 0.83 * Math.sin(t * Math.PI) - 0.7 * t * t;
   }
+  const firstY = spine(0.21);
+  positions.push(-0.03, 0, 0, 0.034, 0, 0, 0.034, firstY, 0.21,
+    -0.03, 0, 0, 0.034, firstY, 0.21, -0.03, firstY, 0.21);
   for (let i = 0; i < 11; i++) {
     const z = 0.21 + i * 0.32;
     const y = spine(z);
@@ -57,7 +60,7 @@ function tuftGeometry() {
   return geo;
 }
 
-export function createVegetation(parent: Group, { trunks, foliage }: VillageBatches, paths: CatmullRomCurve3[], small: boolean) {
+export function createVegetation(parent: Group, { trunks, palmTrunks, foliage }: VillageBatches, paths: CatmullRomCurve3[], small: boolean) {
   const random = seededRandom(8341);
   const pickLeaf = () => leafColors[Math.floor(random() * leafColors.length)];
   const pathSamples = paths.flatMap((path, index) => path.getPoints(index === 0 ? 76 : 16));
@@ -68,11 +71,27 @@ export function createVegetation(parent: Group, { trunks, foliage }: VillageBatc
     !buildings.some(house => Math.abs(house.x - x) < padding + 3 && Math.abs(house.z - z) < padding + 2.2) &&
     !pathSamples.some(point => Math.hypot(point.x - x, point.z - z) < padding + 0.8);
 
+  const base = new Vector3();
+  const tip = new Vector3();
+  const attachment = new Vector3();
+  const crown = new Vector3();
+  const offset = new Vector3();
+
+  function addWood(start: Vector3, end: Vector3, width: number) {
+    offset.subVectors(end, start);
+    const heading = Math.atan2(offset.x, offset.z);
+    const tilt = Math.atan2(Math.hypot(offset.x, offset.z), offset.y);
+    trunks.add(start.x + offset.x / 2, start.y + offset.y / 2, start.z + offset.z / 2,
+      width, offset.length(), width, 0x685a43, heading, tilt);
+  }
+
   function tree(x: number, z: number, size: number) {
     const y = groundHeight(x, z);
     const trunkHeight = (3.05 + random() * 1.8) * size;
     const trunkWidth = (0.25 + random() * 0.26) * size;
-    trunks.add(x, y + trunkHeight / 2, z, trunkWidth, trunkHeight + 0.16, trunkWidth, 0x685a43, 0, 0.08, -0.055);
+    base.set(x, y - 0.17 * size, z);
+    tip.set(x + 0.22 * size, y + trunkHeight, z);
+    addWood(base, tip, trunkWidth);
     const spread = (1.02 + random() * 0.85) * size;
     for (let i = 0; i < 13; i++) {
       const a = i * 2.4;
@@ -80,7 +99,10 @@ export function createVegetation(parent: Group, { trunks, foliage }: VillageBatc
       const radius = spread * (core ? random() * 0.38 : 0.46 + random() * 0.70);
       const canopyHeight = y + trunkHeight + ((core ? 0.55 : -0.08) + random() * 0.9) * size;
       const width = (core ? 0.88 + random() * 0.23 : 0.48 + random() * 0.53) * spread;
-      foliage.add(x + radius * Math.sin(a), canopyHeight, z + radius * Math.cos(a),
+      crown.set(x + radius * Math.sin(a), canopyHeight, z + radius * Math.cos(a));
+      attachment.copy(base).lerp(tip, core ? 0.88 : 0.65 + (i % 3) * 0.07);
+      addWood(attachment, crown, trunkWidth * (core ? 0.39 : 0.31));
+      foliage.add(crown.x, crown.y, crown.z,
         width, width * (0.63 + random() * 0.31), width * (0.69 + random() * 0.29), pickLeaf(), a,
         random() * 0.6, random() * 0.55);
     }
@@ -101,19 +123,13 @@ export function createVegetation(parent: Group, { trunks, foliage }: VillageBatc
     side: DoubleSide, roughness: 0.88,
   }));
   for (const [x, z, size] of palms) {
-    const ground = groundHeight(x, z);
-    const height = 6.6 * size;
-    const lean = 0.68 * size;
-    for (let i = 0; i < 3; i++) {
-      const y = ground + height * (i + 0.5) / 3;
-      const tilt = -Math.atan(lean * (i + 1) / height);
-      trunks.add(x + lean * (i / 3), y, z, 0.41 * size, height / 3 + 0.17, 0.41 * size,
-        i === 0 ? 0x817253 : 0x9c8b64, 0, 0, tilt);
-    }
+    const baseHeight = groundHeight(x, z) - 0.17 * size;
+    const crownHeight = baseHeight + palmTrunkSize.height * size;
+    palmTrunks.add(x, baseHeight, z, size, size, size, 0x958461);
     for (let i = 0; i < 11; i++) {
       const angle = i * Math.PI * 2 / 11 + (random() - 0.5) * 0.32;
       const scale = size * (0.8 + random() * 0.35);
-      fronds.add(x + lean, ground + height + (i % 2) * 0.16, z, scale, scale, scale,
+      fronds.add(x + palmTrunkSize.lean * size, crownHeight - (i % 2 ? 0.05 : 0.13) * size, z, scale, scale, scale,
         pickLeaf(), angle, -0.2 + random() * 0.47);
     }
   }

@@ -27,7 +27,7 @@ export default function Dashboard() {
     <OperationsShell
       current="/dashboard"
       title="NGO Operations Dashboard"
-      description={`This preview brings together resource allocation, community asset management, and responsible microcredit under primary SDG Target ${primarySdg.target}. The fictional water programme below covers ${demoInventory.villages} villages and ${demoInventory.households} households and illustrates secondary Target ${waterSdg.target}.`}
+      description={`This preview brings together resource allocation, community asset management, and responsible microcredit under primary SDG Target ${primarySdg.target}. The fictional water programme covers ${demoInventory.villages} villages and ${demoInventory.households} households and illustrates service planning under secondary SDG Target ${waterSdg.target}.`}
       sectionNavigation={
         <nav className="operations-section-nav" aria-label="Dashboard sections">
           <ul role="list">
