@@ -86,7 +86,8 @@
 .dashboard-scene-links { display: none; }
 
 .dashboard-modules,
-.dashboard-panel-grid {
+.dashboard-panel-grid,
+.dashboard-scenario-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
@@ -167,8 +168,7 @@
 .dashboard-module[data-art="assets"] .dashboard-module-art { background-position: 65% 41%; }
 .dashboard-module[data-art="microcredit"] .dashboard-module-art { background-position: 94% 55%; }
 
-.dashboard-panel,
-.dashboard-panel-stack {
+.dashboard-panel {
   display: grid;
   align-content: start;
   gap: 0.7rem;
@@ -269,44 +269,6 @@
   min-block-size: 1.5rem;
 }
 
-.dashboard-loan-status {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(8.2rem, 100%), 1fr));
-  gap: 0.45rem;
-}
-
-.dashboard-loan-status > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.2rem;
-}
-
-.dashboard-loan-status dd { font-weight: 750; }
-
-.dashboard-scenarios {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.dashboard-scenarios dt { font-size: 0.875rem; font-weight: 700; }
-.dashboard-scenarios dd { color: var(--tone-secondary); font-size: 0.8125rem; }
-
-.dashboard-scenario-track {
-  block-size: 0.5rem;
-  margin-block-start: 0.3rem;
-  overflow: hidden;
-  border-radius: 2rem;
-  background: var(--tone-neutral-bg);
-}
-
-.dashboard-scenario-track span {
-  display: block;
-  block-size: 100%;
-  border-radius: inherit;
-  background: var(--tone-accent);
-}
-
 @media (min-width: 42rem) {
   .dashboard-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .dashboard-village { min-block-size: 100%; }
@@ -324,7 +286,7 @@
   .dashboard-module-content { inline-size: 93%; }
   .dashboard-module-art { opacity: 0.3; }
   .dashboard-panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dashboard-panel-grid > :last-child { grid-column: 1 / -1; }
+  .dashboard-activity { grid-column: 1 / -1; }
 }
 
 @media (min-width: 75rem) {
@@ -365,8 +327,281 @@
     color: var(--tone-accent);
   }
 
-  .dashboard-panel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .dashboard-panel-grid > :last-child { grid-column: auto; }
+  .dashboard-panel-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.7fr); }
+  .dashboard-activity { grid-column: auto; }
   .dashboard-module-content { inline-size: 78%; }
   .dashboard-module-art { opacity: 0.82; }
+}
+
+.dashboard-borrowers {
+  container-type: inline-size;
+}
+
+.chart-series { --chart-color: var(--tone-accent); }
+.chart-series[data-series="overdue"] { --chart-color: var(--tone-critical); }
+.chart-series[data-series="repaid"],
+.chart-series[data-series="repayments"] { --chart-color: var(--tone-info); }
+.chart-series[data-series="pending-approval"] { --chart-color: var(--tone-warning); }
+
+.borrower-chart {
+  display: grid;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.borrower-donut {
+  position: relative;
+  display: grid;
+  inline-size: 9rem;
+  margin-inline: auto;
+  place-items: center;
+}
+
+.borrower-donut svg {
+  inline-size: 100%;
+  block-size: auto;
+  fill: none;
+  stroke-width: 12;
+}
+
+.borrower-donut-track { stroke: var(--tone-neutral-bg); }
+.borrower-donut .chart-series { stroke: var(--chart-color); }
+
+.borrower-donut-total {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+}
+
+.borrower-donut-total strong {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.borrower-donut-total span {
+  color: var(--tone-secondary);
+  font-size: 0.8125rem;
+}
+
+.borrower-legend {
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.875rem;
+}
+
+.borrower-legend > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+
+.borrower-legend dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.borrower-legend dd { font-weight: 750; }
+.borrower-legend dd span { color: var(--tone-secondary); font-weight: 500; }
+
+.chart-swatch {
+  flex: none;
+  inline-size: 0.64rem;
+  block-size: 0.64rem;
+  border-radius: 50%;
+  background: var(--chart-color);
+}
+
+@container (min-width: 23rem) {
+  .borrower-chart { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+.activity-chart {
+  display: grid;
+  gap: 0.72rem;
+  min-inline-size: 0;
+}
+
+.activity-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  color: var(--tone-secondary);
+  font-size: 0.8125rem;
+}
+
+.activity-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.activity-line-key {
+  flex: none;
+  inline-size: 1.15rem;
+  border-block-start: 2px solid var(--chart-color);
+}
+
+.activity-line-key[data-series="repayments"] { border-block-start-style: dashed; }
+
+.activity-axes {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  grid-template-rows: auto clamp(8rem, 13vw, 11rem) auto;
+  align-items: stretch;
+  gap: 0.2rem 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--tone-border);
+  border-radius: var(--radius-control);
+  background: var(--tone-canvas);
+  color: var(--tone-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-axis-unit {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: end;
+  font-weight: 750;
+}
+
+.activity-y-axis {
+  position: relative;
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  grid-template-rows: repeat(5, 1fr) 0;
+  align-items: start;
+  text-align: end;
+  line-height: 1;
+}
+
+.activity-y-axis span { transform: translateY(-50%); }
+
+.activity-plot {
+  grid-column: 2;
+  grid-row: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.activity-grid-line { stroke: var(--tone-border); }
+
+.activity-series-line {
+  fill: none;
+  stroke: var(--chart-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-series="repayments"] .activity-series-line { stroke-dasharray: 5 4; }
+.activity-area { fill: var(--chart-color); opacity: 0.13; }
+.activity-marker {
+  stroke: var(--chart-color);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.activity-x-axis {
+  display: flex;
+  grid-column: 2;
+  grid-row: 3;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding-block-start: 0.3rem;
+}
+
+.activity-x-axis[data-single-date] { justify-content: center; }
+
+.activity-details {
+  color: var(--tone-secondary);
+  font-size: 0.8125rem;
+}
+
+.activity-details summary {
+  width: fit-content;
+  padding-block: 0.25rem;
+  color: var(--tone-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.activity-details table {
+  inline-size: 100%;
+  margin-block-start: 0.4rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-details thead { background: var(--tone-surface); }
+
+.activity-details th,
+.activity-details td {
+  padding: 0.35rem 0.25rem;
+  border-block-end: 1px solid var(--tone-border);
+  text-align: start;
+}
+
+.activity-details :is(th, td):not(:first-child) { text-align: end; }
+
+.scenario-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+  gap: 0.9rem;
+}
+
+.scenario-charts figure {
+  min-inline-size: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--tone-border);
+  border-radius: var(--radius-control);
+  background: var(--tone-canvas);
+}
+
+.scenario-axis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-block: 0.3rem 0.52rem;
+  padding-block-end: 0.25rem;
+  border-block-end: 1px solid var(--tone-control-border);
+  color: var(--tone-secondary);
+  font-size: 0.75rem;
+}
+
+.scenario-rows {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.scenario-rows dt { font-weight: 750; }
+.scenario-rows dd:not(.scenario-track) { color: var(--tone-secondary); }
+
+.scenario-track {
+  block-size: 0.55rem;
+  margin-block-start: 0.3rem;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--tone-neutral-bg);
+}
+
+.scenario-track span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--tone-accent);
+}
+
+[data-plan="A"] .scenario-track span { background: var(--tone-info); }
+
+@media (min-width: 75rem) {
+  .dashboard-scenario-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.85fr) minmax(0, 0.85fr); }
 }

@@ -8,8 +8,8 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { InventoryBreakdown } from "@/components/operations/inventory-breakdown";
 import { OperationsShell } from "@/components/operations/operations-shell";
 import { demoPassport } from "@/data/demo-assets";
-import { demoBorrowers } from "@/data/demo-microcredit";
-import { combinedPlan, demoBudget, demoInventory, demoVillages, newInstallationsPlan } from "@/data/demo-scenario";
+import { demoBudget, demoInventory, demoVillages } from "@/data/demo-scenario";
+import { BorrowerChart, MicrocreditActivityChart, ScenarioCharts } from "./dashboard-charts";
 import "./dashboard.css";
 
 export const metadata: Metadata = {
@@ -40,8 +40,12 @@ const interventions = [
   { title: "Verify service after work", copy: "Check availability and water quality before recording restoration.", href: "/maintenance/#restoration-title" },
 ] as const;
 
-const loanStatuses = ["on-track", "overdue", "repaid", "pending-approval"] as const;
-const loans = demoBorrowers.flatMap(({ loans }) => loans);
+const dashboardLinks = [
+  { href: "#operations-main", label: "Overview", icon: "target" },
+  { href: "#water-points", label: "Water points", icon: "water" },
+  { href: "#village-inventory", label: "Villages", icon: "people" },
+  { href: "#planning", label: "Planning", icon: "layers" },
+] as const;
 
 function DashboardHero() {
   return (
@@ -83,10 +87,14 @@ export default function Dashboard() {
       sectionNavigation={
         <nav className="operations-section-nav" aria-label="Dashboard sections">
           <ul role="list">
-            <li><a href="#operations-main"><LandingIcon name="layers" /> Overview</a></li>
-            <li><a href="#water-points"><LandingIcon name="water" /> Water points</a></li>
-            <li><a href="#village-inventory"><LandingIcon name="people" /> Villages</a></li>
-            <li><a href="#planning"><LandingIcon name="clipboard" /> Planning</a></li>
+            {dashboardLinks.map(({ href, icon, label }) => (
+              <li key={href}>
+                <a href={href} aria-label={label} title={label}>
+                  <LandingIcon name={icon} />
+                  <span className="operations-nav-label">{label}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       }
@@ -137,52 +145,44 @@ export default function Dashboard() {
           </ol>
         </section>
 
-        <div className="dashboard-panel-stack">
-          <section className="dashboard-panel" aria-labelledby="visits-title">
-            <div className="dashboard-panel-title"><LandingIcon name="pin" /><h2 id="visits-title">Upcoming Field Visit Preview</h2></div>
-            <p><strong>Village {demoPassport.village} · {demoPassport.id}</strong></p>
-            <p>The fictional record calls for an inspection. A visit date would be set after triage.</p>
-            <div className="dashboard-actions">
-              <StatusBadge status={demoPassport.inspection} />
-              <p>Water quality <strong>{demoPassport.waterQuality}</strong></p>
-            </div>
-            <Link className="dashboard-text-link" href={demoPassport.passportPath} prefetch={false}>View WP-003 Passport</Link>
-          </section>
+        <section className="dashboard-panel dashboard-borrowers" aria-labelledby="borrowers-title">
+          <div className="dashboard-panel-title"><LandingIcon name="coins" /><h2 id="borrowers-title">Borrower Overview</h2></div>
+          <BorrowerChart />
+          <Link className="dashboard-text-link" href="/microcredit/" prefetch={false}>Open borrower directory</Link>
+        </section>
 
-          <section className="dashboard-panel" aria-labelledby="borrowers-title">
-            <div className="dashboard-panel-title"><LandingIcon name="coins" /><h2 id="borrowers-title">Borrower Overview</h2></div>
-            <p><strong>{demoBorrowers.length} fictional borrower profiles</strong> · {loans.length} loan records</p>
-            <dl className="dashboard-loan-status">
-              {loanStatuses.map((status) => (
-                <div key={status}>
-                  <dt><StatusBadge status={status} /></dt>
-                  <dd>{loans.filter((loan) => loan.status === status).length}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link className="dashboard-text-link" href="/microcredit/" prefetch={false}>Open borrower directory</Link>
-          </section>
-        </div>
-
-        <section className="dashboard-panel" id="planning" aria-labelledby="impact-tracking-title" tabIndex={-1}>
+        <section className="dashboard-panel dashboard-activity" aria-labelledby="impact-tracking-title">
           <div className="dashboard-panel-title"><LandingIcon name="chart" /><h2 id="impact-tracking-title">Impact Tracking</h2></div>
-          <h3>Water-point condition</h3>
-          <InventoryBreakdown />
-          <p>Asset functionality describes condition. A field assessment would verify safe water access.</p>
-          <h3>Budget use by preset scenario</h3>
-          <dl className="dashboard-scenarios">
-            {[newInstallationsPlan, combinedPlan].map(({ title, cost, costWidth, added }) => (
-              <div key={title}>
-                <dt>{title}</dt><dd>{cost} · {added} additional functional points</dd>
-                <dd aria-hidden="true" className="dashboard-scenario-track"><span style={{ width: costWidth }} /></dd>
-              </div>
-            ))}
-          </dl>
-          <p>Combined plan budget remaining: <strong>{combinedPlan.remaining}</strong></p>
+          <h3>Illustrative Microcredit Activity</h3>
+          <p>Cumulative amounts from fictional loan transactions.</p>
+          <MicrocreditActivityChart />
           <div className="dashboard-actions">
-            <Link className="dashboard-text-link" href="/#case-study" prefetch={false}>Compare the Example Plans</Link>
             <Link className="dashboard-text-link" href="/impact/" prefetch={false}>View SDG indicators</Link>
           </div>
+        </section>
+      </div>
+
+      <div className="dashboard-scenario-grid">
+        <section className="dashboard-panel" aria-labelledby="visits-title">
+          <div className="dashboard-panel-title"><LandingIcon name="pin" /><h2 id="visits-title">Upcoming Field Visit Preview</h2></div>
+          <p><strong>Village {demoPassport.village} · {demoPassport.id}</strong></p>
+          <p>The fictional record calls for an inspection. A visit date would be set after triage.</p>
+          <div className="dashboard-actions">
+            <StatusBadge status={demoPassport.inspection} />
+            <p>Water quality <strong>{demoPassport.waterQuality}</strong></p>
+          </div>
+          <Link className="dashboard-text-link" href={demoPassport.passportPath} prefetch={false}>View WP-003 Passport</Link>
+        </section>
+        <section className="dashboard-panel" id="planning" aria-labelledby="scenario-title" tabIndex={-1}>
+          <div className="dashboard-panel-title"><LandingIcon name="layers" /><h2 id="scenario-title">Resource Allocation Scenarios</h2></div>
+          <p>Comparison of two preset plans for the fictional water programme.</p>
+          <ScenarioCharts />
+          <Link className="dashboard-text-link" href="/#case-study" prefetch={false}>Compare the Example Plans</Link>
+        </section>
+        <section className="dashboard-panel" aria-labelledby="condition-title">
+          <div className="dashboard-panel-title"><LandingIcon name="water" /><h2 id="condition-title">Water-point condition</h2></div>
+          <InventoryBreakdown />
+          <p>Asset functionality describes condition. A field assessment would verify safe water access.</p>
         </section>
       </div>
 

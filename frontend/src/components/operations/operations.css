@@ -1,6 +1,6 @@
 .operations {
   min-block-size: 100svh;
-  background: var(--tone-surface);
+  background: var(--tone-canvas);
 }
 
 .operations-skip {
@@ -23,12 +23,29 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem var(--layout-gutter);
+  border-block-end: 1px solid var(--tone-border);
 }
 
+.operations-header-brand,
 .operations-header-actions {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+.operations-sidebar-toggle {
+  flex: none;
+  inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+}
+
+.operations-sidebar-toggle:disabled {
+  visibility: hidden;
+}
+
+html:not([data-workspace-sidebar]) .operations-sidebar-toggle {
+  display: none;
 }
 
 .operations-return,
@@ -85,14 +102,14 @@
   padding-inline: 0.625rem;
 }
 
-.operations-nav a:hover,
-.operations-nav [aria-current="page"],
-.operations-nav [data-parent-page] {
-  background: var(--tone-accent-soft);
+.operations-nav a:hover {
+  background: var(--tone-surface);
   color: var(--tone-accent);
 }
 
-.operations-nav [aria-current="page"] {
+.operations-nav a[aria-current] {
+  background: var(--tone-accent-soft);
+  color: var(--tone-accent);
   box-shadow: inset 3px 0 var(--tone-accent);
 }
 
@@ -322,7 +339,40 @@
 
 @media (min-width: 60rem) {
   .operations-shell {
-    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-columns: var(--workspace-sidebar-width, 13rem) minmax(0, 1fr);
+    transition: grid-template-columns 220ms ease;
+  }
+
+  [data-workspace-sidebar="collapsed"] .operations-shell {
+    --workspace-sidebar-width: 4.5rem;
+  }
+
+  [data-workspace-sidebar="collapsed"] .operations-nav {
+    padding-inline: 0.6rem;
+  }
+
+  [data-workspace-sidebar="collapsed"] .operations-nav a {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  [data-workspace-sidebar="collapsed"] .operations-nav-label {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 100%;
+    inline-size: max-content;
+    max-inline-size: 11rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--tone-control-border);
+    border-radius: var(--radius-control);
+    background: var(--tone-canvas);
+    color: var(--tone-primary);
+    visibility: hidden;
+  }
+
+  [data-workspace-sidebar="collapsed"] .operations-nav a:focus-visible:not([data-tooltip-dismissed]) .operations-nav-label {
+    visibility: visible;
   }
 
   .operations-nav {
@@ -333,6 +383,7 @@
 
   .operations-nav-inner {
     position: sticky;
+    z-index: 2;
     inset-block-start: 1.75rem;
     gap: 1rem;
   }
@@ -351,56 +402,39 @@
   }
 }
 
-.operations-nav-compact {
-  display: none;
+@media (max-width: 59.999rem) {
+  [data-workspace-sidebar] .operations[data-compact-menu="closed"] .operations-nav {
+    display: none;
+  }
 }
 
-.operations-nav-compact summary {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-block-size: 2.75rem;
-  padding-inline: 0.625rem;
-  color: var(--tone-primary);
-  font-size: 0.875rem;
-  font-weight: 700;
-  list-style: none;
-  cursor: pointer;
+@media (max-width: 32rem) {
+  .operations-header {
+    padding-inline: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .operations-header-brand,
+  .operations-header-actions { gap: 0.5rem; }
+
+  .operations-header-brand img {
+    inline-size: min(30vw, 7.875rem);
+    block-size: auto;
+  }
+
+  .operations-return {
+    max-inline-size: 5.25rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
 }
 
-.operations-nav-compact summary::-webkit-details-marker {
-  display: none;
-}
-
-.operations-nav-compact summary::after {
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
-  margin-inline-start: auto;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  content: "";
-}
-
-.operations-nav-compact[open] summary::after {
-  transform: rotate(225deg);
-}
-
-@media (max-width: 39.999rem) {
-  .operations-nav-wide { display: none; }
-  .operations-nav-compact { display: block; }
-
-  .operations-dashboard .operations-nav-inner { gap: 0.4rem; }
-  .operations-dashboard .operations-section-nav { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .operations-shell { transition: none; }
 }
 
 .operations-dashboard {
   --layout-gutter: clamp(0.875rem, 2.2vw, 2rem);
-  background: var(--tone-canvas);
-}
-
-.operations-dashboard .operations-header {
-  border-block-end: 1px solid var(--tone-border);
 }
 
 .operations-dashboard .operations-main {

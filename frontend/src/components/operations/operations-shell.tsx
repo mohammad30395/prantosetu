@@ -4,6 +4,7 @@ import { BrandLogo } from "@/components/branding/brand-logo";
 import { LandingIcon } from "@/components/landing/landing-icon";
 import { PrototypeBadge } from "@/components/ui/prototype-badge";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { WorkspaceNavigation } from "./workspace-navigation";
 import "./operations.css";
 
 const routes = [
@@ -35,10 +36,12 @@ export function OperationsShell({ current, isSubpage, title, description, intro,
             <Link
               href={href}
               prefetch={false}
-              aria-current={current === href && !isSubpage ? "page" : undefined}
-              data-parent-page={current === href && isSubpage ? "" : undefined}
+              aria-label={label}
+              title={label}
+              aria-current={current === href ? (isSubpage ? "location" : "page") : undefined}
             >
-              <LandingIcon name={icon} /> {label}
+              <LandingIcon name={icon} />
+              <span className="operations-nav-label">{label}</span>
             </Link>
           </li>
         ))}
@@ -47,39 +50,29 @@ export function OperationsShell({ current, isSubpage, title, description, intro,
   );
 
   return (
-    <div className={current === "/dashboard" ? "operations operations-dashboard" : "operations"}>
-      <a className="operations-skip" href="#operations-main">Skip to {current === "/dashboard" ? "dashboard" : "content"}</a>
-      <header className="operations-header bg-tone-canvas text-tone-primary" data-surface="dark">
+    <WorkspaceNavigation
+      dashboard={current === "/dashboard"}
+      logo={
         <Link href="/" prefetch={false} aria-label="PrantoSetu home">
           <BrandLogo variant="dark" size="md" decorative />
         </Link>
+      }
+      headerActions={
         <div className="operations-header-actions">
           <Link className="operations-return" href="/" prefetch={false}>Project homepage</Link>
           <ThemeToggle />
         </div>
-      </header>
-
-      <div className="operations-shell">
-        <aside className="operations-nav">
-          <div className="operations-nav-inner">
-            <div className="operations-nav-wide">{pageNavigation}</div>
-            <details className="operations-nav-compact">
-              <summary><LandingIcon name="menu" /> Workspace navigation</summary>
-              {pageNavigation}
-            </details>
-            {sectionNavigation}
-          </div>
-        </aside>
-
-        <main id="operations-main" className="operations-main" tabIndex={-1}>
-          {intro ?? <div className="operations-intro">
-            <PrototypeBadge />
-            <h1 className="type-h1">{title}</h1>
-            <p className="type-body text-tone-secondary">{description}</p>
-          </div>}
-          {children}
-        </main>
-      </div>
-    </div>
+      }
+      navigation={<>{pageNavigation}{sectionNavigation}</>}
+    >
+      <main id="operations-main" className="operations-main" tabIndex={-1}>
+        {intro ?? <div className="operations-intro">
+          <PrototypeBadge />
+          <h1 className="type-h1">{title}</h1>
+          <p className="type-body text-tone-secondary">{description}</p>
+        </div>}
+        {children}
+      </main>
+    </WorkspaceNavigation>
   );
 }

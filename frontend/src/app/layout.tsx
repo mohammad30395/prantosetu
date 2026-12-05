@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { initializeWorkspaceSidebar } from "@/components/operations/sidebar-preference";
 import { initializeTheme } from "@/components/ui/theme-preference";
 import { primarySdg, secondarySdgTargets } from "@/data/sdg-alignment";
 import "@/app/globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+        <script dangerouslySetInnerHTML={{ __html: initializeWorkspaceSidebar }} />
       </head>
       <body className="flex min-h-svh flex-col bg-tone-canvas font-body text-tone-primary">
         {children}
