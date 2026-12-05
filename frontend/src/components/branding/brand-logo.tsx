@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const logoFiles = {
-  primary: "/branding/logo-primary.svg",
+  primary: "/branding/logo-light.svg",
   dark: "/branding/logo-dark.svg",
   light: "/branding/logo-light.svg",
   symbol: "/branding/logo-symbol.svg",

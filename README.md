@@ -174,6 +174,7 @@ The build writes the static site to `frontend/out/`, including `index.html`. Ser
 | --- | --- |
 | **ChatGPT** | Assisted with product planning and documentation drafts. |
 | **OpenAI Codex** | Assisted with frontend implementation, code review, debugging, documentation, SVG illustrations, and the original procedural Three.js geometry. |
+| **PrantoSetu logo** | The team approved the AI-generated Logo Concept 3. Codex reconstructed and refined it as SVG and integrated the artwork across the frontend and this README. The generator for the supplied concept is undocumented. |
 | **Visual assets** | A supplied AI-generated homepage concept guided the design. Its generator is undocumented. The live scene and its browser-rendered poster are labeled AI-assisted. The AI-generated SVG fallback, community schematic, asset illustration, and QR mock symbol carry nearby labels. |
 | **Demo data** | The water and borrower records are local fictional examples. The prototype runs no AI inference and calls no external AI service. |
 | **Libraries and tooling** | Next.js, React, TypeScript, Tailwind CSS, Three.js, PostCSS, npm, ESLint, GitHub Actions, and Vercel support development and release. Playwright and Chromium support browser checks. Python served local builds, FontTools converted wordmark glyphs to paths, and Shields.io provides README badges. |

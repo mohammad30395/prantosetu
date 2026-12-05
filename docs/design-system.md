@@ -2,17 +2,17 @@
 
 ## Project identity
 
-PrantoSetu brings together equitable resource allocation, community asset management, and responsible microcredit programme support. The established droplet refers to the original water-programme demo. Its two curved strokes suggest resources returning to use through maintenance and repair.
+PrantoSetu's circular mark brings together three people representing equitable resource allocation in growth green (`#49B552`), community asset management in orange (`#F98E2B`), and responsible microcredit in cyan (`#1CA6C6`). The house and four-pane window represent essential services and community infrastructure. The two leaves represent sustainable livelihoods and community resilience. House details use deep green (`#0E5A3C`) on light surfaces and white on dark surfaces.
 
-The SVG wordmark uses outlines from the bundled Plus Jakarta Sans. The outlines keep the assets consistent across static pages and standalone viewers. The AI-assisted SVG brand artwork was drafted with Codex.
+The team unanimously selected the supplied AI-generated Logo Concept 3. Codex reconstructed and refined the shapes as transparent SVG paths and retained the outlined Plus Jakarta Sans wordmark. The supplied design board served as a reference. Historical materials may still show the former water-droplet logo.
 
 | Asset in `frontend/public/branding/` | Usage |
 | --- | --- |
-| `logo-primary.svg` | Horizontal logo on a built-in deep teal plate for use on mixed backgrounds |
-| `logo-dark.svg` | Transparent mark for dark surfaces, with white Pranto and mint Setu |
-| `logo-light.svg` | Transparent mark for light surfaces, with dark teal Pranto and green Setu |
-| `logo-symbol.svg` | Compact mint symbol for dark surfaces |
-| `favicon.svg` | Tab icon with the symbol on a deep teal plate |
+| `logo-primary.svg`, `logo-stacked-dark.svg` | Stacked lockups with the platform descriptor for brand materials |
+| `logo-light.svg`, `logo-dark.svg` | Horizontal UI and README lockups with deep green or white Pranto and growth green Setu |
+| `logo-symbol.svg` | Standalone full-color mark for light surfaces |
+| `logo-monochrome-light.svg`, `logo-monochrome-dark.svg` | Deep green or white marks for single-color use |
+| `favicon.svg` | Small-scale circular mark with theme-aware house details |
 
 Use `BrandLogo` at `sm`, `md`, or `lg` for nominal heights of 28, 36, or 48 px. Preserve the aspect ratio and allow clear space around the shape. Choose the variant for the underlying surface. The component supplies “PrantoSetu” as its accessible name. Use `decorative` when adjacent content already conveys the identity.
 
